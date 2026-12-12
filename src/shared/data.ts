@@ -30,6 +30,8 @@ export interface Project {
   /** Render a smaller, centered preview on project detail instead of full-width hero */
   compactDetailPreview?: boolean;
   tags: string[];
+  /** Kategorie portfolia (nový web): ux | grafika | vyvoj | foto */
+  categories: ('ux' | 'grafika' | 'vyvoj' | 'foto')[];
   year: string;
   client: string;
   role: string;
@@ -81,6 +83,7 @@ export const PROJECTS: Project[] = [
   {
     id: 1,
     slug: "risklight",
+    categories: ['ux', 'vyvoj'],
     title: "RiskLight",
     category: "PWA",
     description: "Modulární mobil-first aplikace pro sledování rizik, správu klientů a týmovou spolupráci v reálném čase. End-to-end vývoj od výzkumu po nasazení.",
@@ -101,6 +104,7 @@ export const PROJECTS: Project[] = [
   {
     id: 2,
     slug: "adcalc",
+    categories: ['vyvoj'],
     title: "AdCalc",
     category: "Interní nástroj",
     description:
@@ -117,6 +121,7 @@ export const PROJECTS: Project[] = [
   {
     id: 3,
     slug: "kviz-pwa",
+    categories: ['vyvoj'],
     title: "Kvíz PWA",
     category: "PWA",
     description:
@@ -143,6 +148,7 @@ export const PROJECTS: Project[] = [
   {
     id: 4,
     slug: "ddu-olomouc",
+    categories: ['ux', 'grafika'],
     title: "DDÚ Olomouc",
     category: "Redesign webu",
     description: "Kompletní redesign webu Dětského diagnostického ústavu v Olomouci. Moderní, přehledný a přístupný web pro instituci pečující o děti a mládež.",
@@ -161,6 +167,7 @@ export const PROJECTS: Project[] = [
   {
     id: 5,
     slug: "decision-balance",
+    categories: ['ux', 'vyvoj'],
     title: "Decision Balance",
     category: "Koncept",
     description: "Mobilní aplikace pro strukturované rozhodování s unikátním Fantasy/RPG designem. Matematický model vážení kritérií v herním balení.",
@@ -178,6 +185,7 @@ export const PROJECTS: Project[] = [
   {
     id: 6,
     slug: "arboris",
+    categories: ['grafika', 'vyvoj'],
     title: "Arboris",
     category: "Ukázkový web",
     description:
@@ -208,6 +216,7 @@ export const PROJECTS: Project[] = [
   {
     id: 7,
     slug: "trhnisi",
+    categories: ['ux', 'vyvoj'],
     title: "TrhniSi",
     category: "Směnný marketplace",
     description:
@@ -241,6 +250,7 @@ export const PROJECTS: Project[] = [
   {
     id: 8,
     slug: "brand-identity-playground",
+    categories: ['grafika', 'vyvoj'],
     title: "Brand Identity Studio",
     category: "Koncept prototypu",
     description:

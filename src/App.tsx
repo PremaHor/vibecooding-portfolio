@@ -1,151 +1,76 @@
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { useLocation, useRouteMatch } from './router';
-import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
-import { HeroScrollSequence } from './components/HeroScrollSequence';
+import { SiteNav } from './redesign/SiteNav';
+import { SiteFooter } from './redesign/SiteFooter';
+import { Intro } from './redesign/Intro';
+import Home from './redesign/Home';
 
-// Kick off heavy chunks as soon as this module is evaluated, long before
-// the user can scroll to them, so the Suspense boundary never shows.
-const homeSectionsPreload = import('./components/HomeSections');
-import('./i18n/translations'); // translation loader → triggers cs/en chunk
-
-const HomeSections = lazy(() => homeSectionsPreload);
-const LazyProjectPage = lazy(() => import('./components/ProjectPage').then(m => ({ default: m.ProjectPage })));
+const LazyProjectPage = lazy(() => import('./components/ProjectPage').then((m) => ({ default: m.ProjectPage })));
 const PrivacyPage = lazy(() => import('./components/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
-// --- Pages ---
-
-const HomePage = ({ navTheme }: { navTheme: 'light' | 'dark' }) => (
-  <>
-    <Navbar theme={navTheme} />
-    <main id="main-content" role="main">
-      <HeroScrollSequence />
-      <Suspense fallback={null}>
-        <HomeSections />
-      </Suspense>
-    </main>
-    <Footer />
-  </>
-);
-
-// --- App ---
-
-export default function App() {
-  const [navTheme, setNavTheme] = useState<'light' | 'dark'>('dark');
-  const location = useLocation();
-  const match = useRouteMatch();
-
+function useLenis() {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location.pathname]);
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || reduce) return;
 
-  const lenisRef = useRef<{ destroy: () => void } | null>(null);
-  const lenisFrameCancelRef = useRef<(() => void) | null>(null);
+    let destroyed = false;
+    let rafId = 0;
+    let lenis: { raf: (t: number) => void; destroy: () => void } | null = null;
 
-  // Lenis smooth scroll - only for fine-pointer (mouse) desktops.
-  useEffect(() => {
-    const isMobile = window.matchMedia('(max-width: 767px)').matches;
-    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
-    if (isMobile || isCoarsePointer) return;
-
-    const initLenis = () => {
-      import('@studio-freight/lenis').then(({ default: Lenis }) => {
-        const lenis = new Lenis({
-          duration: 1.1,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
-          wheelMultiplier: 1,
-          touchMultiplier: 1.5,
-        });
-        lenisRef.current = lenis;
-        let rafId = 0;
-        const onFrame = (time: number) => {
-          lenis.raf(time);
-          rafId = requestAnimationFrame(onFrame);
-        };
-        rafId = requestAnimationFrame(onFrame);
-        lenisFrameCancelRef.current = () => {
-          cancelAnimationFrame(rafId);
-        };
+    import('@studio-freight/lenis').then(({ default: Lenis }) => {
+      if (destroyed) return;
+      const instance = new Lenis({
+        duration: 1.15,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
       });
-    };
-
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(initLenis);
-    } else {
-      setTimeout(initLenis, 200);
-    }
+      lenis = instance;
+      window.__lenis = instance as unknown as Window['__lenis'];
+      const frame = (time: number) => {
+        instance.raf(time);
+        rafId = requestAnimationFrame(frame);
+      };
+      rafId = requestAnimationFrame(frame);
+    });
 
     return () => {
-      lenisFrameCancelRef.current?.();
-      lenisFrameCancelRef.current = null;
-      lenisRef.current?.destroy();
-      lenisRef.current = null;
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+      lenis?.destroy();
+      window.__lenis = undefined;
     };
   }, []);
+}
 
-  // Navbar theme - runs on all devices incl. tablets.
+export default function App() {
+  const location = useLocation();
+  const match = useRouteMatch();
+  useLenis();
+
   useEffect(() => {
-    let scrollTicking = false;
-    const handleScroll = () => {
-      if (scrollTicking) return;
-      scrollTicking = true;
-      requestAnimationFrame(() => {
-        const scrollPos = window.scrollY + 80;
-        const processSection = document.getElementById('process');
-        const workSection = document.getElementById('work');
-        const aboutSection = document.getElementById('about');
-        const servicesSection = document.getElementById('services');
-        const contactSection = document.getElementById('contact');
-        const ctaSection = document.getElementById('cta');
-        let currentTheme: 'light' | 'dark' = 'dark';
-        if (contactSection && scrollPos >= contactSection.offsetTop) {
-          currentTheme = 'light';
-        } else if (ctaSection && scrollPos >= ctaSection.offsetTop) {
-          currentTheme = 'dark';
-        } else if (servicesSection && scrollPos >= servicesSection.offsetTop) {
-          currentTheme = 'dark';
-        } else if (aboutSection && scrollPos >= aboutSection.offsetTop) {
-          currentTheme = 'dark';
-        } else if (workSection && scrollPos >= workSection.offsetTop) {
-          currentTheme = 'light';
-        } else if (processSection && scrollPos >= processSection.offsetTop) {
-          currentTheme = 'light';
-        } else {
-          currentTheme = 'dark';
-        }
-        setNavTheme(currentTheme);
-        scrollTicking = false;
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (window.location.hash) return;
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
-    <div className="relative min-h-screen selection:bg-[var(--color-vibe-orange)] selection:text-black backface-hidden">
+    <div className="grain relative min-h-screen">
+      {match.name === 'home' && <Intro />}
+      <SiteNav />
       <div key={location.pathname} className="page-fade-in">
-        {match.name === 'home' && <HomePage navTheme={navTheme} />}
-        {match.name === 'project' && (
-          <Suspense fallback={null}>
-            <LazyProjectPage />
+        <main id="main-content">
+          {match.name === 'home' && <Home />}
+          <Suspense fallback={<div className="min-h-screen" />}>
+            {match.name === 'project' && <LazyProjectPage />}
+            {match.name === 'privacy' && <PrivacyPage />}
+            {match.name === 'notfound' && <NotFoundPage />}
           </Suspense>
-        )}
-        {match.name === 'privacy' && (
-          <Suspense fallback={null}>
-            <PrivacyPage />
-          </Suspense>
-        )}
-        {match.name === 'notfound' && (
-          <Suspense fallback={null}>
-            <NotFoundPage />
-          </Suspense>
-        )}
+        </main>
       </div>
+      <SiteFooter />
       <CookieConsentBanner />
     </div>
   );
