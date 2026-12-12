@@ -13,6 +13,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
+import { NOTES, NOTES_COPY, formatNoteDate } from './notes';
 import { SITE_CONTENT, PHOTO_SERIES, stripPlaceholder, type CategoryId } from './content';
 import { EASE, FadeUp, ImagePlaceholder, Label, MaskLines, Txt } from './ui';
 import { ContactSection } from './Contact';
@@ -841,6 +842,43 @@ function useScrollToHashOnMount() {
   }, []);
 }
 
+/* ───────────────────────── Zápisky (nejnovější) ───────────────────────── */
+function NotesTeaser() {
+  const { lang } = useLanguage();
+  const c = NOTES_COPY[lang];
+  const note = NOTES[lang][0];
+  if (!note) return null;
+  return (
+    <section id="notes" className={`${PAD} py-20 sm:py-28 border-t border-ink/15`}>
+      <div className="grid lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-4">
+          <Label className="text-ink/70">{c.latest}</Label>
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/55">
+            {formatNoteDate(note.date, lang)} · {note.readMinutes} {c.minutes}
+          </p>
+        </div>
+        <FadeUp className="lg:col-span-8">
+          <Link to={`/zapisky/${note.slug}`} className="group block">
+            <h2 className="font-display text-4xl sm:text-6xl leading-[1] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">
+              <Txt>{note.title}</Txt>
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg text-ink/70 leading-relaxed">
+              <Txt>{note.perex}</Txt>
+            </p>
+            <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
+              {c.read}
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
+            </span>
+          </Link>
+          <Link to="/zapisky" className="mt-10 inline-block link-line pb-1 text-sm text-ink/70">
+            {c.all}
+          </Link>
+        </FadeUp>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   useScrollToHashOnMount();
   return (
@@ -851,6 +889,7 @@ export default function Home() {
       <Work />
       <Past />
       <Present />
+      <NotesTeaser />
       <ContactSection />
     </>
   );

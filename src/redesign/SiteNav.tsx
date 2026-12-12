@@ -1,7 +1,8 @@
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useLocation, useRouter } from '../router';
+import { Link, useLocation, useRouter } from '../router';
+import { NOTES_COPY } from './notes';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SITE_CONTENT } from './content';
 import { EASE } from './ui';
@@ -87,6 +88,11 @@ export function SiteNav() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link to="/zapisky" className="link-line pb-1">
+                {NOTES_COPY[lang].label}
+              </Link>
+            </li>
           </ul>
           <a
             href="/#contact"
@@ -133,6 +139,18 @@ export function SiteNav() {
                   </motion.a>
                 </li>
               ))}
+              <li className="overflow-hidden">
+                <motion.div
+                  initial={{ y: '100%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.8, ease: EASE, delay: 0.15 + SECTIONS.length * 0.05 }}
+                >
+                  <Link to="/zapisky" onClick={() => setOpen(false)} className="flex items-baseline gap-4 font-display text-[13vw] leading-[1.05]">
+                    <span className="font-mono text-xs text-clay">0{SECTIONS.length + 1}</span>
+                    {NOTES_COPY[lang].label}
+                  </Link>
+                </motion.div>
+              </li>
             </ul>
             <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/50">horakpremysl85@gmail.com</p>
           </motion.div>

@@ -12,6 +12,8 @@ export type RouteMatch =
   | { name: 'home' }
   | { name: 'project'; slug: string }
   | { name: 'privacy' }
+  | { name: 'notes' }
+  | { name: 'note'; slug: string }
   | { name: 'notfound' };
 
 function normalizePath(pathname: string): string {
@@ -23,6 +25,9 @@ function matchPath(pathname: string): RouteMatch {
   const p = normalizePath(pathname);
   if (p === '/') return { name: 'home' };
   if (p === '/ochrana-soukromi') return { name: 'privacy' };
+  if (p === '/zapisky') return { name: 'notes' };
+  const n = /^\/zapisky\/([^/]+)$/.exec(p);
+  if (n) return { name: 'note', slug: decodeURIComponent(n[1]) };
   const m = /^\/project\/([^/]+)$/.exec(p);
   if (m) return { name: 'project', slug: decodeURIComponent(m[1]) };
   return { name: 'notfound' };
