@@ -78,7 +78,7 @@ function Hero() {
 
         {/* Portrét mezi řádky jména */}
         <motion.div
-          className="absolute left-[44%] sm:left-[50%] top-1/2 -translate-y-1/2 w-[40vw] sm:w-[26vw] max-w-[400px] aspect-[4/5] overflow-hidden z-0"
+          className="absolute left-[44%] sm:left-[50%] top-1/2 -translate-y-1/2 w-[40vw] sm:w-[26vw] max-w-[400px] aspect-[4/5] overflow-hidden z-0 [mask-image:linear-gradient(to_bottom,#000_38%,rgba(0,0,0,0.22)_72%,rgba(0,0,0,0.12))]"
           initial={reduce ? false : { clipPath: 'inset(100% 0 0 0)' }}
           animate={{ clipPath: 'inset(0% 0 0 0)' }}
           transition={{ duration: 1.4, ease: EASE, delay: d + 0.25 }}
@@ -92,7 +92,7 @@ function Hero() {
             width={960}
             height={720}
             fetchPriority="high"
-            className="h-[115%] w-full object-cover object-[50%_20%] mix-blend-multiply grayscale contrast-[1.05]"
+            className="h-[115%] w-full object-cover object-[50%_20%] mix-blend-multiply grayscale contrast-[0.9] brightness-[1.12]"
           />
         </motion.div>
       </div>
