@@ -13,7 +13,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
-import { SITE_CONTENT, type CategoryId } from './content';
+import { SITE_CONTENT, PHOTO_SERIES, stripPlaceholder, type CategoryId } from './content';
 import { EASE, FadeUp, ImagePlaceholder, Label, MaskLines, Txt } from './ui';
 import { ContactSection } from './Contact';
 import { scrollToId } from './scroll';
@@ -484,15 +484,34 @@ function Work() {
               </p>
             </div>
             <div className="columns-2 md:columns-3 gap-3 sm:gap-5 [&>*]:mb-3 sm:[&>*]:mb-5">
-              {c.photos.map((label, i) => (
-                <FadeUp key={label} delay={(i % 3) * 0.08} y={24}>
-                  <ImagePlaceholder
-                    label={label}
-                    className={`w-full rounded-md ${['aspect-[3/4]', 'aspect-[4/3]', 'aspect-square', 'aspect-[4/5]', 'aspect-[3/2]', 'aspect-[3/4]'][i % 6]}`}
-                  />
+              {c.photos.map((ph, i) => (
+                <FadeUp key={ph.src} delay={(i % 3) * 0.08} y={24}>
+                  <figure className="group relative overflow-hidden rounded-md bg-paper-deep">
+                    <img
+                      src={`${ph.src}-700.webp`}
+                      srcSet={`${ph.src}-700.webp 700w, ${ph.src}.webp 1400w`}
+                      sizes="(min-width: 768px) 33vw, 50vw"
+                      width={ph.w}
+                      height={ph.h}
+                      loading="lazy"
+                      alt={`${PHOTO_SERIES[ph.series].title}, ${lang === 'cs' ? 'fotografie' : 'photo'} ${i + 1}`}
+                      className="block w-full h-auto grayscale transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                    />
+                    <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 p-3 font-mono text-[10px] uppercase tracking-[0.16em] text-paper bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      {PHOTO_SERIES[ph.series].title} · {PHOTO_SERIES[ph.series].year}
+                    </figcaption>
+                  </figure>
                 </FadeUp>
               ))}
             </div>
+            <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60 flex flex-wrap gap-x-6 gap-y-2">
+              <span>{c.seriesLabel}:</span>
+              {Object.values(PHOTO_SERIES).map((se) => (
+                <a key={se.url} href={se.url} target="_blank" rel="noopener noreferrer" className="link-line pb-0.5 text-ink">
+                  {se.title} ↗
+                </a>
+              ))}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -556,7 +575,20 @@ function Past() {
             <span className="text-clay mr-3">0{i + 1}</span>
             <Txt>{item.period}</Txt>
           </p>
-          <ImagePlaceholder dark label={lang === 'cs' ? `Fotka z charity ${i + 1}` : `Charity photo ${i + 1}`} className="w-full aspect-[4/3] rounded-md" />
+          {item.image ? (
+            <div className="w-full aspect-[4/3] overflow-hidden rounded-md bg-[#24221c]">
+              <img
+                src={`${item.image}-700.webp`}
+                srcSet={`${item.image}-700.webp 700w, ${item.image}.webp 1400w`}
+                sizes="(min-width: 1024px) 34vw, 100vw"
+                alt={stripPlaceholder(item.title)}
+                loading="lazy"
+                className="h-full w-full object-cover grayscale"
+              />
+            </div>
+          ) : (
+            <ImagePlaceholder dark label={lang === 'cs' ? `Fotka z charity ${i + 1}` : `Charity photo ${i + 1}`} className="w-full aspect-[4/3] rounded-md" />
+          )}
           <h3 className="font-display text-3xl sm:text-4xl leading-tight">
             <Txt>{item.title}</Txt>
           </h3>

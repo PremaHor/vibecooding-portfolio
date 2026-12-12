@@ -13,7 +13,39 @@ export interface TimelineItem {
   period: string;
   title: string;
   text: string;
+  image?: string;
 }
+
+export interface Photo {
+  /** Cesta bez přípony; existuje `${src}.webp` (1400 px) a `${src}-700.webp` */
+  src: string;
+  w: number;
+  h: number;
+  series: 'mezi-nami' | 'my-day';
+}
+
+const P = '/images/photos/';
+export const PHOTOS: Photo[] = [
+  { src: P + 'mezi-nami-01', w: 1400, h: 1110, series: 'mezi-nami' },
+  { src: P + 'my-day-01', w: 1400, h: 934, series: 'my-day' },
+  { src: P + 'mezi-nami-02', w: 1400, h: 1839, series: 'mezi-nami' },
+  { src: P + 'mezi-nami-03', w: 1400, h: 1050, series: 'mezi-nami' },
+  { src: P + 'mezi-nami-04', w: 1400, h: 1050, series: 'mezi-nami' },
+  { src: P + 'my-day-04', w: 1400, h: 2100, series: 'my-day' },
+  { src: P + 'mezi-nami-05', w: 1400, h: 1050, series: 'mezi-nami' },
+  { src: P + 'mezi-nami-06', w: 1400, h: 1050, series: 'mezi-nami' },
+  { src: P + 'my-day-02', w: 1400, h: 947, series: 'my-day' },
+  { src: P + 'mezi-nami-07', w: 1400, h: 1050, series: 'mezi-nami' },
+  { src: P + 'mezi-nami-08', w: 1400, h: 1050, series: 'mezi-nami' },
+  { src: P + 'my-day-03', w: 1400, h: 946, series: 'my-day' },
+  { src: P + 'mezi-nami-09', w: 1400, h: 1050, series: 'mezi-nami' },
+  { src: P + 'mezi-nami-10', w: 1400, h: 1050, series: 'mezi-nami' },
+];
+
+export const PHOTO_SERIES = {
+  'mezi-nami': { title: 'Jsou mezi námi', year: '2024', url: 'https://www.behance.net/gallery/211392425/Jsou-mezi-nami' },
+  'my-day': { title: 'My day – Time', year: '2019', url: 'https://www.behance.net/gallery/88067209/My-day-Time' },
+} as const;
 
 export interface ExtraWork {
   title: string;
@@ -70,7 +102,8 @@ export interface SiteContent {
     extra: ExtraWork[];
     photoTitle: string;
     photoText: string;
-    photos: string[];
+    photos: Photo[];
+    seriesLabel: string;
   };
   past: {
     label: string;
@@ -151,22 +184,23 @@ const cs: SiteContent = {
       ux: { title: 'UX design', text: 'Výzkum, informační architektura, wireframy a testování.' },
       grafika: { title: 'Grafika', text: 'Vizuální identity, tiskoviny a digitální grafika.' },
       vyvoj: { title: 'Vývoj aplikací a prototypů', text: 'Funkční PWA, interní nástroje a rychlé prototypy.' },
-      foto: { title: 'Fotografie', text: 'Reportáž, produkt, příroda a lidé.' },
+      foto: { title: 'Fotografie', text: 'Černobílý dokument, lidé a obyčejné dny.' },
     },
     open: 'Otevřít',
     extra: graphics('cs'),
     photoTitle: 'Fotografie',
-    photoText: 'Foťák mám u sebe skoro pořád. Nejvíc mě baví světlo, které nikdo nenaaranžoval: lidé při práci, rostliny v ranním šeru výstavních hal a detaily, kolem kterých se obvykle jen projde.',
-    photos: ['Fotka 1', 'Fotka 2', 'Fotka 3', 'Fotka 4', 'Fotka 5', 'Fotka 6'],
+    photoText: 'Fotím černobíle a nejradši lidi, kteří se před objektivem nepředvádějí. Série Jsou mezi námi vznikla v době, kdy jsem pracoval v sociálních službách. My day – Time je tichý deník jednoho dne poskládaný z hodin, kalendářů a drobností.',
+    photos: PHOTOS,
+    seriesLabel: 'Celé série na Behance',
   },
   past: {
     label: '03 — Minulost',
     title: 'Roky v charitě',
     intro: 'Než jsem začal navrhovat aplikace, chodil jsem za lidmi domů, na ulici i tam, kam se běžně nechodí. Terénní sociální práce mě naučila víc o designu než kterýkoli kurz: řešení, které neobstojí v obyčejném dni skutečného člověka, není řešení.',
     items: [
-      { period: 'Terén', title: 'Charita Olomouc', text: 'Terénní sociální služby. Každodenní práce s lidmi, kteří potřebují oporu, ne další formulář. Rozhovory, doprovody a hledání cesty tam, kde se zdánlivě žádná nenabízí.' },
-      { period: 'Praxe', title: 'Systémy, které v terénu nefungují', text: 'Viděl jsem, jak se důležité informace ztrácejí mezi papíry, tabulkami a telefonáty. Nástroje existovaly, jen nebyly stavěné pro práci mimo kancelář.' },
-      { period: 'Přechod', title: 'Z terénu k RiskLightu', text: 'Z té zkušenosti vznikl RiskLight, aplikace pro práci s klienty a riziky přímo v terénu. První projekt, ve kterém se moje dva světy potkaly v jednom produktu.' },
+      { period: 'Terén', image: P + 'charita-01', title: 'Charita Olomouc', text: 'Terénní sociální služby. Každodenní práce s lidmi, kteří potřebují oporu, ne další formulář. Rozhovory, doprovody a hledání cesty tam, kde se zdánlivě žádná nenabízí.' },
+      { period: 'Praxe', image: P + 'charita-02', title: 'Systémy, které v terénu nefungují', text: 'Viděl jsem, jak se důležité informace ztrácejí mezi papíry, tabulkami a telefonáty. Nástroje existovaly, jen nebyly stavěné pro práci mimo kancelář.' },
+      { period: 'Přechod', image: P + 'charita-03', title: 'Z terénu k RiskLightu', text: 'Z té zkušenosti vznikl RiskLight, aplikace pro práci s klienty a riziky přímo v terénu. První projekt, ve kterém se moje dva světy potkaly v jednom produktu.' },
     ],
     quote: 'Nejlepší rozhraní je to, kterého si člověk ve špatný den ani nevšimne.',
   },
@@ -251,22 +285,23 @@ const en: SiteContent = {
       ux: { title: 'UX design', text: 'Research, information architecture, wireframes and testing.' },
       grafika: { title: 'Graphic design', text: 'Visual identities, print and digital graphics.' },
       vyvoj: { title: 'Apps & prototypes', text: 'Working PWAs, internal tools and rapid prototypes.' },
-      foto: { title: 'Photography', text: 'Reportage, product, nature and people.' },
+      foto: { title: 'Photography', text: 'Black-and-white documentary, people and ordinary days.' },
     },
     open: 'Open',
     extra: graphics('en'),
     photoTitle: 'Photography',
-    photoText: 'I almost always have a camera with me. I like light nobody arranged: people at work, plants in the early dimness of exhibition halls, and details most people walk past.',
-    photos: ['Photo 1', 'Photo 2', 'Photo 3', 'Photo 4', 'Photo 5', 'Photo 6'],
+    photoText: 'I shoot black and white, mostly people who are not performing for the lens. Jsou mezi námi (They are among us) comes from my years in social services. My day – Time is a quiet diary of a single day, pieced together from clocks, calendars and small things.',
+    photos: PHOTOS,
+    seriesLabel: 'Full series on Behance',
   },
   past: {
     label: '03 — Past',
     title: 'Years in charity',
     intro: 'Before I designed apps, I visited people at home, on the street and in places most never go. Outreach social work taught me more about design than any course: a solution that fails on an ordinary day of a real person is not a solution.',
     items: [
-      { period: 'Field', title: 'Charita Olomouc', text: 'Outreach social services. Daily work with people who need support, not another form. Conversations, accompanying people and finding a way where none seemed to exist.' },
-      { period: 'Practice', title: 'Systems that fail in the field', text: 'I saw important information get lost between paper, spreadsheets and phone calls. The tools existed, they just were not built for work outside the office.' },
-      { period: 'Shift', title: 'From the field to RiskLight', text: 'That experience became RiskLight, an app for working with clients and risks right in the field. The first project where my two worlds met in one product.' },
+      { period: 'Field', image: P + 'charita-01', title: 'Charita Olomouc', text: 'Outreach social services. Daily work with people who need support, not another form. Conversations, accompanying people and finding a way where none seemed to exist.' },
+      { period: 'Practice', image: P + 'charita-02', title: 'Systems that fail in the field', text: 'I saw important information get lost between paper, spreadsheets and phone calls. The tools existed, they just were not built for work outside the office.' },
+      { period: 'Shift', image: P + 'charita-03', title: 'From the field to RiskLight', text: 'That experience became RiskLight, an app for working with clients and risks right in the field. The first project where my two worlds met in one product.' },
     ],
     quote: 'The best interface is the one nobody notices on a bad day.',
   },
