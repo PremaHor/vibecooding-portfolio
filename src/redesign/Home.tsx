@@ -577,14 +577,7 @@ function Past() {
           </p>
           {item.image ? (
             <div className="w-full aspect-[4/3] overflow-hidden rounded-md bg-[#24221c]">
-              <img
-                src={`${item.image}-700.webp`}
-                srcSet={`${item.image}-700.webp 700w, ${item.image}.webp 1400w`}
-                sizes="(min-width: 1024px) 34vw, 100vw"
-                alt={stripPlaceholder(item.title)}
-                loading="lazy"
-                className="h-full w-full object-cover grayscale"
-              />
+              <img src={item.image} alt={stripPlaceholder(item.title)} loading="lazy" className={`h-full w-full object-cover ${item.image.includes("/photos/") ? "grayscale" : ""}`} />
             </div>
           ) : (
             <ImagePlaceholder dark label={lang === 'cs' ? `Fotka z charity ${i + 1}` : `Charity photo ${i + 1}`} className="w-full aspect-[4/3] rounded-md" />
@@ -595,6 +588,12 @@ function Past() {
           <p className="text-paper/75 leading-relaxed">
             <Txt>{item.text}</Txt>
           </p>
+          {item.link && (
+            <Link to={item.link.to} className="group inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
+              <span className="link-line pb-0.5">{item.link.label}</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+            </Link>
+          )}
         </article>
       ))}
       <div className="shrink-0 lg:w-[40vw] flex items-center lg:pl-10">
