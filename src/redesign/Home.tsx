@@ -637,6 +637,48 @@ function Past() {
 /* Současnost: Flora Olomouc                                           */
 /* ------------------------------------------------------------------ */
 
+function VisualCard({ item, playLabel }: { key?: React.Key; item: { title: string; note: string; poster: string; video?: string }; playLabel: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure>
+      <div className="relative overflow-hidden rounded-md bg-paper-deep aspect-video">
+        {item.video && playing ? (
+          <video
+            src={item.video}
+            poster={item.poster}
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            controls
+            playsInline
+            muted
+            loop
+          />
+        ) : (
+          <>
+            <img src={item.poster} alt={item.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            {item.video && (
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                className="group absolute inset-0 flex items-center justify-center bg-ink/10 hover:bg-ink/20 transition-colors"
+                aria-label={`${playLabel}: ${item.title}`}
+              >
+                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-paper/90 text-ink font-mono text-[11px] uppercase tracking-[0.18em] transition-transform group-hover:scale-105">
+                  {playLabel}
+                </span>
+              </button>
+            )}
+          </>
+        )}
+      </div>
+      <figcaption className="mt-4">
+        <p className="font-display text-2xl">{item.title}</p>
+        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">{item.note}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Present() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].present;
@@ -714,6 +756,25 @@ function Present() {
           </div>
         </Link>
       </FadeUp>
+
+      <div className="mt-20 sm:mt-28 border-t border-ink/20 pt-10">
+        <div className="grid gap-6 lg:grid-cols-12 mb-10 sm:mb-14">
+          <div className="lg:col-span-5">
+            <Label className="mb-5">{c.visuals.label}</Label>
+            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.visuals.title}</h3>
+          </div>
+          <p className="lg:col-span-6 lg:col-start-7 self-end text-lg leading-relaxed text-ink/75">
+            <Txt>{c.visuals.text}</Txt>
+          </p>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          {c.visuals.items.map((v, i) => (
+            <FadeUp key={v.poster} delay={i * 0.08}>
+              <VisualCard item={v} playLabel={c.visuals.play} />
+            </FadeUp>
+          ))}
+        </div>
+      </div>
 
       <FadeUp className="mt-20 sm:mt-28 rounded-md bg-moss text-paper p-8 sm:p-12 lg:p-16 grid gap-6 lg:grid-cols-12">
         <h3 className="lg:col-span-5 font-display text-3xl sm:text-5xl leading-[1.05]">

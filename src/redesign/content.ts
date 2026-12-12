@@ -125,6 +125,13 @@ export interface SiteContent {
     bridge: string;
     imageAlt: string;
     caseStudy: { label: string; title: string; text: string; cta: string; to: string; image: string; imageAlt: string };
+    visuals: {
+      label: string;
+      title: string;
+      text: string;
+      play: string;
+      items: { title: string; note: string; poster: string; video?: string }[];
+    };
   };
   contact: {
     label: string;
@@ -235,6 +242,16 @@ const cs: SiteContent = {
       image: '/images/projects/octanorm-960.webp',
       imageAlt: 'Aplikace Sklad Octanorm: 3D náhled typového stánku',
     },
+    visuals: {
+      label: 'Vizualizace',
+      title: 'Prostor dřív, než se postaví',
+      text: 'Než se do pavilonu začnou nosit stoly, chci vidět, jak bude akce fungovat. Kolik lidí se vejde, kudy půjdou a kde bude volný průchod. Proto si akce předem stavím ve 3D a provedu jimi kolegy i organizátory.',
+      play: 'Přehrát',
+      items: [
+        { title: 'Adventní setkání seniorů', note: 'Pavilon B · průlet 3D vizualizací · 75 stolů, 300 míst', poster: '/images/flora/advent-poster.webp', video: '/videos/advent-pavilon-b.mp4' },
+        { title: 'Adventní setkání seniorů', note: 'Pavilon B · rozmístění stolů shora', poster: '/images/flora/advent-shora.webp' },
+      ],
+    },
   },
   contact: {
     label: '05 — Kontakt',
@@ -344,6 +361,16 @@ const en: SiteContent = {
       to: '/project/octanorm-sklad',
       image: '/images/projects/octanorm-960.webp',
       imageAlt: 'Octanorm Warehouse app: 3D preview of a standard stand',
+    },
+    visuals: {
+      label: 'Visualisations',
+      title: 'The space before it is built',
+      text: 'Before the first table is carried into a pavilion, I want to see how the event will work: how many people fit, where they will walk and where the aisles stay clear. So I build events in 3D first and walk colleagues and organisers through them.',
+      play: 'Play',
+      items: [
+        { title: 'Advent gathering for seniors', note: 'Pavilion B · 3D fly-through · 75 tables, 300 seats', poster: '/images/flora/advent-poster.webp', video: '/videos/advent-pavilon-b.mp4' },
+        { title: 'Advent gathering for seniors', note: 'Pavilion B · table layout from above', poster: '/images/flora/advent-shora.webp' },
+      ],
     },
   },
   contact: {
