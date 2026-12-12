@@ -637,6 +637,48 @@ function Past() {
 /* Současnost: Flora Olomouc                                           */
 /* ------------------------------------------------------------------ */
 
+function VisualCard({ item, playLabel }: { key?: React.Key; item: { title: string; note: string; poster: string; video?: string }; playLabel: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure>
+      <div className="relative overflow-hidden rounded-md bg-paper-deep aspect-video">
+        {item.video && playing ? (
+          <video
+            src={item.video}
+            poster={item.poster}
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            controls
+            playsInline
+            muted
+            loop
+          />
+        ) : (
+          <>
+            <img src={item.poster} alt={item.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            {item.video && (
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                className="group absolute inset-0 flex items-center justify-center bg-ink/10 hover:bg-ink/20 transition-colors"
+                aria-label={`${playLabel}: ${item.title}`}
+              >
+                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-paper/90 text-ink font-mono text-[11px] uppercase tracking-[0.18em] transition-transform group-hover:scale-105">
+                  {playLabel}
+                </span>
+              </button>
+            )}
+          </>
+        )}
+      </div>
+      <figcaption className="mt-4">
+        <p className="font-display text-2xl">{item.title}</p>
+        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">{item.note}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Present() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].present;
@@ -653,7 +695,15 @@ function Present() {
       </h2>
 
       <motion.div ref={imgRef} style={{ clipPath: inset }} className="mt-14 sm:mt-20">
-        <ImagePlaceholder label={c.imageAlt} className="w-full aspect-[4/3] sm:aspect-[21/9] rounded-md" />
+        <img
+          src="/images/flora/hala-ples.webp"
+          srcSet="/images/flora/hala-ples-800.webp 800w, /images/flora/hala-ples.webp 1600w, /images/flora/hala-ples-2400.webp 2400w"
+          sizes="100vw"
+          alt={c.imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="w-full aspect-[4/3] sm:aspect-[21/9] object-cover rounded-md"
+        />
       </motion.div>
 
       <div className="mt-16 sm:mt-24 grid gap-14 lg:grid-cols-12">
@@ -683,6 +733,87 @@ function Present() {
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">{s.label}</p>
           </FadeUp>
         ))}
+      </div>
+
+      <div className="mt-20 sm:mt-28 border-t border-ink/20 pt-10">
+        <div className="grid gap-6 lg:grid-cols-12 mb-10 sm:mb-14">
+          <div className="lg:col-span-5">
+            <Label className="mb-5">{c.gallery.label}</Label>
+            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.gallery.title}</h3>
+          </div>
+          <p className="lg:col-span-6 lg:col-start-7 self-end text-lg leading-relaxed text-ink/75">
+            <Txt>{c.gallery.text}</Txt>
+          </p>
+        </div>
+        <div className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4">
+          {c.gallery.photos.map((ph, i) => (
+            <FadeUp key={ph.src} delay={(i % 4) * 0.06}>
+              <figure>
+                <div className="overflow-hidden rounded-md bg-paper-deep aspect-[4/3]">
+                  <img
+                    src={`${ph.src}-800.webp`}
+                    srcSet={`${ph.src}-800.webp 800w, ${ph.src}.webp 1600w`}
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    alt={ph.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
+                  />
+                </div>
+                <figcaption className="mt-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ink/60">{ph.caption}</figcaption>
+              </figure>
+            </FadeUp>
+          ))}
+        </div>
+      </div>
+
+      <FadeUp className="mt-20 sm:mt-28">
+        <Link
+          to={c.caseStudy.to}
+          className="group grid gap-8 lg:grid-cols-12 items-center border-t border-ink/20 pt-10"
+        >
+          <div className="lg:col-span-7 overflow-hidden rounded-md bg-paper-deep">
+            <img
+              src={c.caseStudy.image}
+              alt={c.caseStudy.imageAlt}
+              width={960}
+              height={540}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <Label className="mb-5">{c.caseStudy.label}</Label>
+            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.caseStudy.title}</h3>
+            <p className="mt-6 text-lg leading-relaxed text-ink/75">
+              <Txt>{c.caseStudy.text}</Txt>
+            </p>
+            <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] link-line">
+              {c.caseStudy.cta}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+            </span>
+          </div>
+        </Link>
+      </FadeUp>
+
+      <div className="mt-20 sm:mt-28 border-t border-ink/20 pt-10">
+        <div className="grid gap-6 lg:grid-cols-12 mb-10 sm:mb-14">
+          <div className="lg:col-span-5">
+            <Label className="mb-5">{c.visuals.label}</Label>
+            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.visuals.title}</h3>
+          </div>
+          <p className="lg:col-span-6 lg:col-start-7 self-end text-lg leading-relaxed text-ink/75">
+            <Txt>{c.visuals.text}</Txt>
+          </p>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          {c.visuals.items.map((v, i) => (
+            <FadeUp key={v.poster} delay={i * 0.08} className={i === 0 ? 'md:col-span-2' : undefined}>
+              <VisualCard item={v} playLabel={c.visuals.play} />
+            </FadeUp>
+          ))}
+        </div>
       </div>
 
       <FadeUp className="mt-20 sm:mt-28 rounded-md bg-moss text-paper p-8 sm:p-12 lg:p-16 grid gap-6 lg:grid-cols-12">

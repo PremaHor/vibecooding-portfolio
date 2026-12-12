@@ -102,6 +102,32 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 9,
+    slug: "octanorm-sklad",
+    categories: ['ux', 'vyvoj'],
+    title: "Sklad Octanorm",
+    category: "Interní nástroj",
+    description:
+      "Webová aplikace pro sklad dílů Octanorm na Výstavišti Flora Olomouc: evidence dílů, výdejky a vratky na akce a výpočet dílů pro typové stánky s 3D náhledem.",
+    fullDescription:
+      "Sklad Octanorm drží přehled o tisících dílů výstavního systému a spočítá, kolik stánků z nich postavíme.",
+    image: "/images/projects/octanorm.webp",
+    imageWidth: 1600,
+    imageHeight: 900,
+    tags: ["Next.js", "React 19", "TypeScript", "Tailwind", "Firebase", "Cloud Functions", "ExcelJS"],
+    year: "2026",
+    client: "Výstaviště Flora Olomouc",
+    role: "Analýza provozu, UX/UI, vývoj (Next.js, Firebase)",
+    galleryImages: [
+      { src: "/images/projects/octanorm.webp", alt: "Konstrukce: 3D náhled typového stánku 3b se zázemím" },
+      { src: "/images/projects/octanorm-pudorys.webp", alt: "Konstrukce: půdorys stánku" },
+      { src: "/images/projects/octanorm-kusovnik.webp", alt: "Kusovník a počet stánků, které jde ze skladu postavit" },
+      { src: "/images/projects/octanorm-typove.webp", alt: "Typové stánky Výstaviště Flora Olomouc" },
+      { src: "/images/projects/octanorm-sklad.webp", alt: "Katalog dílů ve skladu" },
+      { src: "/images/projects/octanorm-navod.webp", alt: "Návod k aplikaci" },
+    ],
+  },
+  {
     id: 2,
     slug: "adcalc",
     categories: ['vyvoj'],

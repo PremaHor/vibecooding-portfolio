@@ -362,6 +362,68 @@ const cs = {
           ],
         },
       },
+      'octanorm-sklad': {
+        category: 'Interní nástroj',
+        subtitle:
+          'Skladová evidence dílů výstavního systému Octanorm pro Výstaviště Flora Olomouc. Od inventury přes výdejku na akci až po vratku po demontáži.',
+        subtitleLine2: '',
+        description:
+          'Webová aplikace pro sklad dílů Octanorm na Výstavišti Flora Olomouc: evidence 121 druhů dílů, výdejky a vratky na akce a výpočet dílů pro typové stánky s 3D náhledem.',
+        fullDescription:
+          'Sklad Octanorm drží přehled o tisících dílů výstavního systému a odpovídá na otázku, kterou mistr řeší každý týden: kolik stánků z toho, co máme, opravdu postavíme.',
+        quote:
+          'Sklad nepotřeboval další tabulku. Potřeboval odpověď na otázku, kterou na place řešíme každý týden: kolik stánků z toho, co máme, opravdu postavíme.',
+        structured: {
+          goalTitle: 'Kontext',
+          goal:
+            'Na Výstavišti Flora Olomouc se stánky staví z modulárního systému **Octanorm**: stojky, paždíky, panely, pulty, dveře. Ve skladu jsou to **tisíce kusů ve více než stovce druhů**, které během sezóny putují na výstavy a zpátky. Část se vrátí poškozená, něco se ztratí, a přehled o tom, co je opravdu k dispozici, se držel v tabulkách a v hlavách lidí.\n\nKdyž jsem na Floru nastoupil jako mistr realizace, byl sklad Octanorm jedna z prvních věcí, které jsem potřeboval pochopit. Aplikace vznikla jako způsob, jak ho pochopit pořádně, a zároveň to porozumění předat dál.',
+          problemTitle: 'Co nefungovalo',
+          problem: [
+            'Stav skladu se **přepisoval ručně**. Nebylo poznat, kdo, kdy a proč množství změnil, a jedna chyba v buňce tiše rozbila celou bilanci.',
+            'Před každou akcí se díly na stánek **počítaly z hlavy** nebo na papíře. Kolik stojek a paždíků potřebuje stánek 5 × 3 m se zázemím, věděl hlavně ten, kdo ho stavěl už mnohokrát.',
+            'Po demontáži nebylo hned jasné, **co se vrátilo, co je poškozené a co chybí**. Ztráty se tak ukazovaly až při další stavbě, kdy už bylo pozdě.',
+          ],
+          solutionTitle: 'Řešení',
+          solution:
+            '**Sklad Octanorm** je webová aplikace na **Next.js, Reactu a TypeScriptu** s backendem ve **Firebase** (Firestore, Authentication, Cloud Functions), nasazená na **Vercelu**.\n\nKaždý díl má čtyři přihrádky: **použitelné ve skladu, poškozené, vydané na akcích a vyřazené**. Množství se nikdy nepřepisuje ručně. Mění ho jen **doklady**: výdejka na akci, vratka z akce, příjemka, poškození, oprava, odpis a inventurní korekce. Doklady se nemažou, chyba se opravuje **stornem**, takže historie zůstává čitelná. Stav a pohyby zapisují výhradně **serverové funkce v transakci** a výchozí stav vychází z **fyzické inventury**.\n\nNejvíc práce ušetří modul **Konstrukce**. Zná **typové stánky Výstaviště Flora** podle oficiální nabídky, vykreslí je ve **3D i v půdorysu**, spočítá kusovník a ukáže, **kolik takových stánků se z aktuálního skladu dá postavit**. Jedním tlačítkem z něj vznikne výdejka na akci nebo seznam k vychystání.',
+          benefitsTitle: 'Co aplikace umí',
+          benefits: [
+            '**katalog 121 druhů dílů** s vyhledáváním podle kódu, názvu i umístění a exportem do Excelu',
+            '**akce s termínem** od montáže do demontáže, přehled o tom, co je venku a co se má vrátit, upozornění na souběh akcí',
+            '**výdejka a vratka**: aplikace sama nabídne, co je na akci venku, vyplňují se jen poškozené a ztracené kusy',
+            '**konstrukce stánků** s 3D náhledem, půdorysem, kusovníkem a výpočtem, kolik stánků ze skladu postavíme',
+            '**role** administrátor, vedoucí skladu a pracovník, přihlášení e-mailem a heslem',
+            '**nápověda přímo v rozhraní** (vysvětlivky u pojmů, panely „Jak to funguje“) a návod k vytištění',
+            '**import z Excelu** a lokální režim, ve kterém aplikace běží i bez připojení k Firebase',
+          ],
+          processTitle: 'Proces',
+          process: [
+            '**Pochopit sklad** Projít katalog, kódy dílů a to, jak se z nich doopravdy staví. Výchozí data podle fyzické inventury.',
+            '**Data dřív než obrazovky** Rozhodnutí, že se množství nepřepisuje, ale doklady ho jen přesouvají mezi přihrádkami. Z toho vyplynulo všechno ostatní.',
+            '**Konstrukce podle reality** Typové stánky převzaté z nabídky a výkresů Flory, pravidla kusovníku nastavitelná podle praxe. Kde výkres chyběl, aplikace to otevřeně označí jako odhad.',
+            '**Akce, výdejky, vratky** Celý cyklus jedné výstavy od vychystání po uzavření, včetně storna chybného dokladu.',
+            '**Nápověda a návod** Aplikaci budou používat lidé ze skladu, ne vývojáři. Proto vysvětlivka u každého pojmu a návod, který jde vytisknout.',
+          ],
+          challengesTitle: 'Výzvy',
+          challenges: [
+            '**Obor, který jsem teprve poznával** Na Floře jsem krátce. Stavba aplikace mě donutila pochopit sklad do posledního paždíku rychleji, než by to šlo jen z praxe.',
+            '**Čísla, kterým jde věřit** Podle skladu se objednává a plánuje. Proto pohyby jen přes transakce na serveru, žádné mazání a storno místo přepisování.',
+            '**Jednoduchost pro sklad** Rozhraní musí zvládnout člověk mezi dvěma montážemi, na tabletu a bez školení. Každá obrazovka proto začíná tím, co se na ní dělá a proč.',
+          ],
+          statsTitle: 'Čísla',
+          stats: [
+            '**121** druhů dílů v katalogu',
+            '**14** typových stánků Flory',
+            '**7** druhů skladových dokladů',
+          ],
+          lessonsTitle: 'Co mi projekt dal',
+          lessons: [
+            'Nejrychlejší cesta, jak pochopit nový provoz, je **zkusit ho popsat v datech**. Kde model nesedí, tam je otázka, kterou je potřeba položit na place.',
+            'Potvrzení, že **práce v terénu a návrh softwaru se navzájem potřebují**. Aplikace vznikla z problémů, které vidím při stavbě, ne od stolu.',
+            '**Poctivost v rozhraní**: když je něco odhad, aplikace to řekne. Lidé pak věří i všemu ostatnímu.',
+          ],
+        },
+      },
       'kviz-pwa': {
         category: 'PWA',
         videoEmbedTitle: 'Kvíz PWA: průchod aplikací (YouTube)',
