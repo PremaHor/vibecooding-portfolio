@@ -13,7 +13,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
-import { SITE_CONTENT, type CategoryId } from './content';
+import { SITE_CONTENT, PHOTO_SERIES, stripPlaceholder, type CategoryId } from './content';
 import { EASE, FadeUp, ImagePlaceholder, Label, MaskLines, Txt } from './ui';
 import { ContactSection } from './Contact';
 import { scrollToId } from './scroll';
@@ -256,7 +256,7 @@ function Work() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].work;
   const [filter, setFilter] = useState<Filter>('all');
-  const [hovered, setHovered] = useState<Project | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
   const fine = useFinePointer();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -359,8 +359,8 @@ function Work() {
             >
               <Link
                 to={`/project/${p.slug}`}
-                onMouseEnter={() => setHovered(p)}
-                onFocus={() => setHovered(p)}
+                onMouseEnter={() => setHovered(p.slug)}
+                onFocus={() => setHovered(p.slug)}
                 className="group grid grid-cols-12 items-center gap-x-4 gap-y-4 py-6 sm:py-8 lg:py-10"
               >
                 {!fine && (
@@ -389,7 +389,7 @@ function Work() {
               </Link>
             </motion.li>
           ))}
-          {extras.map((e) => (
+          {extras.map((e, i) => (
             <motion.li
               key={e.title}
               layout
@@ -398,16 +398,35 @@ function Work() {
               exit={{ opacity: 0 }}
               className="border-b border-ink/20"
             >
-              <div className="grid grid-cols-12 items-center gap-x-4 gap-y-2 py-6 sm:py-8 lg:py-10 text-ink/70">
-                <span className="col-span-2 sm:col-span-1 font-mono text-xs text-ink/40">—</span>
-                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none">
+              <a
+                href={e.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => e.image && setHovered(e.title)}
+                onFocus={() => e.image && setHovered(e.title)}
+                className="group grid grid-cols-12 items-center gap-x-4 gap-y-4 py-6 sm:py-8 lg:py-10"
+              >
+                {!fine && e.image && (
+                  <div className="col-span-12 overflow-hidden rounded-md bg-paper-deep aspect-[808/632]">
+                    <img src={e.image} alt="" loading="lazy" width={808} height={632} className="h-full w-full object-cover" />
+                  </div>
+                )}
+                <span className="col-span-2 sm:col-span-1 font-mono text-xs text-ink/50">
+                  {String(projects.length + i + 1).padStart(2, '0')}
+                </span>
+                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:serif-italic">
                   <Txt>{e.title}</Txt>
                 </span>
-                <span className="col-span-8 col-start-3 sm:col-start-auto sm:col-span-3 text-sm">
+                <span className="col-span-8 col-start-3 sm:col-start-auto sm:col-span-3 text-sm text-ink/65">
                   {catLabel(e.category)} · {e.note}
                 </span>
-                <span className="col-span-2 text-right font-mono text-xs">{e.year}</span>
-              </div>
+                <span className="col-span-2 flex items-center justify-end gap-3 font-mono text-xs text-ink/60">
+                  {e.year}
+                  <span className="hidden sm:inline text-[10px] tracking-[0.12em] uppercase">Behance</span>
+                  <ArrowUpRight className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45 group-hover:text-clay" aria-hidden />
+                </span>
+                <span className="sr-only">{lang === 'cs' ? '(otevře Behance v novém okně)' : '(opens Behance in a new tab)'}</span>
+              </a>
             </motion.li>
           ))}
         </AnimatePresence>
@@ -431,7 +450,16 @@ function Work() {
               loading="lazy"
               className={`absolute inset-0 h-full w-full bg-paper-deep transition-opacity duration-300 ${
                 p.thumbObjectFit === 'contain' ? 'object-contain' : 'object-cover'
-              } ${hovered?.slug === p.slug ? 'opacity-100' : 'opacity-0'}`}
+              } ${hovered === p.slug ? 'opacity-100' : 'opacity-0'}`}
+            />
+          ))}
+          {c.extra.filter((e) => e.image).map((e) => (
+            <img
+              key={e.title}
+              src={e.image}
+              alt=""
+              loading="lazy"
+              className={`absolute inset-0 h-full w-full object-cover bg-paper-deep transition-opacity duration-300 ${hovered === e.title ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
         </motion.div>
@@ -456,15 +484,34 @@ function Work() {
               </p>
             </div>
             <div className="columns-2 md:columns-3 gap-3 sm:gap-5 [&>*]:mb-3 sm:[&>*]:mb-5">
-              {c.photos.map((label, i) => (
-                <FadeUp key={label} delay={(i % 3) * 0.08} y={24}>
-                  <ImagePlaceholder
-                    label={label}
-                    className={`w-full rounded-md ${['aspect-[3/4]', 'aspect-[4/3]', 'aspect-square', 'aspect-[4/5]', 'aspect-[3/2]', 'aspect-[3/4]'][i % 6]}`}
-                  />
+              {c.photos.map((ph, i) => (
+                <FadeUp key={ph.src} delay={(i % 3) * 0.08} y={24}>
+                  <figure className="group relative overflow-hidden rounded-md bg-paper-deep">
+                    <img
+                      src={`${ph.src}-700.webp`}
+                      srcSet={`${ph.src}-700.webp 700w, ${ph.src}.webp 1400w`}
+                      sizes="(min-width: 768px) 33vw, 50vw"
+                      width={ph.w}
+                      height={ph.h}
+                      loading="lazy"
+                      alt={`${PHOTO_SERIES[ph.series].title}, ${lang === 'cs' ? 'fotografie' : 'photo'} ${i + 1}`}
+                      className="block w-full h-auto grayscale transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                    />
+                    <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 p-3 font-mono text-[10px] uppercase tracking-[0.16em] text-paper bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      {PHOTO_SERIES[ph.series].title} · {PHOTO_SERIES[ph.series].year}
+                    </figcaption>
+                  </figure>
                 </FadeUp>
               ))}
             </div>
+            <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60 flex flex-wrap gap-x-6 gap-y-2">
+              <span>{c.seriesLabel}:</span>
+              {Object.values(PHOTO_SERIES).map((se) => (
+                <a key={se.url} href={se.url} target="_blank" rel="noopener noreferrer" className="link-line pb-0.5 text-ink">
+                  {se.title} ↗
+                </a>
+              ))}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -528,13 +575,25 @@ function Past() {
             <span className="text-clay mr-3">0{i + 1}</span>
             <Txt>{item.period}</Txt>
           </p>
-          <ImagePlaceholder dark label={lang === 'cs' ? `Fotka z charity ${i + 1}` : `Charity photo ${i + 1}`} className="w-full aspect-[4/3] rounded-md" />
+          {item.image ? (
+            <div className="w-full aspect-[4/3] overflow-hidden rounded-md bg-[#24221c]">
+              <img src={item.image} alt={stripPlaceholder(item.title)} loading="lazy" className={`h-full w-full object-cover ${item.image.includes("/photos/") ? "grayscale" : ""}`} />
+            </div>
+          ) : (
+            <ImagePlaceholder dark label={lang === 'cs' ? `Fotka z charity ${i + 1}` : `Charity photo ${i + 1}`} className="w-full aspect-[4/3] rounded-md" />
+          )}
           <h3 className="font-display text-3xl sm:text-4xl leading-tight">
             <Txt>{item.title}</Txt>
           </h3>
           <p className="text-paper/75 leading-relaxed">
             <Txt>{item.text}</Txt>
           </p>
+          {item.link && (
+            <Link to={item.link.to} className="group inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
+              <span className="link-line pb-0.5">{item.link.label}</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+            </Link>
+          )}
         </article>
       ))}
       <div className="shrink-0 lg:w-[40vw] flex items-center lg:pl-10">
