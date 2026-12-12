@@ -42,14 +42,14 @@ export const criticalTranslations = {
       privacyLink: 'Zásady ochrany soukromí',
     },
     seo: {
-      pageTitle: 'Přemysl Horák | Funkční prototypy digitálních produktů s AI',
-      twitterTitle: 'Přemysl Horák | Funkční prototypy digitálních produktů s AI',
+      pageTitle: 'Přemysl Horák | UX, grafika, aplikace a fotografie',
+      twitterTitle: 'Přemysl Horák | UX, grafika, aplikace a fotografie',
       metaDescription:
-        'Přemysl Horák: vývojář a designér. Rychle staví funkční prototypy digitálních produktů pomocí AI nástrojů. Od nápadu přes design až po spuštění.',
+        'Přemysl Horák: designér, vývojář a fotograf z Olomouce. UX, grafika, aplikace a prototypy, fotografie a realizace výstav na Floře Olomouc.',
       ogDescription:
-        'Přemysl Horák: vývojář a designér. Rychle staví funkční prototypy digitálních produktů pomocí AI nástrojů. Od nápadu přes design až po spuštění.',
+        'Přemysl Horák: designér, vývojář a fotograf z Olomouce. UX, grafika, aplikace a prototypy, fotografie a realizace výstav na Floře Olomouc.',
       jsonLdDescription:
-        'Přemysl Horák: vývojář a designér. Rychle staví funkční prototypy digitálních produktů pomocí AI nástrojů. Od nápadu přes design až po spuštění.',
+        'Přemysl Horák: designér, vývojář a fotograf z Olomouce. UX, grafika, aplikace a prototypy, fotografie a realizace výstav na Floře Olomouc.',
       ogLocale: 'cs_CZ',
       ogLocaleAlternate: 'en_US',
     },
@@ -95,14 +95,14 @@ export const criticalTranslations = {
       privacyLink: 'Privacy policy',
     },
     seo: {
-      pageTitle: 'Premysl Horak | Functional digital product prototypes with AI',
-      twitterTitle: 'Premysl Horak | Functional digital product prototypes with AI',
+      pageTitle: 'Přemysl Horák | UX, graphic design, apps and photography',
+      twitterTitle: 'Přemysl Horák | UX, graphic design, apps and photography',
       metaDescription:
-        'Premysl Horak (Přemysl Horák): developer and designer. Builds functional prototypes of digital products fast with AI tooling, from idea through design to launch.',
+        'Přemysl Horák: designer, developer and photographer from Olomouc. UX, graphic design, apps and prototypes, photography and exhibition building at Flora Olomouc.',
       ogDescription:
-        'Premysl Horak (Přemysl Horák): developer and designer. Builds functional prototypes of digital products fast with AI tooling, from idea through design to launch.',
+        'Přemysl Horák: designer, developer and photographer from Olomouc. UX, graphic design, apps and prototypes, photography and exhibition building at Flora Olomouc.',
       jsonLdDescription:
-        'Premysl Horak (Přemysl Horák): developer and designer. Builds functional prototypes of digital products fast with AI tooling, from idea through design to launch.',
+        'Přemysl Horák: designer, developer and photographer from Olomouc. UX, graphic design, apps and prototypes, photography and exhibition building at Flora Olomouc.',
       ogLocale: 'en_US',
       ogLocaleAlternate: 'cs_CZ',
     },

@@ -7,8 +7,6 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { translationsPromise } from '../i18n/translations';
 import { projectLocaleField } from '../i18n/projectLocale';
 import { PROJECTS, getImageSrcSet, getProjectImageSrcSet } from '../shared/data';
-import { Navbar } from './Navbar';
-import { Footer } from './Footer';
 
 const renderWithBold = (text: string, lang: 'cs' | 'en'): React.ReactNode => {
   const lines = text.split('\n');
@@ -17,7 +15,7 @@ const renderWithBold = (text: string, lang: 'cs' | 'en'): React.ReactNode => {
     const parts = line.split(/(\*\*[^*]+\*\*)/g);
     const content = parts.map((part, i) =>
       part.startsWith('**') && part.endsWith('**') ? (
-        <strong key={`${lineIdx}-${i}`} className="font-semibold text-white/95">{part.slice(2, -2)}</strong>
+        <strong key={`${lineIdx}-${i}`} className="font-semibold text-ink/95">{part.slice(2, -2)}</strong>
       ) : (
         part
       )
@@ -49,15 +47,15 @@ interface StructuredExtended extends StructuredBase {
 }
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-white/50 mb-3 sm:mb-4">{children}</h3>
+  <h3 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-ink/50 mb-3 sm:mb-4">{children}</h3>
 );
 
 const SectionParagraph = ({ text, lang }: { key?: React.Key; text: string; lang: 'cs' | 'en' }) => (
-  <p className="text-sm sm:text-base md:text-lg text-white/80 leading-[1.7] font-light">{renderWithBold(text, lang)}</p>
+  <p className="text-sm sm:text-base md:text-lg text-ink/80 leading-[1.7] font-light">{renderWithBold(text, lang)}</p>
 );
 
 const SectionList = ({ items, lang }: { items: readonly string[]; lang: 'cs' | 'en' }) => (
-  <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base md:text-lg text-white/80 leading-[1.6] font-light list-disc list-inside marker:text-[var(--color-vibe-orange)]">
+  <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base md:text-lg text-ink/80 leading-[1.6] font-light list-disc list-inside marker:text-[var(--color-vibe-orange)]">
     {items.map((item, i) => (
       <li key={i}>{renderWithBold(item, lang)}</li>
     ))}
@@ -101,30 +99,30 @@ const ProjectStructuredContent = ({ tr, lang }: { tr: StructuredBase; lang: 'cs'
 
       {extended && (
         <>
-          <div className="border-t border-white/5 pt-10 sm:pt-14">
+          <div className="border-t border-ink/5 pt-10 sm:pt-14">
             <SectionHeading>{t_(tr.processTitle, lang)}</SectionHeading>
             <ol className="space-y-4 sm:space-y-5">
               {tr.process.map((step, i) => (
                 <li key={i} className="flex gap-4 items-start">
                   <span className="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--color-vibe-orange)]/15 text-[var(--color-vibe-orange)] flex items-center justify-center text-xs sm:text-sm font-bold mt-0.5">{i + 1}</span>
-                  <p className="text-sm sm:text-base md:text-lg text-white/80 leading-[1.7] font-light">{renderWithBold(step, lang)}</p>
+                  <p className="text-sm sm:text-base md:text-lg text-ink/80 leading-[1.7] font-light">{renderWithBold(step, lang)}</p>
                 </li>
               ))}
             </ol>
           </div>
 
-          <div className="border-t border-white/5 pt-10 sm:pt-14">
+          <div className="border-t border-ink/5 pt-10 sm:pt-14">
             <SectionHeading>{t_(tr.challengesTitle, lang)}</SectionHeading>
             <div className="space-y-4 sm:space-y-5">
               {tr.challenges.map((ch, i) => (
-                <div key={i} className="p-4 sm:p-5 rounded-xl bg-white/[0.03] border border-white/5">
-                  <p className="text-sm sm:text-base md:text-lg text-white/80 leading-[1.7] font-light">{renderWithBold(ch, lang)}</p>
+                <div key={i} className="p-4 sm:p-5 rounded-xl bg-ink/[0.03] border border-ink/5">
+                  <p className="text-sm sm:text-base md:text-lg text-ink/80 leading-[1.7] font-light">{renderWithBold(ch, lang)}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="border-t border-white/5 pt-10 sm:pt-14">
+          <div className="border-t border-ink/5 pt-10 sm:pt-14">
             <SectionHeading>{t_(tr.statsTitle, lang)}</SectionHeading>
             <div className="grid grid-cols-3 gap-4 sm:gap-6">
               {tr.stats.map((stat, i) => {
@@ -132,16 +130,16 @@ const ProjectStructuredContent = ({ tr, lang }: { tr: StructuredBase; lang: 'cs'
                 const value = match ? match[1] : stat;
                 const label = match ? match[2] : '';
                 return (
-                  <div key={i} className="text-center p-4 sm:p-6 rounded-xl bg-white/[0.03] border border-white/5">
-                    <p className="text-lg sm:text-2xl md:text-3xl font-bold text-white/95 mb-1">{t_(value, lang)}</p>
-                    {label && <p className="text-xs sm:text-sm text-white/50 font-light">{t_(label, lang)}</p>}
+                  <div key={i} className="text-center p-4 sm:p-6 rounded-xl bg-ink/[0.03] border border-ink/5">
+                    <p className="text-lg sm:text-2xl md:text-3xl font-bold text-ink/95 mb-1">{t_(value, lang)}</p>
+                    {label && <p className="text-xs sm:text-sm text-ink/50 font-light">{t_(label, lang)}</p>}
                   </div>
                 );
               })}
             </div>
           </div>
 
-          <div className="border-t border-white/5 pt-10 sm:pt-14">
+          <div className="border-t border-ink/5 pt-10 sm:pt-14">
             <SectionHeading>{t_(tr.lessonsTitle, lang)}</SectionHeading>
             <SectionList items={tr.lessons} lang={lang} />
           </div>
@@ -242,9 +240,8 @@ export const ProjectPage = () => {
   if (!project) return <div>{lang === 'cs' ? fixCzechTypography(t.project.notFound) : fixDashes(t.project.notFound)}</div>;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }} className="min-h-screen bg-[var(--color-vibe-black)] text-white">
-      <Navbar theme="dark" isProjectPage />
-      <main id="main-content" role="main" className="pt-nav-safe pb-0">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }} className="min-h-screen bg-paper text-ink">
+      <div className="pt-nav-safe pb-0">
         <section className="px-4 sm:px-6 md:px-8 lg:px-12 mb-20 sm:mb-24 md:mb-32">
           <div className="max-w-7xl mx-auto">
             <div className="overflow-hidden mb-8">
@@ -252,11 +249,11 @@ export const ProjectPage = () => {
                 {lang === 'cs' ? fixCzechTypography(tr?.category ?? project.category) : fixDashes(tr?.category ?? project.category ?? '')} / {project.year}
               </motion.span>
             </div>
-            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }} className="font-display text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase leading-[1.08] mb-4 sm:mb-6">
+            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }} className="font-display text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.08] mb-4 sm:mb-6">
               {lang === 'cs' ? fixCzechTypography(displayTitle) : fixDashes(displayTitle)}
             </motion.h1>
             {tr && 'subtitle' in tr && tr.subtitle ? (
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-base sm:text-lg text-white/50 font-light max-w-2xl mb-12 sm:mb-20">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-base sm:text-lg text-ink/50 font-light max-w-2xl mb-12 sm:mb-20">
                 {lang === 'cs' ? fixCzechTypography(tr.subtitle as string) : fixDashes(tr.subtitle as string)}
                 {'subtitleLine2' in tr && tr.subtitleLine2 && (<><br className="hidden md:block" /><span className="md:hidden"> </span>{lang === 'cs' ? fixCzechTypography(tr.subtitleLine2 as string) : fixDashes(tr.subtitleLine2 as string)}</> )}
               </motion.p>
@@ -269,12 +266,12 @@ export const ProjectPage = () => {
               transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
               className={
                 compactDetailPreview
-                  ? `mx-auto w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] rounded-2xl sm:rounded-[2rem] overflow-hidden bg-white/5 shadow-2xl ${
+                  ? `mx-auto w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] rounded-2xl sm:rounded-[2rem] overflow-hidden bg-ink/5 shadow-2xl ${
                       hasGallery ? 'cursor-zoom-in' : ''
                     }`
                   : project.detailImage
-                  ? `w-full rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-white/5 shadow-2xl flex justify-center items-start ${hasGallery ? 'cursor-zoom-in' : ''}`
-                  : `aspect-[16/9] w-full rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-white/5 shadow-2xl ${hasGallery ? 'cursor-zoom-in' : ''}`
+                  ? `w-full rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-ink/5 shadow-2xl flex justify-center items-start ${hasGallery ? 'cursor-zoom-in' : ''}`
+                  : `aspect-[16/9] w-full rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-ink/5 shadow-2xl ${hasGallery ? 'cursor-zoom-in' : ''}`
               }
               onClick={hasGallery ? () => setLightboxIndex(0) : undefined}
               role={hasGallery ? 'button' : undefined}
@@ -325,10 +322,10 @@ export const ProjectPage = () => {
 
             {project.youtubeVideoId && (
               <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }} className="mt-12 sm:mt-16 md:mt-20">
-                <h2 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-white/50 mb-4 sm:mb-5">
+                <h2 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-ink/50 mb-4 sm:mb-5">
                   {lang === 'cs' ? fixCzechTypography(t.project.videoUserFlow) : fixDashes(t.project.videoUserFlow)}
                 </h2>
-                <div className="aspect-video w-full rounded-2xl sm:rounded-[2rem] overflow-hidden bg-black border border-white/10 shadow-2xl">
+                <div className="aspect-video w-full rounded-2xl sm:rounded-[2rem] overflow-hidden bg-paper border border-ink/10 shadow-2xl">
                   <iframe
                     className="h-full w-full"
                     src={`https://www.youtube-nocookie.com/embed/${project.youtubeVideoId}?rel=0`}
@@ -356,7 +353,7 @@ export const ProjectPage = () => {
                     href={`https://www.youtube.com/watch?v=${project.youtubeVideoId}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-mono text-white/70 hover:text-[var(--color-vibe-orange)] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-mono text-ink/70 hover:text-[var(--color-vibe-orange)] transition-colors"
                   >
                     {lang === 'cs' ? fixCzechTypography(t.project.openOnYoutube) : fixDashes(t.project.openOnYoutube)}
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -379,8 +376,8 @@ export const ProjectPage = () => {
 
             <AnimatePresence>
               {lightboxIndex !== null && project.galleryImages && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 safe-area-inset" onClick={() => setLightboxIndex(null)} role="dialog" aria-modal="true" aria-label={lang === 'cs' ? 'Zvětšený náhled obrázku' : 'Enlarged image view'}>
-                  <button type="button" onClick={() => setLightboxIndex(null)} className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={lang === 'cs' ? 'Zavřít' : 'Close'}>
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-paper/95 p-4 safe-area-inset" onClick={() => setLightboxIndex(null)} role="dialog" aria-modal="true" aria-label={lang === 'cs' ? 'Zvětšený náhled obrázku' : 'Enlarged image view'}>
+                  <button type="button" onClick={() => setLightboxIndex(null)} className="absolute top-4 right-4 z-10 p-2 rounded-full bg-ink/10 text-ink hover:bg-ink/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={lang === 'cs' ? 'Zavřít' : 'Close'}>
                     <X className="w-6 h-6" />
                   </button>
                   {project.galleryImages.length > 1 && (
@@ -391,7 +388,7 @@ export const ProjectPage = () => {
                           e.stopPropagation();
                           setLightboxIndex((prev) => (prev === null ? 0 : (prev - 1 + project.galleryImages!.length) % project.galleryImages!.length));
                         }}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-ink/10 text-ink hover:bg-ink/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                         aria-label={lang === 'cs' ? 'Předchozí obrázek' : 'Previous image'}
                       >
                         <ArrowLeft className="w-6 h-6" />
@@ -402,7 +399,7 @@ export const ProjectPage = () => {
                           e.stopPropagation();
                           setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % project.galleryImages!.length));
                         }}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-ink/10 text-ink hover:bg-ink/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                         aria-label={lang === 'cs' ? 'Další obrázek' : 'Next image'}
                       >
                         <ArrowRight className="w-6 h-6" />
@@ -421,43 +418,43 @@ export const ProjectPage = () => {
         <section className="px-4 sm:px-6 md:px-8 lg:px-12 mb-24 sm:mb-32 md:mb-40">
           <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-20 sm:gap-28 md:gap-36">
             <div className="md:col-span-2">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display uppercase mb-10 sm:mb-14">{lang === 'cs' ? fixCzechTypography(t.project.about) : fixDashes(t.project.about)}</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display mb-10 sm:mb-14">{lang === 'cs' ? fixCzechTypography(t.project.about) : fixDashes(t.project.about)}</h2>
               {tr && 'structured' in tr && tr.structured ? (
                 <ProjectStructuredContent tr={tr.structured} lang={lang} />
               ) : (
-                <p className="text-sm sm:text-base md:text-lg text-white/80 leading-[1.7] mb-10 sm:mb-16 font-light">
+                <p className="text-sm sm:text-base md:text-lg text-ink/80 leading-[1.7] mb-10 sm:mb-16 font-light">
                   {lang === 'cs' ? fixCzechTypography(tr?.fullDescription ?? project.fullDescription) : fixDashes(tr?.fullDescription ?? project.fullDescription ?? '')}
                 </p>
               )}
-              <div className="grid grid-cols-2 gap-10 sm:gap-14 md:gap-20 border-t border-white/5 pt-14 sm:pt-20">
+              <div className="grid grid-cols-2 gap-10 sm:gap-14 md:gap-20 border-t border-ink/5 pt-14 sm:pt-20">
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-white/50 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.client) : fixDashes(t.project.client)}</h4>
-                  <p className="text-lg sm:text-xl md:text-2xl font-display uppercase">{lang === 'cs' ? fixCzechTypography(displayClient) : fixDashes(displayClient)}</p>
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.client) : fixDashes(t.project.client)}</h4>
+                  <p className="text-lg sm:text-xl md:text-2xl font-display">{lang === 'cs' ? fixCzechTypography(displayClient) : fixDashes(displayClient)}</p>
                 </div>
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-white/50 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.role) : fixDashes(t.project.role)}</h4>
-                  <p className="text-lg sm:text-xl md:text-2xl font-display uppercase">{lang === 'cs' ? fixCzechTypography(displayRole) : fixDashes(displayRole)}</p>
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.role) : fixDashes(t.project.role)}</h4>
+                  <p className="text-lg sm:text-xl md:text-2xl font-display">{lang === 'cs' ? fixCzechTypography(displayRole) : fixDashes(displayRole)}</p>
                 </div>
               </div>
             </div>
             <div className="space-y-8 sm:space-y-12">
               <div>
-                <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-white/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.tech) : fixDashes(t.project.tech)}</h4>
+                <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.tech) : fixDashes(t.project.tech)}</h4>
                 {tr && 'techNote' in tr && tr.techNote && (
-                  <p className="text-xs sm:text-sm text-white/60 leading-relaxed mb-4 font-light">
+                  <p className="text-xs sm:text-sm text-ink/60 leading-relaxed mb-4 font-light">
                     {lang === 'cs' ? fixCzechTypography(tr.techNote as string) : fixDashes(tr.techNote as string)}
                   </p>
                 )}
                 <div className="flex flex-wrap gap-2 sm:gap-3">
                   {project.tags.map(tag => (
-                    <span key={tag} className="px-3 sm:px-5 py-1.5 sm:py-2 border border-white/10 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-widest bg-white/5">{tag}</span>
+                    <span key={tag} className="px-3 sm:px-5 py-1.5 sm:py-2 border border-ink/10 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-widest bg-ink/5">{tag}</span>
                   ))}
                 </div>
               </div>
               {((project.websiteUrls && project.websiteUrls.length > 0) ||
                 (project.notionCaseStudyUrl && tr && 'notionCaseStudyLabel' in tr && tr.notionCaseStudyLabel)) && (
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-white/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.relatedLinks) : fixDashes(t.project.relatedLinks)}</h4>
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.relatedLinks) : fixDashes(t.project.relatedLinks)}</h4>
                   <div className="flex flex-wrap gap-3">
                     {project.websiteUrls?.map((link) => {
                       const label = t.project.websiteLinkLabels[link.labelKey];
@@ -468,7 +465,7 @@ export const ProjectPage = () => {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-2.5 min-h-[44px] border border-white/20 rounded-full text-sm font-mono text-white/90 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all break-words max-w-full"
+                          className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-2.5 min-h-[44px] border border-ink/20 rounded-full text-sm font-mono text-ink/90 hover:bg-ink/10 hover:border-ink/30 hover:text-ink transition-all break-words max-w-full"
                         >
                           <span className="break-all">{lang === 'cs' ? fixCzechTypography(label) : fixDashes(label)}</span>
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -476,7 +473,7 @@ export const ProjectPage = () => {
                       );
                     })}
                     {project.notionCaseStudyUrl && tr && 'notionCaseStudyLabel' in tr && tr.notionCaseStudyLabel && (
-                      <a href={project.notionCaseStudyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-2.5 min-h-[44px] border border-white/20 rounded-full text-sm font-mono text-white/90 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all break-words max-w-full">
+                      <a href={project.notionCaseStudyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-2.5 min-h-[44px] border border-ink/20 rounded-full text-sm font-mono text-ink/90 hover:bg-ink/10 hover:border-ink/30 hover:text-ink transition-all break-words max-w-full">
                         <span className="break-all">{lang === 'cs' ? fixCzechTypography(tr.notionCaseStudyLabel as string) : fixDashes(tr.notionCaseStudyLabel as string)}</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       </a>
@@ -486,14 +483,14 @@ export const ProjectPage = () => {
               )}
               {tr && 'prototypeOnRequest' in tr && tr.prototypeOnRequest && (
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-white/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.prototype) : fixDashes(t.project.prototype)}</h4>
-                  <p className="text-sm text-white/75 leading-relaxed font-light">
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.prototype) : fixDashes(t.project.prototype)}</h4>
+                  <p className="text-sm text-ink/75 leading-relaxed font-light">
                     {lang === 'cs' ? fixCzechTypography(tr.prototypeOnRequest as string) : fixDashes(tr.prototypeOnRequest as string)}
                   </p>
                 </div>
               )}
-              <div className="p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10">
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed italic">
+              <div className="p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-ink/5 border border-ink/10">
+                <p className="text-xs sm:text-sm text-ink/80 leading-relaxed italic">
                   "{lang === 'cs' ? fixCzechTypography(tr?.quote ?? project.quote ?? t.project.defaultQuote) : fixDashes(tr?.quote ?? project.quote ?? t.project.defaultQuote ?? '')}"
                 </p>
               </div>
@@ -501,7 +498,7 @@ export const ProjectPage = () => {
           </div>
         </section>
 
-        <Link to={`/project/${nextProject.slug}`} className="group block relative py-24 sm:py-32 md:py-40 px-4 sm:px-6 md:px-8 lg:px-12 bg-white text-black overflow-hidden">
+        <Link to={`/project/${nextProject.slug}`} className="group block relative py-24 sm:py-32 md:py-40 px-4 sm:px-6 md:px-8 lg:px-12 bg-ink text-paper overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img
               src={nextProject.thumbImage ?? nextProject.image}
@@ -522,25 +519,24 @@ export const ProjectPage = () => {
             <div
               className={`absolute inset-0 transition-colors duration-500 ${
                 nextProject.thumbObjectFit === "contain"
-                  ? "bg-white/55 group-hover:bg-white/45"
-                  : "bg-white/80 group-hover:bg-white/70"
+                  ? "bg-ink/55 group-hover:bg-ink/45"
+                  : "bg-ink/80 group-hover:bg-ink/70"
               }`}
               aria-hidden
             />
           </div>
           <div className="absolute inset-0 z-[1] bg-[var(--color-vibe-orange)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[0.16, 1, 0.3, 1]" />
           <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
-            <span className="text-[10px] font-bold uppercase tracking-[0.35em] mb-6 text-black/60 group-hover:text-black/70 transition-all">{lang === 'cs' ? fixCzechTypography(t.project.nextProject) : fixDashes(t.project.nextProject)}</span>
-            <h2 className="font-display text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase leading-[1.05] mb-10 sm:mb-14 group-hover:text-black transition-colors">
+            <span className="text-[10px] font-bold uppercase tracking-[0.35em] mb-6 text-paper/60 group-hover:text-paper/70 transition-all">{lang === 'cs' ? fixCzechTypography(t.project.nextProject) : fixDashes(t.project.nextProject)}</span>
+            <h2 className="font-display text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] mb-10 sm:mb-14 group-hover:text-paper transition-colors">
               {lang === 'cs' ? fixCzechTypography(nextDisplayTitle) : fixDashes(nextDisplayTitle)}
             </h2>
             <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full border border-black/10 flex items-center justify-center group-hover:border-black/20 group-hover:scale-110 transition-all duration-500">
-              <ArrowRight className="w-8 h-8 sm:w-10 sm:h-10 text-black group-hover:text-black transition-colors" />
+              <ArrowRight className="w-8 h-8 sm:w-10 sm:h-10 text-paper group-hover:text-paper transition-colors" />
             </div>
           </div>
         </Link>
-      </main>
-      <Footer />
+      </div>
     </motion.div>
   );
 };
