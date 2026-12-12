@@ -219,7 +219,7 @@ const cs: SiteContent = {
     label: '04 — Současnost',
     role: 'Mistr realizace',
     place: 'Výstaviště Flora Olomouc',
-    intro: 'Na Výstaviště Flora Olomouc jsem nastoupil letos na podzim. Jako mistr realizace odpovídám za to, aby se z výkresu stala skutečnost: expozice, stánky i celé výstavní plochy musí stát včas, správně a tak, aby obstály před tisíci návštěvníků.',
+    intro: 'Na Výstaviště Flora Olomouc jsem nastoupil letos na podzim. Jako mistr realizace odpovídám za to, aby se z výkresu stala skutečnost: expozice, stánky i celé výstavní plochy musí stát včas, správně a tak, aby obstály před tisíci návštěvníky.',
     duties: [
       'Realizace expozic a výstavních ploch',
       'Koordinace řemeslníků a dodavatelů',
