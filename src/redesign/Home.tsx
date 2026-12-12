@@ -256,7 +256,7 @@ function Work() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].work;
   const [filter, setFilter] = useState<Filter>('all');
-  const [hovered, setHovered] = useState<Project | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
   const fine = useFinePointer();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -359,8 +359,8 @@ function Work() {
             >
               <Link
                 to={`/project/${p.slug}`}
-                onMouseEnter={() => setHovered(p)}
-                onFocus={() => setHovered(p)}
+                onMouseEnter={() => setHovered(p.slug)}
+                onFocus={() => setHovered(p.slug)}
                 className="group grid grid-cols-12 items-center gap-x-4 gap-y-4 py-6 sm:py-8 lg:py-10"
               >
                 {!fine && (
@@ -389,7 +389,7 @@ function Work() {
               </Link>
             </motion.li>
           ))}
-          {extras.map((e) => (
+          {extras.map((e, i) => (
             <motion.li
               key={e.title}
               layout
@@ -398,16 +398,35 @@ function Work() {
               exit={{ opacity: 0 }}
               className="border-b border-ink/20"
             >
-              <div className="grid grid-cols-12 items-center gap-x-4 gap-y-2 py-6 sm:py-8 lg:py-10 text-ink/70">
-                <span className="col-span-2 sm:col-span-1 font-mono text-xs text-ink/40">—</span>
-                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none">
+              <a
+                href={e.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => e.image && setHovered(e.title)}
+                onFocus={() => e.image && setHovered(e.title)}
+                className="group grid grid-cols-12 items-center gap-x-4 gap-y-4 py-6 sm:py-8 lg:py-10"
+              >
+                {!fine && e.image && (
+                  <div className="col-span-12 overflow-hidden rounded-md bg-paper-deep aspect-[808/632]">
+                    <img src={e.image} alt="" loading="lazy" width={808} height={632} className="h-full w-full object-cover" />
+                  </div>
+                )}
+                <span className="col-span-2 sm:col-span-1 font-mono text-xs text-ink/50">
+                  {String(projects.length + i + 1).padStart(2, '0')}
+                </span>
+                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:serif-italic">
                   <Txt>{e.title}</Txt>
                 </span>
-                <span className="col-span-8 col-start-3 sm:col-start-auto sm:col-span-3 text-sm">
+                <span className="col-span-8 col-start-3 sm:col-start-auto sm:col-span-3 text-sm text-ink/65">
                   {catLabel(e.category)} · {e.note}
                 </span>
-                <span className="col-span-2 text-right font-mono text-xs">{e.year}</span>
-              </div>
+                <span className="col-span-2 flex items-center justify-end gap-3 font-mono text-xs text-ink/60">
+                  {e.year}
+                  <span className="hidden sm:inline text-[10px] tracking-[0.12em] uppercase">Behance</span>
+                  <ArrowUpRight className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45 group-hover:text-clay" aria-hidden />
+                </span>
+                <span className="sr-only">{lang === 'cs' ? '(otevře Behance v novém okně)' : '(opens Behance in a new tab)'}</span>
+              </a>
             </motion.li>
           ))}
         </AnimatePresence>
@@ -431,7 +450,16 @@ function Work() {
               loading="lazy"
               className={`absolute inset-0 h-full w-full bg-paper-deep transition-opacity duration-300 ${
                 p.thumbObjectFit === 'contain' ? 'object-contain' : 'object-cover'
-              } ${hovered?.slug === p.slug ? 'opacity-100' : 'opacity-0'}`}
+              } ${hovered === p.slug ? 'opacity-100' : 'opacity-0'}`}
+            />
+          ))}
+          {c.extra.filter((e) => e.image).map((e) => (
+            <img
+              key={e.title}
+              src={e.image}
+              alt=""
+              loading="lazy"
+              className={`absolute inset-0 h-full w-full object-cover bg-paper-deep transition-opacity duration-300 ${hovered === e.title ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
         </motion.div>

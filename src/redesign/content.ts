@@ -20,6 +20,26 @@ export interface ExtraWork {
   category: CategoryId;
   year: string;
   note: string;
+  /** Odkaz na projekt (např. Behance) */
+  url?: string;
+  /** Náhled 808×632 v /public/images/graphics */
+  image?: string;
+}
+
+const B = 'https://www.behance.net/gallery/';
+const G = '/images/graphics/';
+
+function graphics(lang: 'cs' | 'en'): ExtraWork[] {
+  const cs = lang === 'cs';
+  return [
+    { title: 'BOO', category: 'grafika', year: '2025', note: cs ? 'Identita filmového festivalu' : 'Film festival identity', url: B + '225205895/-BOO-Visual-Identity-for-a-Film-Festival', image: G + 'boo.webp' },
+    { title: 'IKF Korfball', category: 'grafika', year: '2025', note: cs ? 'Vizuální identita mistrovství Evropy' : 'European Championship identity', url: B + '228383917/IKF-European-Korfball-Championship', image: G + 'korfball.webp' },
+    { title: 'Devcity', category: 'grafika', year: '2025', note: cs ? 'Vizuální systém pro sítě a pitch deck' : 'Social media & pitch deck system', url: B + '230943833/Devcity-Visual-System-for-Social-Media-Pitch-Deck', image: G + 'devcity.webp' },
+    { title: 'Logofolio 2025', category: 'grafika', year: '2025', note: cs ? 'Výběr log a značek' : 'Selected logos and marks', url: B + '227128051/Logofolio-2025-Bold-Clean-Crafted', image: G + 'logofolio.webp' },
+    { title: 'Prague Pride', category: 'grafika', year: '2025', note: cs ? 'Ilustrace na festivalové kelímky' : 'Festival cup illustration', url: B + '222179959/design-for-the-festival-cups-for-Prague-Pride-Festival', image: G + 'pride.webp' },
+    { title: 'Lukovo', category: 'grafika', year: '2025', note: cs ? 'Logo rezidence' : 'Residence logo', url: B + '222444875/Logo-design-for-Lukovo-Residence', image: G + 'lukovo.webp' },
+    { title: 'Strata Pharmaceuticals', category: 'grafika', year: '2025', note: cs ? 'Vizuální směr veletržních materiálů' : 'Visual direction for trade-show materials', url: B + '224265307/Strata-Pharmaceuticals', image: G + 'strata.webp' },
+  ];
 }
 
 export interface SiteContent {
@@ -125,7 +145,7 @@ const cs: SiteContent = {
   work: {
     label: '02 — Portfolio',
     title: 'Vybraná práce',
-    intro: 'Projekty rozdělené podle toho, jakou roli jsem v nich hrál. Některé patří do více kategorií.',
+    intro: 'Projekty rozdělené podle toho, jakou roli jsem v nich hrál. Některé patří do více kategorií, grafika vede na Behance.',
     all: 'Vše',
     categories: {
       ux: { title: 'UX design', text: 'Výzkum, informační architektura, wireframy a testování.' },
@@ -134,8 +154,7 @@ const cs: SiteContent = {
       foto: { title: 'Fotografie', text: 'Reportáž, produkt, příroda a lidé.' },
     },
     open: 'Otevřít',
-    extra: [
-    ],
+    extra: graphics('cs'),
     photoTitle: 'Fotografie',
     photoText: 'Foťák mám u sebe skoro pořád. Nejvíc mě baví světlo, které nikdo nenaaranžoval: lidé při práci, rostliny v ranním šeru výstavních hal a detaily, kolem kterých se obvykle jen projde.',
     photos: ['Fotka 1', 'Fotka 2', 'Fotka 3', 'Fotka 4', 'Fotka 5', 'Fotka 6'],
@@ -226,7 +245,7 @@ const en: SiteContent = {
   work: {
     label: '02 — Work',
     title: 'Selected work',
-    intro: 'Projects grouped by the role I played. Some belong to more than one category.',
+    intro: 'Projects grouped by the role I played. Some belong to more than one category; graphic work links to Behance.',
     all: 'All',
     categories: {
       ux: { title: 'UX design', text: 'Research, information architecture, wireframes and testing.' },
@@ -235,8 +254,7 @@ const en: SiteContent = {
       foto: { title: 'Photography', text: 'Reportage, product, nature and people.' },
     },
     open: 'Open',
-    extra: [
-    ],
+    extra: graphics('en'),
     photoTitle: 'Photography',
     photoText: 'I almost always have a camera with me. I like light nobody arranged: people at work, plants in the early dimness of exhibition halls, and details most people walk past.',
     photos: ['Photo 1', 'Photo 2', 'Photo 3', 'Photo 4', 'Photo 5', 'Photo 6'],
