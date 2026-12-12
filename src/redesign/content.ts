@@ -124,6 +124,7 @@ export interface SiteContent {
     bridgeTitle: string;
     bridge: string;
     imageAlt: string;
+    caseStudy: { label: string; title: string; text: string; cta: string; to: string; image: string; imageAlt: string };
   };
   contact: {
     label: string;
@@ -225,6 +226,15 @@ const cs: SiteContent = {
     bridgeTitle: 'Co si z toho beru do designu',
     bridge: 'Jsem tu krátce, a to je výhoda i závazek. Ještě vidím věci, které ostatním dávno splynuly, a každý den se učím od lidí, kteří výstavy stavěli dlouho přede mnou. Stavba výstavy je UX v měřítku 1:1. Musím myslet na to, kudy lidé půjdou, kde se zastaví a co uvidí jako první. A když něco nesedí, nejde to opravit dalším commitem. Tahle disciplína mě drží při zemi i u obrazovky.',
     imageAlt: 'Výstaviště Flora Olomouc',
+    caseStudy: {
+      label: 'Případová studie',
+      title: 'Sklad Octanorm',
+      text: 'První věc, kterou jsem na Floře potřeboval pochopit, byl sklad výstavního systému Octanorm. Tak jsem pro něj postavil aplikaci: hlídá tisíce dílů, výdejky a vratky na akce a spočítá, kolik stánků z toho, co máme, opravdu postavíme.',
+      cta: 'Číst případovou studii',
+      to: '/project/octanorm-sklad',
+      image: '/images/projects/octanorm-960.webp',
+      imageAlt: 'Aplikace Sklad Octanorm: 3D náhled typového stánku',
+    },
   },
   contact: {
     label: '05 — Kontakt',
@@ -326,6 +336,15 @@ const en: SiteContent = {
     bridgeTitle: 'What it brings to my design work',
     bridge: 'I have not been here long, and that is both an advantage and a commitment. I still notice things others stopped seeing years ago, and every day I learn from people who were building exhibitions long before me. Building an exhibition is UX at 1:1 scale. I have to think about where people walk, where they stop and what they see first. And when something is off, no commit will fix it. That discipline keeps me grounded at the screen too.',
     imageAlt: 'Flora Olomouc Exhibition Centre',
+    caseStudy: {
+      label: 'Case study',
+      title: 'Octanorm Warehouse',
+      text: 'The first thing I needed to understand at Flora was the warehouse of the Octanorm exhibition system. So I built an app for it: it tracks thousands of parts, issue and return slips for events, and calculates how many stands we can actually build from what we have.',
+      cta: 'Read the case study',
+      to: '/project/octanorm-sklad',
+      image: '/images/projects/octanorm-960.webp',
+      imageAlt: 'Octanorm Warehouse app: 3D preview of a standard stand',
+    },
   },
   contact: {
     label: '05 — Contact',

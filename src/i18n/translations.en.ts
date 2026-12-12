@@ -364,6 +364,71 @@ const en = {
           ],
         },
       },
+      'octanorm-sklad': {
+        title: 'Octanorm Warehouse',
+        category: 'Internal tool',
+        client: 'Flora Olomouc Exhibition Centre',
+        role: 'Operations analysis, UX/UI, development (Next.js, Firebase)',
+        subtitle:
+          'Inventory for Octanorm exhibition system parts at the Flora Olomouc Exhibition Centre. From stocktaking to issuing parts for an event and checking them back in after teardown.',
+        subtitleLine2: '',
+        description:
+          'A web app for the Octanorm parts warehouse at Flora Olomouc: 121 part types, issue and return slips for events, and part calculations for standard stands with a 3D preview.',
+        fullDescription:
+          'Octanorm Warehouse keeps track of thousands of exhibition system parts and answers the question a site supervisor faces every week: how many stands can we actually build from what we have?',
+        quote:
+          'The warehouse did not need another spreadsheet. It needed an answer to the question we face on site every week: how many stands can we actually build from what we have?',
+        structured: {
+          goalTitle: 'Context',
+          goal:
+            'At the Flora Olomouc Exhibition Centre, stands are built from the modular **Octanorm** system: uprights, beams, panels, counters, doors. In the warehouse that means **thousands of pieces in more than a hundred types**, travelling to exhibitions and back all season. Some return damaged, some go missing, and the overview of what is actually available lived in spreadsheets and in people\'s heads.\n\nWhen I joined Flora as site supervisor, the Octanorm warehouse was one of the first things I needed to understand. The app became a way to understand it properly and to pass that understanding on.',
+          problemTitle: 'What was not working',
+          problem: [
+            'Stock levels were **overwritten by hand**. There was no way to tell who changed a number, when or why, and one wrong cell quietly broke the whole balance.',
+            'Before every event, parts for a stand were **counted from memory** or on paper. How many uprights and beams a 5 × 3 m stand with a storage room needs was known mostly by whoever had built it many times.',
+            'After teardown it was not immediately clear **what came back, what was damaged and what was missing**. Losses only showed up at the next build, when it was too late.',
+          ],
+          solutionTitle: 'Solution',
+          solution:
+            '**Octanorm Warehouse** is a web app built with **Next.js, React and TypeScript**, with a **Firebase** backend (Firestore, Authentication, Cloud Functions), deployed on **Vercel**.\n\nEvery part has four bins: **usable in stock, damaged, issued to events and written off**. Quantities are never overwritten by hand. Only **documents** move them: issue to event, return from event, receipt, damage, repair, write-off and stocktaking correction. Documents are never deleted; mistakes are fixed by **reversal**, so the history stays readable. Stock and movements are written only by **server functions in a transaction**, and the opening balance comes from a **physical stocktake**.\n\nThe **Constructions** module saves the most work. It knows the **standard Flora stands** from the official offer, draws them in **3D and as a floor plan**, calculates the bill of materials and shows **how many such stands the current stock can build**. One click turns it into an issue slip for an event or a picking list.',
+          benefitsTitle: 'What it does',
+          benefits: [
+            '**catalogue of 121 part types** with search by code, name or location and export to Excel',
+            '**events with dates** from build-up to teardown, an overview of what is out and what should come back, warnings about overlapping events',
+            '**issue and return slips**: the app suggests what is out at the event, only damaged and lost pieces need to be filled in',
+            '**stand constructions** with 3D preview, floor plan, bill of materials and how many stands the stock can build',
+            '**roles** for administrator, warehouse lead and worker, sign-in with email and password',
+            '**help built into the interface** (explanations next to terms, "How it works" panels) and a printable manual',
+            '**Excel import** and a local mode that runs even without Firebase',
+          ],
+          processTitle: 'Process',
+          process: [
+            '**Understand the warehouse** Go through the catalogue, the part codes and how stands are really built from them. Opening data from a physical stocktake.',
+            '**Data before screens** The decision that quantities are never overwritten, only moved between bins by documents. Everything else followed from that.',
+            '**Constructions based on reality** Standard stands taken from Flora\'s offer and drawings, bill-of-materials rules adjustable to practice. Where a drawing was missing, the app openly marks the layout as an estimate.',
+            '**Events, issues, returns** The whole cycle of one exhibition from picking to closing, including reversal of a wrong document.',
+            '**Help and manual** The app will be used by warehouse staff, not developers. Hence an explanation for every term and a manual that can be printed.',
+          ],
+          challengesTitle: 'Challenges',
+          challenges: [
+            '**A field I was still learning** I have not been at Flora long. Building the app made me understand the warehouse down to the last beam faster than practice alone would.',
+            '**Numbers you can trust** Ordering and planning depend on the stock. Hence movements only through server-side transactions, no deleting, and reversal instead of overwriting.',
+            '**Simple enough for the warehouse** The interface has to work for someone between two build-ups, on a tablet, without training. Every screen starts with what it is for and why.',
+          ],
+          statsTitle: 'Numbers',
+          stats: [
+            '**121** part types in the catalogue',
+            '**14** standard Flora stands',
+            '**7** types of stock documents',
+          ],
+          lessonsTitle: 'What I took from it',
+          lessons: [
+            'The fastest way to understand a new operation is to **try to describe it in data**. Where the model does not fit, there is a question to ask on site.',
+            'Confirmation that **fieldwork and software design need each other**. The app grew out of problems I see while building, not from behind a desk.',
+            '**Honesty in the interface**: when something is an estimate, the app says so. People then trust the rest.',
+          ],
+        },
+      },
       'kviz-pwa': {
         category: 'PWA',
         title: 'Quiz PWA',

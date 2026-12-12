@@ -685,6 +685,36 @@ function Present() {
         ))}
       </div>
 
+      <FadeUp className="mt-20 sm:mt-28">
+        <Link
+          to={c.caseStudy.to}
+          className="group grid gap-8 lg:grid-cols-12 items-center border-t border-ink/20 pt-10"
+        >
+          <div className="lg:col-span-7 overflow-hidden rounded-md bg-paper-deep">
+            <img
+              src={c.caseStudy.image}
+              alt={c.caseStudy.imageAlt}
+              width={960}
+              height={540}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <Label className="mb-5">{c.caseStudy.label}</Label>
+            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.caseStudy.title}</h3>
+            <p className="mt-6 text-lg leading-relaxed text-ink/75">
+              <Txt>{c.caseStudy.text}</Txt>
+            </p>
+            <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] link-line">
+              {c.caseStudy.cta}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+            </span>
+          </div>
+        </Link>
+      </FadeUp>
+
       <FadeUp className="mt-20 sm:mt-28 rounded-md bg-moss text-paper p-8 sm:p-12 lg:p-16 grid gap-6 lg:grid-cols-12">
         <h3 className="lg:col-span-5 font-display text-3xl sm:text-5xl leading-[1.05]">
           <span className="serif-italic">{c.bridgeTitle}</span>
