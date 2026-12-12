@@ -210,7 +210,7 @@ const cs: SiteContent = {
     label: '04 — Současnost',
     role: 'Mistr realizace',
     place: 'Výstaviště Flora Olomouc',
-    intro: 'Na Výstavišti Flora Olomouc odpovídám za to, aby se z výkresu stala skutečnost. Expozice, stánky i celé výstavní plochy musí stát včas, správně a tak, aby obstály před tisíci návštěvníků.',
+    intro: 'Na Výstaviště Flora Olomouc jsem nastoupil letos na podzim. Jako mistr realizace odpovídám za to, aby se z výkresu stala skutečnost: expozice, stánky i celé výstavní plochy musí stát včas, správně a tak, aby obstály před tisíci návštěvníků.',
     duties: [
       'Realizace expozic a výstavních ploch',
       'Koordinace řemeslníků a dodavatelů',
@@ -218,12 +218,12 @@ const cs: SiteContent = {
       'Rychlá rozhodnutí na místě, když plán narazí na realitu',
     ],
     stats: [
-      { value: '3', label: 'sezóny Flory: jaro, léto, podzim' },
+      { value: '1.', label: 'sezóna, kterou na Floře zažívám zevnitř' },
       { value: '1:1', label: 'měřítko, ve kterém se ověří každý nápad' },
       { value: '0', label: 'prostoru pro improvizaci v den otevření' },
     ],
     bridgeTitle: 'Co si z toho beru do designu',
-    bridge: 'Stavba výstavy je UX v měřítku 1:1. Musím myslet na to, kudy lidé půjdou, kde se zastaví a co uvidí jako první. A když něco nesedí, nejde to opravit dalším commitem. Tahle disciplína mě drží při zemi i u obrazovky.',
+    bridge: 'Jsem tu krátce, a to je výhoda i závazek. Ještě vidím věci, které ostatním dávno splynuly, a každý den se učím od lidí, kteří výstavy stavěli dlouho přede mnou. Stavba výstavy je UX v měřítku 1:1. Musím myslet na to, kudy lidé půjdou, kde se zastaví a co uvidí jako první. A když něco nesedí, nejde to opravit dalším commitem. Tahle disciplína mě drží při zemi i u obrazovky.',
     imageAlt: 'Výstaviště Flora Olomouc',
   },
   contact: {
@@ -311,7 +311,7 @@ const en: SiteContent = {
     label: '04 — Present',
     role: 'Site supervisor',
     place: 'Flora Olomouc Exhibition Centre',
-    intro: 'At the Flora Olomouc Exhibition Centre I make sure drawings become reality. Exhibits, stands and whole exhibition areas have to stand on time, done right and ready for thousands of visitors.',
+    intro: 'I joined the Flora Olomouc Exhibition Centre this autumn. As site supervisor I make sure drawings become reality: exhibits, stands and whole exhibition areas have to stand on time, done right and ready for thousands of visitors.',
     duties: [
       'Building exhibitions and exhibition spaces',
       'Coordinating craftspeople and suppliers',
@@ -319,12 +319,12 @@ const en: SiteContent = {
       'Quick decisions on site when the plan meets reality',
     ],
     stats: [
-      { value: '3', label: 'Flora seasons: spring, summer, autumn' },
+      { value: '1st', label: 'season I am seeing from the inside' },
       { value: '1:1', label: 'the scale where every idea gets tested' },
       { value: '0', label: 'room for improvisation on opening day' },
     ],
     bridgeTitle: 'What it brings to my design work',
-    bridge: 'Building an exhibition is UX at 1:1 scale. I have to think about where people walk, where they stop and what they see first. And when something is off, no commit will fix it. That discipline keeps me grounded at the screen too.',
+    bridge: 'I have not been here long, and that is both an advantage and a commitment. I still notice things others stopped seeing years ago, and every day I learn from people who were building exhibitions long before me. Building an exhibition is UX at 1:1 scale. I have to think about where people walk, where they stop and what they see first. And when something is off, no commit will fix it. That discipline keeps me grounded at the screen too.',
     imageAlt: 'Flora Olomouc Exhibition Centre',
   },
   contact: {
