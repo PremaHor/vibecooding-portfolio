@@ -769,7 +769,7 @@ function Present() {
         </div>
         <div className="grid gap-8 md:grid-cols-2">
           {c.visuals.items.map((v, i) => (
-            <FadeUp key={v.poster} delay={i * 0.08}>
+            <FadeUp key={v.poster} delay={i * 0.08} className={i === 0 ? 'md:col-span-2' : undefined}>
               <VisualCard item={v} playLabel={c.visuals.play} />
             </FadeUp>
           ))}

@@ -248,6 +248,7 @@ const cs: SiteContent = {
       text: 'Než se do pavilonu začnou nosit stoly, chci vidět, jak bude akce fungovat. Kolik lidí se vejde, kudy půjdou a kde bude volný průchod. Proto si akce předem stavím ve 3D a provedu jimi kolegy i organizátory.',
       play: 'Přehrát',
       items: [
+        { title: 'Ples Mezi květy', note: 'Pavilon A · návrh plesu · 540 míst v přízemí, 72 stolů na galerii', poster: '/images/flora/ples-poster.webp', video: '/videos/ples-mezi-kvety.mp4' },
         { title: 'Adventní setkání seniorů', note: 'Pavilon B · průlet 3D vizualizací · 75 stolů, 300 míst', poster: '/images/flora/advent-poster.webp', video: '/videos/advent-pavilon-b.mp4' },
         { title: 'Adventní setkání seniorů', note: 'Pavilon B · rozmístění stolů shora', poster: '/images/flora/advent-shora.webp' },
       ],
@@ -368,6 +369,7 @@ const en: SiteContent = {
       text: 'Before the first table is carried into a pavilion, I want to see how the event will work: how many people fit, where they will walk and where the aisles stay clear. So I build events in 3D first and walk colleagues and organisers through them.',
       play: 'Play',
       items: [
+        { title: 'Mezi květy ball', note: 'Pavilion A · ball layout · 540 seats downstairs, 72 tables in the gallery', poster: '/images/flora/ples-poster.webp', video: '/videos/ples-mezi-kvety.mp4' },
         { title: 'Advent gathering for seniors', note: 'Pavilion B · 3D fly-through · 75 tables, 300 seats', poster: '/images/flora/advent-poster.webp', video: '/videos/advent-pavilon-b.mp4' },
         { title: 'Advent gathering for seniors', note: 'Pavilion B · table layout from above', poster: '/images/flora/advent-shora.webp' },
       ],
