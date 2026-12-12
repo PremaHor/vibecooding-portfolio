@@ -125,6 +125,7 @@ export interface SiteContent {
     bridge: string;
     imageAlt: string;
     caseStudy: { label: string; title: string; text: string; cta: string; to: string; image: string; imageAlt: string };
+    gallery: { label: string; title: string; text: string; photos: { src: string; alt: string; caption: string }[] };
     visuals: {
       label: string;
       title: string;
@@ -232,7 +233,7 @@ const cs: SiteContent = {
     ],
     bridgeTitle: 'Co si z toho beru do designu',
     bridge: 'Jsem tu krátce, a to je výhoda i závazek. Ještě vidím věci, které ostatním dávno splynuly, a každý den se učím od lidí, kteří výstavy stavěli dlouho přede mnou. Stavba výstavy je UX v měřítku 1:1. Musím myslet na to, kudy lidé půjdou, kde se zastaví a co uvidí jako první. A když něco nesedí, nejde to opravit dalším commitem. Tahle disciplína mě drží při zemi i u obrazovky.',
-    imageAlt: 'Výstaviště Flora Olomouc',
+    imageAlt: 'Hala Výstaviště Flora Olomouc připravená na ples',
     caseStudy: {
       label: 'Případová studie',
       title: 'Sklad Octanorm',
@@ -241,6 +242,21 @@ const cs: SiteContent = {
       to: '/project/octanorm-sklad',
       image: '/images/projects/octanorm-960.webp',
       imageAlt: 'Aplikace Sklad Octanorm: 3D náhled typového stánku',
+    },
+    gallery: {
+      label: 'Z haly',
+      title: 'Jedna hala, pokaždé jiná',
+      text: 'Stejný prostor je jeden týden konferencí, další koncertem, večírkem nebo výstavou. Moje práce je ta proměna mezi tím.',
+      photos: [
+        { src: '/images/flora/hala-konference', alt: 'Konferenční uspořádání se stoly a pódiem', caption: 'Konference' },
+        { src: '/images/flora/hala-koncert-pred', alt: 'Prázdná hala s řadami židlí před koncertem', caption: 'Koncert · před' },
+        { src: '/images/flora/hala-koncert', alt: 'Koncert v plné hale', caption: 'Koncert · během' },
+        { src: '/images/flora/hala-party-pred', alt: 'Hala nasvícená do modra před večírkem', caption: 'Večírek · před' },
+        { src: '/images/flora/hala-party', alt: 'Světelná show při večírku', caption: 'Večírek · během' },
+        { src: '/images/flora/hala-z-podia', alt: 'Pohled z pódia do hlediště', caption: 'Z pódia' },
+        { src: '/images/flora/hala-lego-pred', alt: 'Stavba výstavy, stoly a podia', caption: 'Výstava · stavba' },
+        { src: '/images/flora/hala-lego', alt: 'Výstava plná návštěvníků', caption: 'Výstava · otevřeno' },
+      ],
     },
     visuals: {
       label: 'Vizualizace',
@@ -353,7 +369,7 @@ const en: SiteContent = {
     ],
     bridgeTitle: 'What it brings to my design work',
     bridge: 'I have not been here long, and that is both an advantage and a commitment. I still notice things others stopped seeing years ago, and every day I learn from people who were building exhibitions long before me. Building an exhibition is UX at 1:1 scale. I have to think about where people walk, where they stop and what they see first. And when something is off, no commit will fix it. That discipline keeps me grounded at the screen too.',
-    imageAlt: 'Flora Olomouc Exhibition Centre',
+    imageAlt: 'Flora Olomouc hall set up for a ball',
     caseStudy: {
       label: 'Case study',
       title: 'Octanorm Warehouse',
@@ -362,6 +378,21 @@ const en: SiteContent = {
       to: '/project/octanorm-sklad',
       image: '/images/projects/octanorm-960.webp',
       imageAlt: 'Octanorm Warehouse app: 3D preview of a standard stand',
+    },
+    gallery: {
+      label: 'From the hall',
+      title: 'One hall, never the same',
+      text: 'The same space is a conference one week and a concert, party or exhibition the next. My job is the change in between.',
+      photos: [
+        { src: '/images/flora/hala-konference', alt: 'Conference layout with tables and stage', caption: 'Conference' },
+        { src: '/images/flora/hala-koncert-pred', alt: 'Empty hall with rows of chairs before a concert', caption: 'Concert · before' },
+        { src: '/images/flora/hala-koncert', alt: 'Concert in a full hall', caption: 'Concert · during' },
+        { src: '/images/flora/hala-party-pred', alt: 'Hall lit blue before a party', caption: 'Party · before' },
+        { src: '/images/flora/hala-party', alt: 'Light show during a party', caption: 'Party · during' },
+        { src: '/images/flora/hala-z-podia', alt: 'View from the stage into the audience', caption: 'From the stage' },
+        { src: '/images/flora/hala-lego-pred', alt: 'Exhibition build-up, tables and platforms', caption: 'Exhibition · build-up' },
+        { src: '/images/flora/hala-lego', alt: 'Exhibition full of visitors', caption: 'Exhibition · open' },
+      ],
     },
     visuals: {
       label: 'Visualisations',
