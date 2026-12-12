@@ -273,12 +273,12 @@ const cs: SiteContent = {
   contact: {
     label: '05 — Kontakt',
     title: 'Napište mi',
-    intro: 'Zaujalo vás něco z mé práce, máte postřeh nebo jen chcete pozdravit? Budu rád za zprávu.',
+    intro: 'Zaujalo vás něco z mé práce, máte postřeh nebo jen chcete pozdravit? Budu rád za zprávu. A pokud chystáte zajímavý projekt na pomezí designu, technologií a lidí, rád se zapojím.',
     form: {
       name: 'Jméno',
       email: 'E-mail',
       topic: 'Téma',
-      topics: ['Pozdrav', 'Dotaz k projektu', 'Fotografie', 'Něco jiného'],
+      topics: ['Pozdrav', 'Spolupráce', 'Dotaz k projektu', 'Fotografie', 'Něco jiného'],
       message: 'Zpráva',
       submit: 'Odeslat zprávu',
       sending: 'Odesílám…',
@@ -409,12 +409,12 @@ const en: SiteContent = {
   contact: {
     label: '05 — Contact',
     title: 'Say hello',
-    intro: 'Something caught your eye, you have a thought to share or just want to say hi? I will be glad to hear from you.',
+    intro: 'Something caught your eye, you have a thought to share or just want to say hi? I will be glad to hear from you. And if you are planning an interesting project where design, technology and people meet, I would be glad to join in.',
     form: {
       name: 'Name',
       email: 'E-mail',
       topic: 'Topic',
-      topics: ['Hello', 'About a project', 'Photography', 'Something else'],
+      topics: ['Hello', 'Collaboration', 'About a project', 'Photography', 'Something else'],
       message: 'Message',
       submit: 'Send message',
       sending: 'Sending…',
