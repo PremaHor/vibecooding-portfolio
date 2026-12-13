@@ -131,7 +131,10 @@ export interface SiteContent {
       title: string;
       text: string;
       play: string;
-      items: { title: string; note: string; poster: string; video?: string }[];
+      explore: string;
+      exploreHint: string;
+      reset: string;
+      items: { title: string; note: string; poster: string; video?: string; interactive?: boolean }[];
     };
   };
   contact: {
@@ -166,7 +169,7 @@ const cs: SiteContent = {
     firstName: 'Přemysl',
     lastName: 'Horák',
     roles: ['UX design', 'Grafika', 'Aplikace & prototypy', 'Fotografie'],
-    lead: 'Navrhuji a stavím digitální věci, fotím a ve dne dávám dohromady výstavy na Floře Olomouc. Spojuje to jedno: rád věci dotahuji od nápadu až do reality.',
+    lead: 'Navrhuji aplikace a 3D vizualizace pro místa, kde se věci opravdu staví: výstavy, akce, sklady. Ve dne jsem mistr realizace na Výstavišti Flora Olomouc, takže problémy řeším tam, kde vznikají. A když zbude čas, fotím.',
     scroll: 'Scrolluj',
     location: 'Olomouc, CZ',
     portraitAlt: 'Portrét Přemysla Horáka',
@@ -263,10 +266,13 @@ const cs: SiteContent = {
       title: 'Prostor dřív, než se postaví',
       text: 'Než se do pavilonu začnou nosit stoly, chci vidět, jak bude akce fungovat. Kolik lidí se vejde, kudy půjdou a kde bude volný průchod. Proto si akce předem stavím ve 3D a provedu jimi kolegy i organizátory.',
       play: 'Přehrát',
+      explore: 'Spustit 3D',
+      exploreHint: 'Tažením otočíte, kolečkem přiblížíte',
+      reset: 'Výchozí pohled',
       items: [
         { title: 'Ples Mezi květy', note: 'Pavilon A · návrh plesu · 540 míst v přízemí, 72 stolů na galerii', poster: '/images/flora/ples-poster.webp', video: '/videos/ples-mezi-kvety.mp4' },
         { title: 'Adventní setkání seniorů', note: 'Pavilon B · průlet 3D vizualizací · 75 stolů, 300 míst', poster: '/images/flora/advent-poster.webp', video: '/videos/advent-pavilon-b.mp4' },
-        { title: 'Adventní setkání seniorů', note: 'Pavilon B · rozmístění stolů shora', poster: '/images/flora/advent-shora.webp' },
+        { title: 'Projděte si sál sami', note: 'Pavilon B · interaktivní 3D model adventního setkání', poster: '/images/flora/advent-shora.webp', interactive: true },
       ],
     },
   },
@@ -302,7 +308,7 @@ const en: SiteContent = {
     firstName: 'Přemysl',
     lastName: 'Horák',
     roles: ['UX design', 'Graphic design', 'Apps & prototypes', 'Photography'],
-    lead: 'I design and build digital things, take photos, and by day I put together exhibitions at Flora Olomouc. One thread runs through it all: I like taking ideas all the way into reality.',
+    lead: 'I design apps and 3D visualisations for places where things actually get built: exhibitions, events, warehouses. By day I am site supervisor at the Flora Olomouc Exhibition Centre, so I solve problems where they start. And when there is time left, I take photos.',
     scroll: 'Scroll',
     location: 'Olomouc, CZ',
     portraitAlt: 'Portrait of Přemysl Horák',
@@ -399,10 +405,13 @@ const en: SiteContent = {
       title: 'The space before it is built',
       text: 'Before the first table is carried into a pavilion, I want to see how the event will work: how many people fit, where they will walk and where the aisles stay clear. So I build events in 3D first and walk colleagues and organisers through them.',
       play: 'Play',
+      explore: 'Launch 3D',
+      exploreHint: 'Drag to rotate, scroll to zoom',
+      reset: 'Reset view',
       items: [
         { title: 'Mezi květy ball', note: 'Pavilion A · ball layout · 540 seats downstairs, 72 tables in the gallery', poster: '/images/flora/ples-poster.webp', video: '/videos/ples-mezi-kvety.mp4' },
         { title: 'Advent gathering for seniors', note: 'Pavilion B · 3D fly-through · 75 tables, 300 seats', poster: '/images/flora/advent-poster.webp', video: '/videos/advent-pavilon-b.mp4' },
-        { title: 'Advent gathering for seniors', note: 'Pavilion B · table layout from above', poster: '/images/flora/advent-shora.webp' },
+        { title: 'Walk the hall yourself', note: 'Pavilion B · interactive 3D model of the advent gathering', poster: '/images/flora/advent-shora.webp', interactive: true },
       ],
     },
   },

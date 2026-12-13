@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -17,6 +17,8 @@ import { NOTES, NOTES_COPY, formatNoteDate } from './notes';
 import { SITE_CONTENT, PHOTO_SERIES, stripPlaceholder, type CategoryId } from './content';
 import { EASE, FadeUp, ImagePlaceholder, Label, MaskLines, Txt } from './ui';
 import { ContactSection } from './Contact';
+
+const Scene3D = lazy(() => import('./Scene3D'));
 import { scrollToId } from './scroll';
 import { introDelay } from './Intro';
 
@@ -115,7 +117,7 @@ function Hero() {
         >
           {c.roles.map((r, i) => (
             <li key={r} className="flex gap-3 border-b border-ink/15 pb-1.5">
-              <span className="text-ink/40">0{i + 1}</span>
+              <span className="text-ink/60">0{i + 1}</span>
               {r}
             </li>
           ))}
@@ -213,13 +215,11 @@ function About() {
             </div>
             <dl className="border-t border-ink/20">
               {c.facts.map((f, i) => (
-                <FadeUp key={f.k} delay={i * 0.06} y={16}>
-                  <div className="grid grid-cols-[7rem_1fr] gap-4 border-b border-ink/20 py-4">
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/50 pt-1">{f.k}</dt>
-                    <dd className="text-base sm:text-lg">
-                      <Txt>{f.v}</Txt>
-                    </dd>
-                  </div>
+                <FadeUp key={f.k} delay={i * 0.06} y={16} className="grid grid-cols-[7rem_1fr] gap-4 border-b border-ink/20 py-4">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60 pt-1">{f.k}</dt>
+                  <dd className="text-base sm:text-lg">
+                    <Txt>{f.v}</Txt>
+                  </dd>
                 </FadeUp>
               ))}
             </dl>
@@ -638,12 +638,20 @@ function Past() {
 /* Současnost: Flora Olomouc                                           */
 /* ------------------------------------------------------------------ */
 
-function VisualCard({ item, playLabel }: { key?: React.Key; item: { title: string; note: string; poster: string; video?: string }; playLabel: string }) {
+type VisualItem = { title: string; note: string; poster: string; video?: string; interactive?: boolean };
+type VisualLabels = { play: string; explore: string; exploreHint: string; reset: string };
+
+function VisualCard({ item, labels }: { key?: React.Key; item: VisualItem; labels: VisualLabels }) {
   const [playing, setPlaying] = useState(false);
+  const playLabel = item.interactive ? labels.explore : labels.play;
   return (
     <figure>
       <div className="relative overflow-hidden rounded-md bg-paper-deep aspect-video">
-        {item.video && playing ? (
+        {item.interactive && playing ? (
+          <Suspense fallback={null}>
+            <Scene3D hint={labels.exploreHint} resetLabel={labels.reset} title={item.title} />
+          </Suspense>
+        ) : item.video && playing ? (
           <video
             src={item.video}
             poster={item.poster}
@@ -657,14 +665,14 @@ function VisualCard({ item, playLabel }: { key?: React.Key; item: { title: strin
         ) : (
           <>
             <img src={item.poster} alt={item.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-            {item.video && (
+            {(item.video || item.interactive) && (
               <button
                 type="button"
                 onClick={() => setPlaying(true)}
                 className="group absolute inset-0 flex items-center justify-center bg-ink/10 hover:bg-ink/20 transition-colors"
                 aria-label={`${playLabel}: ${item.title}`}
               >
-                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-paper/90 text-ink font-mono text-[11px] uppercase tracking-[0.18em] transition-transform group-hover:scale-105">
+                <span className="flex h-20 min-w-20 px-4 items-center justify-center rounded-full bg-paper/90 text-ink font-mono text-[11px] uppercase tracking-[0.18em] transition-transform group-hover:scale-105">
                   {playLabel}
                 </span>
               </button>
@@ -715,12 +723,12 @@ function Present() {
         </FadeUp>
         <ol className="lg:col-span-6 lg:col-start-7 border-t border-ink/20">
           {c.duties.map((d, i) => (
-            <FadeUp key={i} delay={i * 0.06} y={16}>
-              <li className="flex gap-6 border-b border-ink/20 py-5 text-lg">
+            <li key={i} className="border-b border-ink/20">
+              <FadeUp delay={i * 0.06} y={16} className="flex gap-6 py-5 text-lg">
                 <span className="font-mono text-xs text-clay pt-1.5">0{i + 1}</span>
                 <Txt>{d}</Txt>
-              </li>
-            </FadeUp>
+              </FadeUp>
+            </li>
           ))}
         </ol>
       </div>
@@ -811,7 +819,7 @@ function Present() {
         <div className="grid gap-8 md:grid-cols-2">
           {c.visuals.items.map((v, i) => (
             <FadeUp key={v.poster} delay={i * 0.08} className={i === 0 ? 'md:col-span-2' : undefined}>
-              <VisualCard item={v} playLabel={c.visuals.play} />
+              <VisualCard item={v} labels={c.visuals} />
             </FadeUp>
           ))}
         </div>
