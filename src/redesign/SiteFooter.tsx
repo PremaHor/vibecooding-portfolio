@@ -38,7 +38,7 @@ export function SiteFooter() {
         className="font-display leading-[0.8] text-[15.5vw] mt-12 -mb-[0.12em] whitespace-nowrap select-none text-paper"
         aria-hidden
       >
-        Přemysl <span className="serif-italic text-clay">Horák</span>
+        Přemysl <span className="text-clay">Horák</span>
       </p>
       <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
         © {new Date().getFullYear()} Přemysl Horák · {c.rights}

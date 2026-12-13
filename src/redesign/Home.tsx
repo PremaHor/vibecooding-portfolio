@@ -70,7 +70,7 @@ function Hero() {
             lines={[
               <span key="f">{c.firstName}</span>,
               <span key="l" className="block text-right sm:pr-[4vw]">
-                <span className="serif-italic text-moss">{c.lastName}</span>
+                <span className="text-moss">{c.lastName}</span>
                 <span className="text-clay">.</span>
               </span>,
             ]}
@@ -151,7 +151,7 @@ function Marquee() {
           <div key={k} className="flex">
             {row.map((r, i) => (
               <span key={`${k}-${i}`} className="font-display text-4xl sm:text-6xl lg:text-7xl px-6 sm:px-10 flex items-center gap-6 sm:gap-10">
-                <span className={i % 2 ? 'serif-italic text-moss' : ''}>{r}</span>
+                <span className={i % 2 ? 'text-moss' : ''}>{r}</span>
                 <span className="text-clay text-2xl sm:text-4xl">✺</span>
               </span>
             ))}
@@ -292,7 +292,7 @@ function Work() {
         <div className="lg:col-span-8">
           <Label className="mb-8">{c.label}</Label>
           <h2 className="font-display text-[clamp(3.2rem,11vw,10rem)] leading-[0.9]">
-            <MaskLines lines={[c.title.split(' ')[0], <span key="b" className="serif-italic text-moss">{c.title.split(' ').slice(1).join(' ')}</span>]} />
+            <MaskLines lines={[c.title.split(' ')[0], <span key="b" className="text-moss">{c.title.split(' ').slice(1).join(' ')}</span>]} />
           </h2>
         </div>
         <FadeUp className="lg:col-span-4 text-lg text-ink/75 max-w-md">
@@ -377,7 +377,7 @@ function Work() {
                   </div>
                 )}
                 <span className="col-span-2 sm:col-span-1 font-mono text-xs text-ink/50">{String(i + 1).padStart(2, '0')}</span>
-                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:serif-italic">
+                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3">
                   {p.title}
                 </span>
                 <span className="col-span-8 col-start-3 sm:col-start-auto sm:col-span-3 text-sm text-ink/65">
@@ -415,7 +415,7 @@ function Work() {
                 <span className="col-span-2 sm:col-span-1 font-mono text-xs text-ink/50">
                   {String(projects.length + i + 1).padStart(2, '0')}
                 </span>
-                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:serif-italic">
+                <span className="col-span-10 sm:col-span-6 font-display text-3xl sm:text-5xl lg:text-6xl leading-none transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3">
                   <Txt>{e.title}</Txt>
                 </span>
                 <span className="col-span-8 col-start-3 sm:col-start-auto sm:col-span-3 text-sm text-ink/65">
@@ -478,7 +478,7 @@ function Work() {
           >
             <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
               <h3 className="font-display text-4xl sm:text-6xl">
-                <span className="serif-italic text-moss">{c.photoTitle}</span>
+                <span className="text-moss">{c.photoTitle}</span>
               </h3>
               <p className="max-w-md text-ink/75">
                 <Txt>{c.photoText}</Txt>
@@ -563,7 +563,7 @@ function Past() {
         <Label className="text-paper/70">{c.label}</Label>
         <div>
           <h2 className="font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.9]">
-            <MaskLines lines={[c.title.split(' ').slice(0, 1).join(' '), <span key="t" className="serif-italic text-clay">{c.title.split(' ').slice(1).join(' ')}</span>]} />
+            <MaskLines lines={[c.title.split(' ').slice(0, 1).join(' '), <span key="t" className="text-clay">{c.title.split(' ').slice(1).join(' ')}</span>]} />
           </h2>
           <p className="mt-8 text-lg leading-relaxed text-paper/80 max-w-md">
             <Txt>{c.intro}</Txt>
@@ -692,7 +692,7 @@ function Present() {
     <section id="present" className={`${PAD} py-24 sm:py-36 lg:py-44`}>
       <Label className="mb-10">{c.label}</Label>
       <h2 className="font-display text-[clamp(3rem,10.5vw,10rem)] leading-[0.9]">
-        <MaskLines lines={[c.role, <span key="p" className="serif-italic text-moss text-[0.55em] leading-[1.1] block mt-3">{c.place}</span>]} />
+        <MaskLines lines={[c.role, <span key="p" className="text-moss text-[0.55em] leading-[1.1] block mt-3">{c.place}</span>]} />
       </h2>
 
       <motion.div ref={imgRef} style={{ clipPath: inset }} className="mt-14 sm:mt-20">
@@ -819,7 +819,7 @@ function Present() {
 
       <FadeUp className="mt-20 sm:mt-28 rounded-md bg-moss text-paper p-8 sm:p-12 lg:p-16 grid gap-6 lg:grid-cols-12">
         <h3 className="lg:col-span-5 font-display text-3xl sm:text-5xl leading-[1.05]">
-          <span className="serif-italic">{c.bridgeTitle}</span>
+          {c.bridgeTitle}
         </h3>
         <p className="lg:col-span-6 lg:col-start-7 text-lg leading-relaxed text-paper/85">
           <Txt>{c.bridge}</Txt>

@@ -55,7 +55,7 @@ export function ContactSection() {
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h2 className="font-display text-[clamp(3.2rem,9vw,8.5rem)] leading-[0.9]">
-            <MaskLines lines={[first, <span key="r" className="serif-italic text-clay">{rest.join(' ')}</span>]} />
+            <MaskLines lines={[first, <span key="r" className="text-clay">{rest.join(' ')}</span>]} />
           </h2>
           <p className="mt-8 text-lg text-paper/75 max-w-md leading-relaxed">{c.intro}</p>
           <div className="mt-12">
@@ -79,7 +79,7 @@ export function ContactSection() {
                 role="status"
               >
                 <p className="font-display text-4xl sm:text-5xl">
-                  <span className="serif-italic text-clay">{f.success}</span>
+                  <span className="text-clay">{f.success}</span>
                 </p>
                 <p className="text-paper/75 text-lg">{f.successText}</p>
                 <button type="button" onClick={() => setStatus('idle')} className="self-start font-mono text-[11px] uppercase tracking-[0.18em] link-line pb-1">
