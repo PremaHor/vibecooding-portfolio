@@ -150,10 +150,10 @@ export function ContactSection() {
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
-                  <p className="text-xs text-paper/50 max-w-xs">
+                  <p className="text-xs text-paper/65 max-w-xs">
                     {f.gdpr}{' '}
                     <a href="/ochrana-soukromi" className="underline hover:text-paper">
-                      {lang === 'cs' ? 'Více' : 'More'}
+                      {lang === 'cs' ? 'Ochrana soukromí' : 'Privacy policy'}
                     </a>
                   </p>
                   <button

@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { translationsPromise } from '../i18n/translations';
 import { projectLocaleField } from '../i18n/projectLocale';
 import { PROJECTS, getImageSrcSet, getProjectImageSrcSet } from '../shared/data';
+import { PROJECT_RESULTS } from '../shared/projectResults';
 
 const renderWithBold = (text: string, lang: 'cs' | 'en'): React.ReactNode => {
   const lines = text.split('\n');
@@ -260,6 +261,38 @@ export const ProjectPage = () => {
             ) : (
               <div className="mb-8 sm:mb-14" />
             )}
+            {PROJECT_RESULTS[project.slug] && (() => {
+              const st = tr && 'structured' in tr ? (tr.structured as StructuredBase | undefined) : undefined;
+              const stats = st && isExtended(st) ? st.stats.slice(0, 3) : [];
+              return (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+                  className="mb-12 sm:mb-16 grid gap-6 md:grid-cols-12 border-t border-ink/15 pt-6 sm:pt-8"
+                >
+                  <p className="md:col-span-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/55">
+                    {lang === 'cs' ? 'V kostce' : 'In short'}
+                  </p>
+                  <p className="md:col-span-6 font-display text-2xl sm:text-3xl leading-[1.2] text-ink">
+                    {lang === 'cs' ? fixCzechTypography(PROJECT_RESULTS[project.slug].cs) : PROJECT_RESULTS[project.slug].en}
+                  </p>
+                  {stats.length > 0 && (
+                    <ul className="md:col-span-4 grid grid-cols-3 md:grid-cols-1 gap-4 md:gap-3">
+                      {stats.map((s, i) => {
+                        const m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(s);
+                        return (
+                          <li key={i} className="md:flex md:items-baseline md:gap-3">
+                            <span className="block font-display text-3xl sm:text-4xl leading-none">{m ? m[1] : s}</span>
+                            {m && <span className="mt-1 block text-xs sm:text-sm text-ink/60">{lang === 'cs' ? fixCzechTypography(m[2]) : m[2]}</span>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </motion.div>
+              );
+            })()}
             <motion.div
               initial={{ opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
