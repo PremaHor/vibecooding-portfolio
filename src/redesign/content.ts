@@ -7,7 +7,7 @@
  */
 import type { Lang } from '../i18n/translations-critical';
 
-export type CategoryId = 'ux' | 'grafika' | 'vyvoj' | 'foto';
+export type CategoryId = 'ux' | 'grafika' | 'vyvoj' | 'foto' | 'marketing';
 
 export interface TimelineItem {
   period: string;
@@ -58,6 +58,8 @@ export interface ExtraWork {
   url?: string;
   /** Náhled 808×632 v /public/images/graphics */
   image?: string;
+  /** Další kategorie, do kterých položka patří. */
+  also?: CategoryId[];
 }
 
 const B = 'https://www.behance.net/gallery/';
@@ -68,11 +70,11 @@ function graphics(lang: 'cs' | 'en'): ExtraWork[] {
   return [
     { title: 'BOO', category: 'grafika', year: '2025', note: cs ? 'Identita filmového festivalu' : 'Film festival identity', url: B + '225205895/-BOO-Visual-Identity-for-a-Film-Festival', image: G + 'boo.webp' },
     { title: 'IKF Korfball', category: 'grafika', year: '2025', note: cs ? 'Vizuální identita mistrovství Evropy' : 'European Championship identity', url: B + '228383917/IKF-European-Korfball-Championship', image: G + 'korfball.webp' },
-    { title: 'Devcity', category: 'grafika', year: '2025', note: cs ? 'Vizuální systém pro sítě a pitch deck' : 'Social media & pitch deck system', url: B + '230943833/Devcity-Visual-System-for-Social-Media-Pitch-Deck', image: G + 'devcity.webp' },
+    { title: 'Devcity', category: 'grafika', year: '2025', note: cs ? 'Vizuální systém pro sítě a pitch deck' : 'Social media & pitch deck system', url: B + '230943833/Devcity-Visual-System-for-Social-Media-Pitch-Deck', image: G + 'devcity.webp', also: ['marketing'] },
     { title: 'Logofolio 2025', category: 'grafika', year: '2025', note: cs ? 'Výběr log a značek' : 'Selected logos and marks', url: B + '227128051/Logofolio-2025-Bold-Clean-Crafted', image: G + 'logofolio.webp' },
     { title: 'Prague Pride', category: 'grafika', year: '2025', note: cs ? 'Ilustrace na festivalové kelímky' : 'Festival cup illustration', url: B + '222179959/design-for-the-festival-cups-for-Prague-Pride-Festival', image: G + 'pride.webp' },
     { title: 'Lukovo', category: 'grafika', year: '2025', note: cs ? 'Logo rezidence' : 'Residence logo', url: B + '222444875/Logo-design-for-Lukovo-Residence', image: G + 'lukovo.webp' },
-    { title: 'Strata Pharmaceuticals', category: 'grafika', year: '2025', note: cs ? 'Vizuální směr veletržních materiálů' : 'Visual direction for trade-show materials', url: B + '224265307/Strata-Pharmaceuticals', image: G + 'strata.webp' },
+    { title: 'Strata Pharmaceuticals', category: 'grafika', year: '2025', note: cs ? 'Vizuální směr veletržních materiálů' : 'Visual direction for trade-show materials', url: B + '224265307/Strata-Pharmaceuticals', image: G + 'strata.webp', also: ['marketing'] },
   ];
 }
 
@@ -199,6 +201,7 @@ const cs: SiteContent = {
       grafika: { title: 'Grafika', text: 'Vizuální identity, tiskoviny a digitální grafika.' },
       vyvoj: { title: 'Vývoj aplikací a prototypů', text: 'Funkční PWA, interní nástroje a rychlé prototypy.' },
       foto: { title: 'Fotografie', text: 'Černobílý dokument, lidé a obyčejné dny.' },
+      marketing: { title: 'Obchod a marketing', text: 'Nástroje pro obchod, prezentace a materiály, které pomáhají prodat nápad i produkt.' },
     },
     open: 'Otevřít',
     extra: graphics('cs'),
@@ -338,6 +341,7 @@ const en: SiteContent = {
       grafika: { title: 'Graphic design', text: 'Visual identities, print and digital graphics.' },
       vyvoj: { title: 'Apps & prototypes', text: 'Working PWAs, internal tools and rapid prototypes.' },
       foto: { title: 'Photography', text: 'Black-and-white documentary, people and ordinary days.' },
+      marketing: { title: 'Sales & marketing', text: 'Sales tools, pitches and materials that help sell an idea or a product.' },
     },
     open: 'Open',
     extra: graphics('en'),

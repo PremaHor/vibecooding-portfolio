@@ -235,7 +235,7 @@ function About() {
 /* ------------------------------------------------------------------ */
 
 type Filter = 'all' | CategoryId;
-const CATEGORY_ORDER: CategoryId[] = ['ux', 'grafika', 'vyvoj', 'foto'];
+const CATEGORY_ORDER: CategoryId[] = ['ux', 'grafika', 'vyvoj', 'marketing', 'foto'];
 
 function useFinePointer() {
   const [fine, setFine] = useState(false);
@@ -265,16 +265,16 @@ function Work() {
   const sy = useSpring(my, { stiffness: 220, damping: 26, mass: 0.6 });
 
   const counts = useMemo(() => {
-    const res: Record<Filter, number> = { all: PROJECTS.length + c.extra.length, ux: 0, grafika: 0, vyvoj: 0, foto: 0 };
+    const res: Record<Filter, number> = { all: PROJECTS.length + c.extra.length, ux: 0, grafika: 0, vyvoj: 0, foto: 0, marketing: 0 };
     for (const p of PROJECTS) for (const cat of p.categories) res[cat]++;
-    for (const e of c.extra) res[e.category]++;
+    for (const e of c.extra) for (const cat of [e.category, ...(e.also ?? [])]) res[cat]++;
     res.foto += c.photos.length;
     res.all += c.photos.length;
     return res;
   }, [c]);
 
   const projects = PROJECTS.filter((p) => filter === 'all' || p.categories.includes(filter));
-  const extras = c.extra.filter((e) => filter === 'all' || e.category === filter);
+  const extras = c.extra.filter((e) => filter === 'all' || e.category === filter || (e.also ?? []).includes(filter));
   const showPhotos = filter === 'all' || filter === 'foto';
 
   const catLabel = (id: CategoryId) => c.categories[id].title;
@@ -419,7 +419,7 @@ function Work() {
                   <Txt>{e.title}</Txt>
                 </span>
                 <span className="col-span-8 col-start-3 sm:col-start-auto sm:col-span-3 text-sm text-ink/65">
-                  {catLabel(e.category)} · {e.note}
+                  {[e.category, ...(e.also ?? [])].map(catLabel).join(' · ')} · {e.note}
                 </span>
                 <span className="col-span-2 flex items-center justify-end gap-3 font-mono text-xs text-ink/60">
                   {e.year}
