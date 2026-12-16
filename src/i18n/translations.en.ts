@@ -429,6 +429,70 @@ const en = {
           ],
         },
       },
+      'octanorm-konfigurator': {
+        title: 'Octanorm Stand Configurator',
+        category: 'Internal tool',
+        client: 'Own initiative, prototype',
+        role: 'Operations analysis, UX/UI, development',
+        subtitle:
+          'Designing exhibition stands from the Octanorm system: from the client brief through placement on the hall grid and the bill of materials to a price offer and a build plan for the crew.',
+        subtitleLine2: '',
+        description:
+          'A tool for designing exhibition stands from a client brief: placement on the hall grid, bill of materials checked against stock, an indicative price and a client PDF, a build plan for the crew and a 3D preview.',
+        fullDescription:
+          'The configurator turns a client request into a stand on the hall grid, a bill of materials, a price and a build plan the crew can open on their phones.',
+        quote:
+          'A client says “I want a 4 × 3 corner stand with a storage room and two counters”. Minutes later they have a visual and a price, the warehouse knows what to pick, and the crew has the build plan on their phones.',
+        structured: {
+          goalTitle: 'Context',
+          goal:
+            'Exhibition stands at the exhibition centre are built from the modular **Octanorm** system. Octanorm Warehouse (my previous project) answers what we have. This tool answers what to build from it: how to turn a client request into a stand that fits the hall, can be built from stock and has a clear price.\n\nIt is a **prototype on my own initiative**, born from what I see on site every week as site supervisor. The screenshots on this page use a **sample hall and fictional exhibitors**; the real pavilion drawings and stock levels stay internal.',
+          problemTitle: 'What was not working',
+          problem: [
+            'Stand layout, bill of materials and price were **each done separately**, in different files and often in different heads. Every change from the client meant recalculating everything.',
+            'Clients got a price **without a picture**, so they had to imagine the stand from a description.',
+            'The crew built from **verbal instructions and sketches**. Where the doors, fascia or counter go was often decided on the spot.',
+          ],
+          solutionTitle: 'Solution',
+          solution:
+            'The **Stand Configurator** is a single-page web app in **plain JavaScript** without a framework: **Canvas 2D** for the hall grid, **three.js** for the 3D preview, **jsPDF** for the client offer. Data lives in the browser and in a file; it is deployed on **Vercel**.\n\nA stand starts from the client brief: **type** (inline, corner, peninsula, island, cabin, open space), size, fascia with lettering, storage room and equipment. Then it is **placed on the 1 × 1 m hall grid**, where the app watches for columns, walls, escape routes and overlaps with neighbours.\n\nThe stand geometry automatically produces the **bill of materials** (uprights, panels, beams, fascia, doors, carpet), compared **against current stock**. Walls shared by neighbouring stands are counted once. The bill of materials and price list give an **indicative price**, and one click creates a **client PDF** with a visual and a floor plan.\n\nFor the crew the app creates a **build plan**: one sheet per stand with size, position on the grid, walls, fascia and materials. It prints on A4 or downloads as a file that reads comfortably **on a phone**.',
+          benefitsTitle: 'What it does',
+          benefits: [
+            '**6 stand types** with doors chosen metre by metre, fascia with lettering and a storage room / cabin',
+            '**placement on hall grids** with collision checks against columns, walls, escape routes and neighbouring stands, rows and back-to-back rows',
+            '**bill of materials for the whole event against stock**, with warnings about what is missing',
+            '**configurator for counters, showcases and shelving** made from Octanorm parts, with editable recipes',
+            '**price list and client PDF** with a 3D visual, floor plan and price incl. VAT',
+            '**build plan** for printing (one stand per A4 page) and a **phone** version with a stand index',
+            '**3D preview** of the whole hall or a single stand; furniture can be dragged inside the stand',
+          ],
+          processTitle: 'Process',
+          process: [
+            '**Rules from practice** How many uprights, panels and beams a metre of wall needs and how a fascia is built over an open side. Checked against how stands are really built.',
+            '**Hall grids** Pavilion drawings turned into a calibrated 1 × 1 m grid with columns and no-go zones marked.',
+            '**From client to offer** A form that follows how clients talk (type, size, equipment) and an output they understand (a picture and a price).',
+            '**From offer to build** A build plan and bill of materials for the warehouse and the crew, on paper and on the phone.',
+          ],
+          challengesTitle: 'Challenges',
+          challenges: [
+            '**One geometry, three outputs** The same stand model has to produce an exact bill of materials, a faithful 3D preview and a readable build plan. So everything is computed from walls and grid nodes, not from a drawing.',
+            '**Shared walls** Stands in a row share walls and uprights. The event bill of materials has to count them once, or the warehouse picks material nobody needs.',
+            '**No installation** The app runs in any browser without signing in, and the build plan downloads as a single file that opens on a phone even in a hall with no signal.',
+          ],
+          statsTitle: 'Numbers',
+          stats: [
+            '**6** stand types',
+            '**1 × 1 m** hall grid with collision checks',
+            '**3** outputs: client offer, build plan, warehouse bill of materials',
+          ],
+          lessonsTitle: 'What I took from it',
+          lessons: [
+            'A good internal tool **speaks the language of everyone who uses it**: the client wants a picture and a price, the warehouse a list, the crew a plan.',
+            'The most valuable part was not the code but **the building rules turned into numbers**. I had to understand them on site.',
+            'A prototype you can show **convinces faster** than a proposal on paper.',
+          ],
+        },
+      },
       'kviz-pwa': {
         category: 'PWA',
         title: 'Quiz PWA',

@@ -128,6 +128,33 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 10,
+    slug: "octanorm-konfigurator",
+    categories: ['ux', 'vyvoj'],
+    title: "Konfigurátor stánků Octanorm",
+    category: "Interní nástroj",
+    description:
+      "Nástroj pro návrh výstavních stánků podle zadání klienta: zákres do rastru haly, kusovník proti skladu, orientační cena a PDF pro klienta, plán stavby pro montážníky a 3D náhled.",
+    fullDescription:
+      "Konfigurátor převede požadavek klienta na stánek v rastru haly, kusovník, cenu a plán stavby, který montážníci otevřou v telefonu.",
+    image: "/images/projects/konfigurator.webp",
+    imageWidth: 1600,
+    imageHeight: 900,
+    tags: ["JavaScript", "Canvas 2D", "three.js", "jsPDF", "HTML/CSS", "Vercel"],
+    year: "2026",
+    client: "Vlastní iniciativa, prototyp",
+    role: "Analýza provozu, UX/UI, vývoj",
+    galleryImages: [
+      { src: "/images/projects/konfigurator.webp", alt: "3D náhled ostrovního stánku s čelem a infopulty" },
+      { src: "/images/projects/konfigurator-rastr.webp", alt: "Stánky zakreslené v rastru ukázkové haly, editace vybraného stánku" },
+      { src: "/images/projects/konfigurator-kusovnik.webp", alt: "Kusovník akce porovnaný se skladem, upozornění na chybějící díly" },
+      { src: "/images/projects/konfigurator-nabytek.webp", alt: "Konfigurátor infopultu z dílů Octanormu s kusovníkem" },
+      { src: "/images/projects/konfigurator-plan.webp", alt: "Plán stavby jednoho stánku pro montážníky" },
+      { src: "/images/projects/konfigurator-pdf.webp", alt: "PDF pro klienta s vizualizací, půdorysem a orientační cenou" },
+      { src: "/images/projects/konfigurator-mobil.webp", alt: "Plán stavby v telefonu" },
+    ],
+  },
+  {
     id: 2,
     slug: "adcalc",
     categories: ['vyvoj'],
