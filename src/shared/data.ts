@@ -128,6 +128,31 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 10,
+    slug: "octanorm-konfigurator",
+    categories: ['ux', 'vyvoj'],
+    title: "Konfigurátor stánků Octanorm",
+    category: "Prototyp aplikace",
+    description:
+      "Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby pro stavěče.",
+    fullDescription:
+      "Konfigurátor převádí přání klienta na zákres v pavilonu, seznam dílů a plán stavby pro každý stánek.",
+    image: "/images/projects/konfigurator.webp",
+    imageWidth: 1600,
+    imageHeight: 1000,
+    tags: ["HTML", "JavaScript", "three.js", "Canvas", "localStorage"],
+    year: "2026",
+    client: "Výstaviště Flora Olomouc (prototyp)",
+    role: "Analýza provozu, UX/UI, vývoj (HTML, JavaScript, three.js)",
+    galleryImages: [
+      { src: "/images/projects/konfigurator.webp", alt: "3D náhled pavilonu s rozmístěnými stánky a kusovník akce" },
+      { src: "/images/projects/konfigurator-material.webp", alt: "Zákres stánků do rastru pavilonu A a porovnání materiálu se skladem" },
+      { src: "/images/projects/konfigurator-3d.webp", alt: "3D náhled: ostrovní, čelní a řadové stánky v pavilonu" },
+      { src: "/images/projects/konfigurator-plan.webp", alt: "Plán stavby: přehled pavilonu se všemi stánky" },
+      { src: "/images/projects/konfigurator-stanek.webp", alt: "Plán stavby: list jednoho stánku s rozměry, čely a materiálem" },
+    ],
+  },
+  {
     id: 2,
     slug: "adcalc",
     categories: ['vyvoj'],

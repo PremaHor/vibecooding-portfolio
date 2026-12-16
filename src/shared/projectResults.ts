@@ -8,6 +8,10 @@ export const PROJECT_RESULTS: Record<string, { cs: string; en: string }> = {
     cs: 'Sklad výstavního systému má stav, kterému jde věřit, a na otázku „kolik stánků z toho postavíme“ odpoví jedno kliknutí.',
     en: 'The exhibition system warehouse now has stock figures you can trust, and “how many stands can we build?” takes one click.',
   },
+  'octanorm-konfigurator': {
+    cs: 'Z přání klienta je rovnou zákres v pavilonu, kusovník porovnaný se skladem a plán stavby, který stavěč otevře v telefonu.',
+    en: 'A client request turns straight into a layout in the hall, a parts list checked against stock and a build plan the crew can open on a phone.',
+  },
   adcalc: {
     cs: 'REKLY má jednu pravdu o zakázkách: od rychlé kalkulace z ceníku přes výrobu po PDF pro zákazníka, bez chaosu v tabulkách.',
     en: 'REKLY has a single source of truth for jobs: from a quick quote off the price list through production to a client-ready PDF, without spreadsheet chaos.',
