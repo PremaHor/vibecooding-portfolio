@@ -362,6 +362,69 @@ const cs = {
           ],
         },
       },
+      'octanorm-konfigurator': {
+        category: 'Prototyp aplikace',
+        subtitle:
+          'Konfigurátor výstavních stánků z modulárního systému Octanorm. Od přání klienta přes zákres do pavilonu až po plán stavby, podle kterého stavěči postaví stánek bez telefonování.',
+        subtitleLine2: '',
+        description:
+          'Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby pro stavěče.',
+        fullDescription:
+          'Konfigurátor převádí „chci stánek 3 × 2 m s pultem“ na přesný zákres v pavilonu, seznam dílů a plán stavby pro každý stánek.',
+        quote:
+          'Sklad odpovídá na otázku, co máme. Konfigurátor na tu druhou: co z toho postavíme pro konkrétního vystavovatele a kam.',
+        structured: {
+          goalTitle: 'Kontext',
+          goal:
+            'Na Výstavišti Flora Olomouc se stánky pro vystavovatele staví z modulárního systému **Octanorm**. Každá akce začíná stejně: klient chce stánek určité velikosti, s pultem, se skladem, s nápisem na čele. Z toho je potřeba udělat **zákres do pavilonu**, spočítat **díly** a předat stavěčům **plán, podle kterého stánek postaví**.\n\nKonfigurátor navazuje na aplikaci **Sklad Octanorm**. Ta ví, co je na skladě. Konfigurátor řeší, co se z toho postaví, pro koho a kam.',
+          problemTitle: 'Co bylo potřeba vyřešit',
+          problem: [
+            'Zákres stánků do pavilonu se dělá **ručně nad výkresem**. Kolize se sloupem, únikovou cestou nebo vchodem se často ukáže až při stavbě.',
+            'Kusovník pro celou akci se skládá z jednotlivých stánků a **sousední stánky sdílejí stěny a stojky**. Spočítat to z hlavy je pomalé a chybové.',
+            'Stavěči potřebují pro každý stánek **jasný list**: kde stojí, jak je otočený, kde má dveře, čelo a nábytek. Ideálně v telefonu přímo na place.',
+          ],
+          solutionTitle: 'Řešení',
+          solution:
+            '**Konfigurátor stánků Octanorm** je jednostránková webová aplikace v **čistém HTML a JavaScriptu**, bez buildu a bez serveru. Pracuje nad **rastry pavilonů 1 × 1 m** převzatými z plánů výstaviště, včetně sloupů, vchodů a zakázaných zón.\n\nStánek se založí podle přání klienta (typ, rozměr nebo požadovaná plocha, čelo s nápisem, kabinka, pult, stůl, židle), umístí se do rastru a dá se táhnout, otáčet a duplikovat. Aplikace hlídá **kolize** se stěnami, sloupy i únikovými cestami a průběžně počítá **kusovník celé akce** porovnaný se **stavem skladu**. **3D náhled** postavený na three.js ukáže pavilon tak, jak bude vypadat.\n\nVýstupem je **plán stavby**: přehled pavilonu a list pro každý stánek s rozměry, polohou v rastru, materiálem a nábytkem. Jde vytisknout (každý stánek na jednu stranu A4), stáhnout do telefonu nebo exportovat jako CSV.',
+          benefitsTitle: 'Co prototyp umí',
+          benefits: [
+            '**šest typů stánků**: řadový, rohový, čelní, ostrovní, kabina nebo sklad a volná plocha',
+            '**zákres do rastrů** pavilonů A, B a C, galerie, obou foyer a dalších prostor, s vyznačenými překážkami',
+            '**řady stánků** jedním kliknutím, i záda na záda',
+            '**hlídání kolizí**: překryv stánků, sloupy, únikové cesty a vchody',
+            '**kusovník akce** porovnaný se skladem, společné stěny a stojky sousedů se počítají jen jednou',
+            '**nábytek z Octanormu** (pulty, vitríny, regály), který jde ve stánku táhnout a otáčet',
+            '**3D náhled** celého pavilonu',
+            '**plán stavby** pro stavěče: tisk na A4, verze pro mobil s rozcestníkem stánků, CSV',
+            '**ceník a podklad pro klienta** z nastavitelných cen',
+          ],
+          processTitle: 'Proces',
+          process: [
+            '**Rastry pavilonů** Plány výstaviště převedené do mřížky 1 × 1 m včetně sloupů, vchodů a zón, kam se stavět nesmí.',
+            '**Stánek jako data** Typ, rozměr, otevřené strany, dveře, čelo a kabinka. Z toho se odvozuje kusovník i vykreslení ve 2D a 3D.',
+            '**Napojení na sklad** Inventura Octanormu jako zdroj stavu skladu, aby bylo hned vidět, co chybí.',
+            '**Výstupy pro lidi na place** Plán stavby čitelný na mobilu i na papíře, jeden stánek na jednu stranu.',
+          ],
+          challengesTitle: 'Výzvy',
+          challenges: [
+            '**Sdílené stěny** Když stojí stánky vedle sebe nebo záda na záda, stěny a stojky se nesmí počítat dvakrát. Jinak kusovník slibuje víc materiálu, než je potřeba.',
+            '**Rychlost a jednoduchost** Prototyp musí běžet kdekoliv, i z jednoho souboru. Proto čisté HTML a JavaScript a data uložená v prohlížeči nebo v souboru.',
+            '**Plán, kterému stavěč rozumí** Každý list začíná tím, kde stánek stojí a kam míří otevřená strana. Teprve pak přichází materiál.',
+          ],
+          statsTitle: 'Čísla',
+          stats: [
+            '**6** typů stánků',
+            '**8** rastrů prostor výstaviště',
+            '**1 × 1 m** krok rastru',
+          ],
+          lessonsTitle: 'Co mi projekt dal',
+          lessons: [
+            'Druhá aplikace nad stejným provozem jde výrazně rychleji. **Porozumění z první se dá znovu použít.**',
+            'Nejcennější výstup není obrazovka, ale **papír v ruce stavěče**. Tam se ukáže, jestli návrh funguje.',
+            'Prototyp v čistém HTML stačil na ověření nápadu. **Ne každý nástroj potřebuje framework a server.**',
+          ],
+        },
+      },
       'octanorm-sklad': {
         category: 'Interní nástroj',
         subtitle:

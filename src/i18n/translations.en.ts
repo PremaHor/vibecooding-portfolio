@@ -364,6 +364,72 @@ const en = {
           ],
         },
       },
+      'octanorm-konfigurator': {
+        title: 'Octanorm Stand Configurator',
+        category: 'App prototype',
+        client: 'Flora Olomouc Exhibition Centre (prototype)',
+        role: 'Operations analysis, UX/UI, development (HTML, JavaScript, three.js)',
+        subtitle:
+          'A configurator for exhibition stands built from the modular Octanorm system. From the client\u2019s request to a layout in the hall and a build plan the crew can follow without phoning anyone.',
+        subtitleLine2: '',
+        description:
+          'A prototype Octanorm stand configurator for the Flora Olomouc Exhibition Centre: layouts on hall grids, a parts list checked against stock, a 3D preview and a build plan for the crew.',
+        fullDescription:
+          'The configurator turns \u201cI want a 3 \u00d7 2 m stand with a counter\u201d into an exact layout in the hall, a parts list and a build plan for every stand.',
+        quote:
+          'The warehouse answers what we have. The configurator answers the next question: what we build from it, for which exhibitor, and where.',
+        structured: {
+          goalTitle: 'Context',
+          goal:
+            'At the Flora Olomouc Exhibition Centre, exhibitor stands are built from the modular **Octanorm** system. Every event starts the same way: a client wants a stand of a certain size, with a counter, a storage cabin, a name on the fascia. That has to become a **layout in the hall**, a **parts count** and a **plan the crew can build from**.\n\nThe configurator follows on from the **Octanorm Warehouse** app. The warehouse knows what is in stock. The configurator works out what gets built from it, for whom and where.',
+          problemTitle: 'What needed solving',
+          problem: [
+            'Stands are laid out **by hand on a drawing**. A clash with a pillar, an escape route or an entrance often shows up only during the build.',
+            'The parts list for an event is the sum of its stands, and **neighbouring stands share walls and uprights**. Counting that in your head is slow and error-prone.',
+            'The crew needs **a clear sheet for every stand**: where it stands, which way it faces, where the doors, fascia and furniture go. Ideally on a phone, right on site.',
+          ],
+          solutionTitle: 'Solution',
+          solution:
+            '**Octanorm Stand Configurator** is a single-page web app in **plain HTML and JavaScript**, with no build step and no server. It works on **1 \u00d7 1 m hall grids** taken from the venue plans, including pillars, entrances and no-build zones.\n\nA stand is created from the client\u2019s request (type, size or requested area, fascia with lettering, cabin, counter, table, chairs), placed on the grid and can be dragged, rotated and duplicated. The app checks **clashes** with walls, pillars and escape routes and keeps a running **parts list for the whole event** compared with **current stock**. A **3D preview** built on three.js shows the hall as it will look.\n\nThe output is a **build plan**: a hall overview plus a sheet for every stand with size, grid position, materials and furniture. It can be printed (one stand per A4 page), downloaded to a phone or exported as CSV.',
+          benefitsTitle: 'What the prototype does',
+          benefits: [
+            '**six stand types**: inline, corner, peninsula, island, cabin or storage, and open floor space',
+            '**layouts on grids** of halls A, B and C, the gallery, both foyers and more, with obstacles marked',
+            '**rows of stands** in one click, back to back too',
+            '**clash checks**: overlapping stands, pillars, escape routes and entrances',
+            '**event parts list** compared with stock; walls and uprights shared by neighbours are counted once',
+            '**Octanorm furniture** (counters, display cases, shelving) that can be dragged and rotated inside a stand',
+            '**3D preview** of the whole hall',
+            '**build plan** for the crew: A4 print, a phone version with a stand index, CSV',
+            '**price list and a client summary** from configurable prices',
+          ],
+          processTitle: 'Process',
+          process: [
+            '**Hall grids** Venue plans turned into a 1 \u00d7 1 m grid with pillars, entrances and no-build zones.',
+            '**A stand as data** Type, size, open sides, doors, fascia and cabin. The parts list and the 2D and 3D drawings are derived from that.',
+            '**Linked to stock** The Octanorm stocktake as the source of stock levels, so shortages show up straight away.',
+            '**Outputs for people on site** A build plan readable on a phone and on paper, one stand per page.',
+          ],
+          challengesTitle: 'Challenges',
+          challenges: [
+            '**Shared walls** When stands sit side by side or back to back, walls and uprights must not be counted twice. Otherwise the parts list asks for more material than needed.',
+            '**Speed and simplicity** The prototype has to run anywhere, even from a single file. Hence plain HTML and JavaScript, with data saved in the browser or a file.',
+            '**A plan the crew understands** Every sheet starts with where the stand is and which way the open side faces. Materials come after that.',
+          ],
+          statsTitle: 'Numbers',
+          stats: [
+            '**6** stand types',
+            '**8** venue space grids',
+            '**1 \u00d7 1 m** grid step',
+          ],
+          lessonsTitle: 'What I took from it',
+          lessons: [
+            'A second app on top of the same operation goes much faster. **What you learned building the first one carries over.**',
+            'The most valuable output is not a screen but **the sheet in the crew\u2019s hands**. That is where you find out whether the design works.',
+            'Plain HTML was enough to test the idea. **Not every tool needs a framework and a server.**',
+          ],
+        },
+      },
       'octanorm-sklad': {
         title: 'Octanorm Warehouse',
         category: 'Internal tool',
