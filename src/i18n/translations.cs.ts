@@ -365,10 +365,10 @@ const cs = {
       'octanorm-konfigurator': {
         category: 'Prototyp aplikace',
         subtitle:
-          'Konfigurátor výstavních stánků z modulárního systému Octanorm. Od přání klienta přes zákres do pavilonu až po plán stavby, podle kterého stavěči postaví stánek bez telefonování.',
+          'Konfigurátor výstavních stánků z modulárního systému Octanorm. Od přání klienta přes zákres do pavilonu až po plán stavby, podle kterého se stánek postaví bez telefonování.',
         subtitleLine2: '',
         description:
-          'Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby pro stavěče.',
+          'Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby.',
         fullDescription:
           'Konfigurátor převádí „chci stánek 3 × 2 m s pultem“ na přesný zákres v pavilonu, seznam dílů a plán stavby pro každý stánek.',
         quote:
@@ -376,12 +376,12 @@ const cs = {
         structured: {
           goalTitle: 'Kontext',
           goal:
-            'Na Výstavišti Flora Olomouc se stánky pro vystavovatele staví z modulárního systému **Octanorm**. Každá akce začíná stejně: klient chce stánek určité velikosti, s pultem, se skladem, s nápisem na čele. Z toho je potřeba udělat **zákres do pavilonu**, spočítat **díly** a předat stavěčům **plán, podle kterého stánek postaví**.\n\nKonfigurátor navazuje na aplikaci **Sklad Octanorm**. Ta ví, co je na skladě. Konfigurátor řeší, co se z toho postaví, pro koho a kam.',
+            'Na Výstavišti Flora Olomouc se stánky pro vystavovatele staví z modulárního systému **Octanorm**. Každá akce začíná stejně: klient chce stánek určité velikosti, s pultem, se skladem, s nápisem na čele. Z toho je potřeba udělat **zákres do pavilonu**, spočítat **díly** a připravit **plán, podle kterého se stánek postaví**.\n\nKonfigurátor navazuje na aplikaci **Sklad Octanorm**. Ta ví, co je na skladě. Konfigurátor řeší, co se z toho postaví, pro koho a kam.',
           problemTitle: 'Co bylo potřeba vyřešit',
           problem: [
             'Zákres stánků do pavilonu se dělá **ručně nad výkresem**. Kolize se sloupem, únikovou cestou nebo vchodem se často ukáže až při stavbě.',
             'Kusovník pro celou akci se skládá z jednotlivých stánků a **sousední stánky sdílejí stěny a stojky**. Spočítat to z hlavy je pomalé a chybové.',
-            'Stavěči potřebují pro každý stánek **jasný list**: kde stojí, jak je otočený, kde má dveře, čelo a nábytek. Ideálně v telefonu přímo na place.',
+            'Na place je potřeba pro každý stánek **jasný list**: kde stojí, jak je otočený, kde má dveře, čelo a nábytek. Ideálně v telefonu přímo na place.',
           ],
           solutionTitle: 'Řešení',
           solution:
@@ -395,7 +395,7 @@ const cs = {
             '**kusovník akce** porovnaný se skladem, společné stěny a stojky sousedů se počítají jen jednou',
             '**nábytek z Octanormu** (pulty, vitríny, regály), který jde ve stánku táhnout a otáčet',
             '**3D náhled** celého pavilonu',
-            '**plán stavby** pro stavěče: tisk na A4, verze pro mobil s rozcestníkem stánků, CSV',
+            '**plán stavby**: tisk na A4, verze pro mobil s rozcestníkem stánků, CSV',
             '**ceník a podklad pro klienta** z nastavitelných cen',
           ],
           processTitle: 'Proces',
@@ -409,7 +409,7 @@ const cs = {
           challenges: [
             '**Sdílené stěny** Když stojí stánky vedle sebe nebo záda na záda, stěny a stojky se nesmí počítat dvakrát. Jinak kusovník slibuje víc materiálu, než je potřeba.',
             '**Rychlost a jednoduchost** Prototyp musí běžet kdekoliv, i z jednoho souboru. Proto čisté HTML a JavaScript a data uložená v prohlížeči nebo v souboru.',
-            '**Plán, kterému stavěč rozumí** Každý list začíná tím, kde stánek stojí a kam míří otevřená strana. Teprve pak přichází materiál.',
+            '**Plán, kterému se dá rozumět na place** Každý list začíná tím, kde stánek stojí a kam míří otevřená strana. Teprve pak přichází materiál.',
           ],
           statsTitle: 'Čísla',
           stats: [
@@ -420,7 +420,7 @@ const cs = {
           lessonsTitle: 'Co mi projekt dal',
           lessons: [
             'Druhá aplikace nad stejným provozem jde výrazně rychleji. **Porozumění z první se dá znovu použít.**',
-            'Nejcennější výstup není obrazovka, ale **papír v ruce stavěče**. Tam se ukáže, jestli návrh funguje.',
+            'Nejcennější výstup není obrazovka, ale **papír v ruce na place**. Tam se ukáže, jestli návrh funguje.',
             'Prototyp v čistém HTML stačil na ověření nápadu. **Ne každý nástroj potřebuje framework a server.**',
           ],
         },

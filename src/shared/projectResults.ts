@@ -9,7 +9,7 @@ export const PROJECT_RESULTS: Record<string, { cs: string; en: string }> = {
     en: 'The exhibition system warehouse now has stock figures you can trust, and “how many stands can we build?” takes one click.',
   },
   'octanorm-konfigurator': {
-    cs: 'Z přání klienta je rovnou zákres v pavilonu, kusovník porovnaný se skladem a plán stavby, který stavěč otevře v telefonu.',
+    cs: 'Z přání klienta je rovnou zákres v pavilonu, kusovník porovnaný se skladem a plán stavby, který se otevře v telefonu přímo na place.',
     en: 'A client request turns straight into a layout in the hall, a parts list checked against stock and a build plan the crew can open on a phone.',
   },
   adcalc: {
