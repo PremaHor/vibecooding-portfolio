@@ -58,6 +58,33 @@ export const NOTES_COPY: Record<'cs' | 'en', NotesCopy> = {
 export const NOTES: Record<'cs' | 'en', Note[]> = {
   cs: [
     {
+      slug: 'spatny-den',
+      date: '2026-12-16',
+      readMinutes: 4,
+      image: '/images/projects/5.webp',
+      imageAlt: 'Aplikace RiskLight: přehled klientů seřazený podle naléhavosti',
+      related: { label: 'Celá case study RiskLight', to: '/project/risklight' },
+      title: 'Rozhraní pro špatný den',
+      perex:
+        'Než jsem začal navrhovat aplikace, pracoval jsem jako sociální asistent v Domově sv. Anežky. Žádný kurz UX mě nenaučil tolik jako služba, ve které se nic nedá odložit na zítra.',
+      body: [
+        { t: 'p', text: 'V Domově sv. Anežky na Svatém Kopečku poskytuje Charita Olomouc domov lidem bez domova, kteří se už sami o sebe úplně nepostarají. Moje práce sociálního asistenta byla hodně obyčejná: hygiena, jídlo, doprovody k lékaři. A hlavně čas na rozhovor. Cílem bylo udržet, co lidé ještě zvládnou sami.' },
+        { t: 'p', text: 'Tehdy jsem o designu nepřemýšlel. Zpětně ale vidím, že jsem se tam naučil věci, které dnes používám každý den, když navrhuju aplikace.' },
+        { t: 'h2', text: 'Informace se ztrácejí na předávce' },
+        { t: 'p', text: 'Důležité věci o klientech existovaly. Jen byly rozházené mezi papíry, tabulkami a tím, co si kdo pamatoval z minulé služby. Nejvíc se jich ztrácelo při předávání. Ne proto, že by někdo byl lajdák, ale protože nástroje byly stavěné pro práci u stolu, ne u lidí.' },
+        { t: 'p', text: 'To je první lekce, kterou si nosím do každého projektu: problém často není v tom, že chybí data. Je v tom, že nejsou po ruce ve chvíli, kdy je člověk potřebuje.' },
+        { t: 'h2', text: 'Špatný den je normální den' },
+        { t: 'p', text: 'Když se navrhuje software, obvykle si představujeme uživatele, který má čas, klid a plnou pozornost. V sociálních službách takový den skoro nenastane. Pracujete ve spěchu, často s jednou volnou rukou, uprostřed rozhovoru a s myšlenkami u někoho jiného.' },
+        { t: 'quote', text: 'Nejlepší rozhraní je to, kterého si člověk ve špatný den ani nevšimne.' },
+        { t: 'p', text: 'Proto dnes testuju návrhy otázkou, jestli je zvládne unavený člověk na mobilu za pár vteřin. Pokud ne, je to můj problém, ne jeho.' },
+        { t: 'h2', text: 'Z Anežky k RiskLightu' },
+        { t: 'p', text: 'Z téhle zkušenosti vznikl RiskLight, mobilní aplikace pro sledování stavu a rizik klientů v reálném čase. Celý tým pracuje nad stejnými aktuálními daty a priority ukazuje semafor: zelená, oranžová, červená. Žádné hledání v tabulce, žádné „řeknu ti to při předávce“.' },
+        { t: 'p', text: 'Byl to první projekt, ve kterém se moje dva světy potkaly v jednom produktu. A naučil mě i věci, které s charitou nesouvisí: že menší rozsah na začátku by znamenal rychlejší učení, a že vědomý kompromis je lepší než dokonalost, která nikdy nevyjde.' },
+        { t: 'h2', text: 'Co z toho platí i jinde' },
+        { t: 'p', text: 'Dnes stavím úplně jiné věci, třeba skladovou aplikaci na výstavišti. Otázky jsou ale stejné. Kdo bude rozhraní používat, v jaké situaci a s jakou hlavou? Co potřebuje vědět hned a co počká? Nejlepší školou designu pro mě nebyla teorie, ale práce, ve které jsem byl sám tím uživatelem, který neměl čas.' },
+      ],
+    },
+    {
       slug: 'kolik-stanku-postavime',
       date: '2026-12-13',
       readMinutes: 4,
@@ -88,6 +115,33 @@ export const NOTES: Record<'cs' | 'en', Note[]> = {
     },
   ],
   en: [
+    {
+      slug: 'spatny-den',
+      date: '2026-12-16',
+      readMinutes: 4,
+      image: '/images/projects/5.webp',
+      imageAlt: 'RiskLight app: client overview sorted by urgency',
+      related: { label: 'Full RiskLight case study', to: '/project/risklight' },
+      title: 'Designing for a bad day',
+      perex:
+        'Before I designed apps, I worked as a social care assistant at Domov sv. Anežky. No UX course taught me as much as a job where nothing can wait until tomorrow.',
+      body: [
+        { t: 'p', text: 'At Domov sv. Anežky in Svatý Kopeček, Charita Olomouc provides a home for homeless people who can no longer fully look after themselves. My work as a social care assistant was very ordinary: hygiene, meals, trips to the doctor. And above all, time to talk. The aim was to keep what people could still manage on their own.' },
+        { t: 'p', text: 'I was not thinking about design back then. Looking back, I learned things there that I use every day when I design apps.' },
+        { t: 'h2', text: 'Information gets lost at handover' },
+        { t: 'p', text: 'The important facts about clients existed. They were just scattered across paper, spreadsheets and whatever someone remembered from the last shift. Most of it got lost at handover. Not because anyone was careless, but because the tools were built for desk work, not for work with people.' },
+        { t: 'p', text: 'That is the first lesson I bring to every project: the problem is often not missing data. It is data that is not at hand when someone needs it.' },
+        { t: 'h2', text: 'A bad day is a normal day' },
+        { t: 'p', text: 'When we design software, we usually picture a user with time, calm and full attention. In social care that day almost never comes. You work in a hurry, often with one free hand, in the middle of a conversation, with your mind on someone else.' },
+        { t: 'quote', text: 'The best interface is the one you do not even notice on a bad day.' },
+        { t: 'p', text: 'So today I test designs by asking whether a tired person can handle them on a phone in a few seconds. If not, that is my problem, not theirs.' },
+        { t: 'h2', text: 'From Anežka to RiskLight' },
+        { t: 'p', text: 'That experience led to RiskLight, a mobile app for tracking clients\u2019 condition and risks in real time. The whole team works with the same up-to-date data, and a traffic light shows priorities: green, orange, red. No digging through spreadsheets, no \u201cI\u2019ll tell you at handover\u201d.' },
+        { t: 'p', text: 'It was the first project where my two worlds met in one product. It also taught me things that have nothing to do with charity: that a smaller scope at the start means faster learning, and that a deliberate compromise beats a perfection that never ships.' },
+        { t: 'h2', text: 'What holds elsewhere too' },
+        { t: 'p', text: 'Today I build very different things, such as a warehouse app at an exhibition centre. The questions are the same, though. Who will use the interface, in what situation and in what state of mind? What do they need to know right now, and what can wait? My best design school was not theory, but a job in which I was the user who had no time.' },
+      ],
+    },
     {
       slug: 'kolik-stanku-postavime',
       date: '2026-12-13',
