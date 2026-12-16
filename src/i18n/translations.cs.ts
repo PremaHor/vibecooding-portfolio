@@ -424,6 +424,67 @@ const cs = {
           ],
         },
       },
+      'octanorm-konfigurator': {
+        category: 'Interní nástroj',
+        subtitle:
+          'Návrh výstavních stánků ze systému Octanorm: od zadání klienta přes zákres do rastru haly a kusovník až po cenovou nabídku a plán stavby pro montážníky.',
+        subtitleLine2: '',
+        description:
+          'Nástroj pro návrh výstavních stánků podle zadání klienta: zákres do rastru haly, kusovník proti skladu, orientační cena a PDF pro klienta, plán stavby pro montážníky a 3D náhled.',
+        fullDescription:
+          'Konfigurátor převede požadavek klienta na stánek v rastru haly, kusovník, cenu a plán stavby, který montážníci otevřou v telefonu.',
+        quote:
+          'Klient řekne „chci rohový stánek 4 × 3 se skladem a dvěma pulty“. Za pár minut má vizualizaci a cenu, sklad ví, co vychystat, a kluci na place mají v telefonu, co postavit.',
+        structured: {
+          goalTitle: 'Kontext',
+          goal:
+            'Výstavní stánky se na výstavišti staví z modulárního systému **Octanorm**. Sklad Octanorm (můj předchozí projekt) odpovídá na otázku, co máme. Tenhle nástroj řeší, co z toho postavit: jak z požadavku klienta udělat stánek, který se vejde do haly, dá se postavit ze skladu a má jasnou cenu.\n\nJe to **prototyp z vlastní iniciativy**, který vznikl z toho, co každý týden vidím na place jako mistr realizace. Snímky na této stránce používají **ukázkovou halu a smyšlené vystavovatele**, skutečné výkresy pavilonů a skladové stavy zůstávají interní.',
+          problemTitle: 'Co nefungovalo',
+          problem: [
+            'Rozmístění stánků, kusovník a cena vznikaly **každé zvlášť**, v jiném souboru a často v jiné hlavě. Každá změna od klienta znamenala přepočítat všechno znovu.',
+            'Klient dostával cenu **bez obrázku**, takže si stánek musel představit až podle popisu.',
+            'Montážníci stavěli podle **ústních pokynů a náčrtků**. Kde mají být dveře, čelo nebo pult, se často řešilo až na místě.',
+          ],
+          solutionTitle: 'Řešení',
+          solution:
+            '**Konfigurátor stánků** je jednostránková webová aplikace v **čistém JavaScriptu** bez frameworku: **Canvas 2D** pro rastr haly, **three.js** pro 3D náhled, **jsPDF** pro nabídku klientovi. Data drží v prohlížeči a v souboru, nasazená je na **Vercelu**.\n\nStánek se zakládá podle zadání klienta: **typ** (řadový, rohový, čelní, ostrovní, kabina, volná plocha), rozměr, čelo s nápisem, sklad a vybavení. Pak se **umístí do rastru haly 1 × 1 m**, kde aplikace hlídá sloupy, zdi, únikové cesty a překryvy se sousedy.\n\nZ geometrie stánku se automaticky počítá **kusovník** (stojky, panely, paždíky, čela, dveře, koberec) a porovná se **se stavem skladu**. Sdílené stěny sousedních stánků se počítají jen jednou. Z kusovníku a ceníku vznikne **orientační cena** a jedním tlačítkem **PDF pro klienta** s vizualizací a půdorysem.\n\nPro montážníky aplikace vytvoří **plán stavby**: list na každý stánek s rozměry, polohou v rastru, stěnami, čely a materiálem. Jde vytisknout na A4 nebo stáhnout jako soubor, který se pohodlně čte **v telefonu**.',
+          benefitsTitle: 'Co aplikace umí',
+          benefits: [
+            '**6 typů stánků** s volbou dveří po metrech, čelem s nápisem a skladem / kabinkou',
+            '**zákres do rastru hal** s kontrolou kolizí se sloupy, zdmi, únikovými cestami a sousedními stánky, řady stánků i záda na záda',
+            '**kusovník celé akce proti skladu** s upozorněním, co chybí',
+            '**konfigurátor pultů, vitrín a regálů** z dílů Octanormu s upravitelnými recepty',
+            '**ceník a PDF pro klienta** s 3D vizualizací, půdorysem a cenou s DPH',
+            '**plán stavby** k tisku (stánek na stranu A4) a verze pro **telefon** s rozcestníkem stánků',
+            '**3D náhled** celé haly i jednotlivého stánku, nábytek jde ve stánku táhnout myší',
+          ],
+          processTitle: 'Proces',
+          process: [
+            '**Pravidla z praxe** Kolik stojek, panelů a paždíků má metr stěny a jak se staví čelo nad otevřenou stranou. Ověřeno s tím, jak se stánky opravdu staví.',
+            '**Rastry hal** Výkresy pavilonů převedené na kalibrovaný rastr 1 × 1 m s vyznačenými sloupy a zónami, kde stánek stát nesmí.',
+            '**Od klienta k nabídce** Formulář podle toho, jak klient mluví (typ, rozměr, vybavení), a výstup, kterému rozumí (obrázek a cena).',
+            '**Od nabídky ke stavbě** Plán stavby a kusovník pro sklad a montážníky, tisk i mobil.',
+          ],
+          challengesTitle: 'Výzvy',
+          challenges: [
+            '**Jedna geometrie, tři výstupy** Stejný model stánku musí dát přesný kusovník, věrný 3D náhled i čitelný plán stavby. Proto se všechno počítá ze stěn a uzlů rastru, ne z obrázku.',
+            '**Sdílené stěny** Stánky v řadě mají společné stěny a stojky. Kusovník akce je musí počítat jednou, jinak sklad vychystá zbytečný materiál.',
+            '**Bez instalace** Aplikace běží v libovolném prohlížeči bez přihlašování a plán stavby se stáhne jako jeden soubor, který se otevře v telefonu i v hale bez signálu.',
+          ],
+          statsTitle: 'Čísla',
+          stats: [
+            '**6** typů stánků',
+            '**1 × 1 m** rastr hal s kontrolou kolizí',
+            '**3** výstupy: nabídka pro klienta, plán stavby, kusovník pro sklad',
+          ],
+          lessonsTitle: 'Co mi projekt dal',
+          lessons: [
+            'Dobrý interní nástroj **mluví jazykem každého, kdo ho používá**: klient chce obrázek a cenu, sklad seznam, montážník plán.',
+            'Nejcennější část nebyl kód, ale **pravidla stavby převedená do čísel**. Ta jsem musel pochopit na place.',
+            'Prototyp, který se dá ukázat, **přesvědčí rychleji** než návrh na papíře.',
+          ],
+        },
+      },
       'kviz-pwa': {
         category: 'PWA',
         videoEmbedTitle: 'Kvíz PWA: průchod aplikací (YouTube)',
