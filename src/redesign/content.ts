@@ -188,6 +188,7 @@ export interface SiteContent {
     bridgeTitle: string;
     bridge: string;
     imageAlt: string;
+    more: { label: string; to: string };
     caseStudy: { label: string; title: string; text: string; cta: string; to: string; image: string; imageAlt: string };
     gallery: { label: string; title: string; text: string; photos: { src: string; alt: string; caption: string }[] };
     visuals: {
@@ -223,6 +224,18 @@ export interface SiteContent {
     direct: string;
   };
   footer: { privacy: string; rights: string; top: string };
+  home: {
+    ctaWork: string;
+    ctaContact: string;
+    disciplinesLabel: string;
+    disciplinesTitle: string;
+    uxTitle: string;
+    storyLabel: string;
+    storyTitle: string;
+    story: { label: string; text: string; image: string; gray?: boolean }[];
+    storyMore: string;
+  };
+  aboutPage: { title: string };
   placeholder: string;
 }
 
@@ -232,29 +245,29 @@ const cs: SiteContent = {
     eyebrow: 'Osobní portfolio · 2026',
     firstName: 'Přemysl',
     lastName: 'Horák',
-    roles: ['UX design', 'Grafika', 'Aplikace & prototypy', 'Fotografie'],
-    lead: 'Navrhuji aplikace a 3D vizualizace pro místa, kde se věci opravdu staví: výstavy, akce, sklady. Ve dne jsem mistr realizace na Výstavišti Flora Olomouc, takže problémy řeším tam, kde vznikají. A když zbude čas, fotím.',
+    roles: ['Aplikace a UX', 'Grafika a DTP', '3D vizualizace', 'Video a fotografie'],
+    lead: 'Navrhuji aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví: výstavy, akce, sklady. Ve dne jsem mistr realizace na Výstavišti Flora Olomouc, takže problémy řeším tam, kde vznikají.',
     scroll: 'Scrolluj',
     location: 'Olomouc, CZ',
     portraitAlt: 'Portrét Přemysla Horáka',
   },
   about: {
-    label: '01 — Kdo jsem',
+    label: 'Kdo jsem',
     statement:
-      'Jsem designér a tvůrce, který se nebojí ušpinit si ruce. Kreslím rozhraní, píšu kód, fotím a stavím výstavy, protože mě baví vidět, jak nápad dostává skutečný tvar.',
+      'Navrhuji aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví. Kreslím rozhraní, píšu kód, fotím a stavím výstavy, protože mě baví vidět, jak nápad dostává skutečný tvar.',
     body: [
       'K designu jsem nepřišel rovnou. Pracoval jsem jako sociální asistent v Domově sv. Anežky, s lidmi bez domova v situacích, kde se nedá nic zahrát. Naučil jsem se poslouchat, ptát se na podstatné a nedělat věci složitější, než musí být.',
       'Dnes dělám totéž v jiném materiálu. Jednou je to rozhraní aplikace, jindy plakát, fotka nebo expozice pro tisíce návštěvníků. Obor se mění, otázka zůstává stejná: komu to má sloužit a jak to udělat poctivě.',
     ],
     facts: [
       { k: 'Teď', v: 'Mistr realizace, Výstaviště Flora Olomouc' },
-      { k: 'Dělám', v: 'UX, grafika, aplikace a prototypy, fotografie' },
+      { k: 'Dělám', v: 'Aplikace a UX, grafika a DTP, 3D vizualizace, video, fotografie' },
       { k: 'Nástroje', v: 'Figma, React, TypeScript, AI nástroje, foťák' },
       { k: 'Dříve', v: 'Sociální asistent, Domov sv. Anežky (Charita Olomouc)' },
     ],
   },
   work: {
-    label: '02 — Portfolio',
+    label: 'Portfolio',
     title: 'Vybraná práce',
     intro: 'Projekty rozdělené podle toho, jakou roli jsem v nich hrál. Některé patří do více kategorií.',
     all: 'Vše',
@@ -282,7 +295,7 @@ const cs: SiteContent = {
     seriesLabel: 'Celé série na Behance',
   },
   past: {
-    label: '03 — Minulost',
+    label: 'Dříve',
     title: 'Roky v charitě',
     intro: 'Než jsem začal navrhovat aplikace, pracoval jsem jako sociální asistent v Domově sv. Anežky na Svatém Kopečku. Charita Olomouc tam poskytuje domov lidem bez domova, kteří se už sami o sebe úplně nepostarají. Ta práce mě naučila víc o designu než kterýkoli kurz: řešení, které neobstojí v obyčejném dni skutečného člověka, není řešení.',
     items: [
@@ -293,7 +306,7 @@ const cs: SiteContent = {
     quote: 'Nejlepší rozhraní je to, kterého si člověk ve špatný den ani nevšimne.',
   },
   present: {
-    label: '04 — Současnost',
+    label: 'Teď',
     role: 'Mistr realizace',
     place: 'Výstaviště Flora Olomouc',
     intro: 'Na Výstaviště Flora Olomouc jsem nastoupil letos na podzim. Jako mistr realizace odpovídám za to, aby se z výkresu stala skutečnost: expozice, stánky i celé výstavní plochy musí stát včas, správně a tak, aby obstály před tisíci návštěvníky.',
@@ -311,6 +324,7 @@ const cs: SiteContent = {
     bridgeTitle: 'Co si z toho beru do designu',
     bridge: 'Jsem tu krátce, a to je výhoda i závazek. Ještě vidím věci, které ostatním dávno splynuly, a každý den se učím od lidí, kteří výstavy stavěli dlouho přede mnou. Stavba výstavy je UX v měřítku 1:1. Musím myslet na to, kudy lidé půjdou, kde se zastaví a co uvidí jako první. A když něco nesedí, nejde to opravit dalším commitem. Tahle disciplína mě drží při zemi i u obrazovky.',
     imageAlt: 'Hala Výstaviště Flora Olomouc připravená na ples',
+    more: { label: 'Sklad Octanorm a 3D vizualizace z Flory', to: '/prace?obor=3d' },
     caseStudy: {
       label: 'Případová studie',
       title: 'Sklad Octanorm',
@@ -351,7 +365,7 @@ const cs: SiteContent = {
     },
   },
   contact: {
-    label: '05 — Kontakt',
+    label: 'Kontakt',
     title: 'Napište mi',
     intro: 'Zaujalo vás něco z mé práce, máte postřeh nebo jen chcete pozdravit? Budu rád za zprávu. A pokud chystáte zajímavý projekt na pomezí designu, technologií a lidí, rád se zapojím.',
     form: {
@@ -372,6 +386,22 @@ const cs: SiteContent = {
     direct: 'Nebo rovnou na e-mail',
   },
   footer: { privacy: 'Ochrana soukromí', rights: 'Všechna práva vyhrazena', top: 'Nahoru' },
+  home: {
+    ctaWork: 'Moje práce',
+    ctaContact: 'Napište mi',
+    disciplinesLabel: 'Co dělám',
+    disciplinesTitle: 'Pět oborů, jedna otázka: komu to slouží',
+    uxTitle: 'UX a aplikace',
+    storyLabel: 'Příběh',
+    storyTitle: 'Od charity k výstavišti',
+    story: [
+      { label: 'Domov sv. Anežky', text: 'Jako sociální asistent jsem se naučil poslouchat a nedělat věci složitější, než musí být.', image: '/images/photos/charita-01-700.webp', gray: true },
+      { label: 'RiskLight', text: 'Z té zkušenosti vznikla aplikace pro sledování rizik klientů, pilotovaná s Charitou Olomouc.', image: '/images/projects/5-960.webp' },
+      { label: 'Výstaviště Flora', text: 'Od podzimu 2026 jsem mistr realizace na Floře a stavím nástroje, které pomáhají stavět akce.', image: '/images/flora/hala-ples-800.webp' },
+    ],
+    storyMore: 'Celý příběh na stránce O mně',
+  },
+  aboutPage: { title: 'O mně' },
   placeholder: 'Doplnit',
 };
 
@@ -381,29 +411,29 @@ const en: SiteContent = {
     eyebrow: 'Personal portfolio · 2026',
     firstName: 'Přemysl',
     lastName: 'Horák',
-    roles: ['UX design', 'Graphic design', 'Apps & prototypes', 'Photography'],
-    lead: 'I design apps and 3D visualisations for places where things actually get built: exhibitions, events, warehouses. By day I am site supervisor at the Flora Olomouc Exhibition Centre, so I solve problems where they start. And when there is time left, I take photos.',
+    roles: ['Apps and UX', 'Graphics and print', '3D visualisation', 'Video and photography'],
+    lead: 'I design apps, graphics and 3D visualisations for places where things actually get built: exhibitions, events, warehouses. By day I am site supervisor at the Flora Olomouc Exhibition Centre, so I solve problems where they start.',
     scroll: 'Scroll',
     location: 'Olomouc, CZ',
     portraitAlt: 'Portrait of Přemysl Horák',
   },
   about: {
-    label: '01 — About',
+    label: 'About',
     statement:
-      'I am a designer and maker who is not afraid to get his hands dirty. I draw interfaces, write code, take photos and build exhibitions, because I love watching an idea take real shape.',
+      'I design apps, graphics and 3D visualisations for places where things actually get built. I draw interfaces, write code, take photos and build exhibitions, because I love watching an idea take real shape.',
     body: [
       'I did not come to design directly. I worked as a social care assistant at Domov sv. Anežky, a home for people without a home, in situations where nothing can be faked. I learned to listen, ask about what matters and keep things no more complicated than they need to be.',
       'Today I do the same in a different material. Sometimes it is an app interface, sometimes a poster, a photo or an exhibition for thousands of visitors. The field changes, the question stays: who is this for, and how do I do it honestly.',
     ],
     facts: [
       { k: 'Now', v: 'Site supervisor, Flora Olomouc Exhibition Centre' },
-      { k: 'I do', v: 'UX, graphic design, apps and prototypes, photography' },
+      { k: 'I do', v: 'Apps and UX, graphics and print, 3D visualisation, video, photography' },
       { k: 'Tools', v: 'Figma, React, TypeScript, AI tools, camera' },
       { k: 'Before', v: 'Social care assistant, Domov sv. Anežky (Charita Olomouc)' },
     ],
   },
   work: {
-    label: '02 — Work',
+    label: 'Work',
     title: 'Selected work',
     intro: 'Projects grouped by the role I played. Some belong to more than one category.',
     all: 'All',
@@ -431,7 +461,7 @@ const en: SiteContent = {
     seriesLabel: 'Full series on Behance',
   },
   past: {
-    label: '03 — Past',
+    label: 'Before',
     title: 'Years in charity',
     intro: 'Before I designed apps, I worked as a social care assistant at Domov sv. Anežky in Svatý Kopeček. Charita Olomouc runs it as a home for homeless people who can no longer fully look after themselves. That work taught me more about design than any course: a solution that fails on an ordinary day of a real person is not a solution.',
     items: [
@@ -442,7 +472,7 @@ const en: SiteContent = {
     quote: 'The best interface is the one nobody notices on a bad day.',
   },
   present: {
-    label: '04 — Present',
+    label: 'Now',
     role: 'Site supervisor',
     place: 'Flora Olomouc Exhibition Centre',
     intro: 'I joined the Flora Olomouc Exhibition Centre this autumn. As site supervisor I make sure drawings become reality: exhibits, stands and whole exhibition areas have to stand on time, done right and ready for thousands of visitors.',
@@ -460,6 +490,7 @@ const en: SiteContent = {
     bridgeTitle: 'What it brings to my design work',
     bridge: 'I have not been here long, and that is both an advantage and a commitment. I still notice things others stopped seeing years ago, and every day I learn from people who were building exhibitions long before me. Building an exhibition is UX at 1:1 scale. I have to think about where people walk, where they stop and what they see first. And when something is off, no commit will fix it. That discipline keeps me grounded at the screen too.',
     imageAlt: 'Flora Olomouc hall set up for a ball',
+    more: { label: 'Octanorm Warehouse and 3D visualisations from Flora', to: '/prace?obor=3d' },
     caseStudy: {
       label: 'Case study',
       title: 'Octanorm Warehouse',
@@ -500,7 +531,7 @@ const en: SiteContent = {
     },
   },
   contact: {
-    label: '05 — Contact',
+    label: 'Contact',
     title: 'Say hello',
     intro: 'Something caught your eye, you have a thought to share or just want to say hi? I will be glad to hear from you. And if you are planning an interesting project where design, technology and people meet, I would be glad to join in.',
     form: {
@@ -521,6 +552,22 @@ const en: SiteContent = {
     direct: 'Or e-mail me directly',
   },
   footer: { privacy: 'Privacy', rights: 'All rights reserved', top: 'Back to top' },
+  home: {
+    ctaWork: 'My work',
+    ctaContact: 'Get in touch',
+    disciplinesLabel: 'What I do',
+    disciplinesTitle: 'Five fields, one question: who is it for',
+    uxTitle: 'UX and apps',
+    storyLabel: 'Story',
+    storyTitle: 'From a care home to an exhibition centre',
+    story: [
+      { label: 'St Agnes Home', text: 'As a social care assistant I learned to listen and not to make things more complicated than they need to be.', image: '/images/photos/charita-01-700.webp', gray: true },
+      { label: 'RiskLight', text: 'That experience led to an app for tracking client risks, piloted with Charita Olomouc.', image: '/images/projects/5-960.webp' },
+      { label: 'Flora Exhibition Centre', text: 'Since autumn 2026 I have been site supervisor at Flora, building tools that help put events together.', image: '/images/flora/hala-ples-800.webp' },
+    ],
+    storyMore: 'The full story on the About page',
+  },
+  aboutPage: { title: 'About' },
   placeholder: 'To do',
 };
 
