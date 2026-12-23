@@ -7,7 +7,7 @@
  */
 import type { Lang } from '../i18n/translations-critical';
 
-export type CategoryId = 'ux' | 'grafika' | 'vyvoj' | 'foto';
+export type CategoryId = 'ux' | 'grafika' | 'vyvoj' | 'foto' | 'video';
 
 export interface TimelineItem {
   period: string;
@@ -106,6 +106,32 @@ function dtp(lang: 'cs' | 'en'): DtpItem[] {
   ];
 }
 
+export interface VideoItem {
+  src: string;
+  poster: string;
+  title: string;
+  note: string;
+  year: string;
+  /** odkaz na související case study */
+  link?: string;
+}
+
+function videos(lang: 'cs' | 'en'): VideoItem[] {
+  const cs = lang === 'cs';
+  return [
+    {
+      src: '/videos/navod-konfigurator.mp4',
+      poster: '/images/video/navod-konfigurator.webp',
+      title: cs ? 'Konfigurátor stánků Octanorm: návod' : 'Octanorm stand configurator: walkthrough',
+      note: cs
+        ? 'Výukové video ke všem funkcím konfigurátoru. Od přihlášení a založení akce přes stánky v rastru až po plán stavby a 3D vizualizaci.'
+        : 'A tutorial covering every feature of the configurator, from signing in and creating an event to stands on the grid, the build plan and the 3D view.',
+      year: '2026',
+      link: '/project/octanorm-konfigurator',
+    },
+  ];
+}
+
 export interface SiteContent {
   nav: { about: string; work: string; past: string; present: string; contact: string; menu: string; close: string };
   hero: {
@@ -135,6 +161,10 @@ export interface SiteContent {
     dtpTitle: string;
     dtpText: string;
     dtp: DtpItem[];
+    videoTitle: string;
+    videoText: string;
+    videos: VideoItem[];
+    videoLinkLabel: string;
     photoTitle: string;
     photoText: string;
     photos: Photo[];
@@ -232,12 +262,17 @@ const cs: SiteContent = {
       grafika: { title: 'Grafika a DTP', text: 'Vizuální identity, tiskoviny, obaly a digitální grafika.' },
       vyvoj: { title: 'Vývoj aplikací a prototypů', text: 'Funkční PWA, interní nástroje a rychlé prototypy.' },
       foto: { title: 'Fotografie', text: 'Černobílý dokument, lidé a obyčejné dny.' },
+      video: { title: 'Video', text: 'Návody a ukázky aplikací.' },
     },
     open: 'Otevřít',
     extra: graphics('cs'),
     dtpTitle: 'Grafika a DTP',
     dtpText: 'Tiskoviny, obaly a grafika pro sítě. Letáky, které se skládají, etikety, které musí fungovat na regálu, a polepy, které se čtou za jízdy.',
     dtp: dtp('cs'),
+    videoTitle: 'Video',
+    videoText: 'Návody a ukázky, ve kterých je vidět, jak moje aplikace fungují v praxi.',
+    videos: videos('cs'),
+    videoLinkLabel: 'Case study',
     photoTitle: 'Fotografie',
     photoText: 'Fotím černobíle a nejradši lidi, kteří se před objektivem nepředvádějí. Série Jsou mezi námi vznikla v Domově sv. Anežky, kde jsem pracoval jako sociální asistent. My day – Time je tichý deník jednoho dne poskládaný z hodin, kalendářů a drobností.',
     photos: PHOTOS,
@@ -374,12 +409,17 @@ const en: SiteContent = {
       grafika: { title: 'Graphics & print', text: 'Visual identities, print, packaging and digital graphics.' },
       vyvoj: { title: 'Apps & prototypes', text: 'Working PWAs, internal tools and rapid prototypes.' },
       foto: { title: 'Photography', text: 'Black-and-white documentary, people and ordinary days.' },
+      video: { title: 'Video', text: 'App walkthroughs and demos.' },
     },
     open: 'Open',
     extra: graphics('en'),
     dtpTitle: 'Graphics & print',
     dtpText: 'Print, packaging and social graphics. Leaflets that fold, labels that have to work on a shelf, and car wraps you read at speed.',
     dtp: dtp('en'),
+    videoTitle: 'Video',
+    videoText: 'Walkthroughs and demos that show how my apps work in practice.',
+    videos: videos('en'),
+    videoLinkLabel: 'Case study',
     photoTitle: 'Photography',
     photoText: 'I shoot black and white, mostly people who are not performing for the lens. Jsou mezi námi (They are among us) was taken at Domov sv. Anežky, where I worked as a social care assistant. My day – Time is a quiet diary of a single day, pieced together from clocks, calendars and small things.',
     photos: PHOTOS,
