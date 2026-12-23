@@ -270,12 +270,15 @@ function Work() {
     for (const e of c.extra) res[e.category]++;
     res.foto += c.photos.length;
     res.all += c.photos.length;
+    res.grafika += c.dtp.length;
+    res.all += c.dtp.length;
     return res;
   }, [c]);
 
   const projects = PROJECTS.filter((p) => filter === 'all' || p.categories.includes(filter));
   const extras = c.extra.filter((e) => filter === 'all' || e.category === filter);
   const showPhotos = filter === 'all' || filter === 'foto';
+  const showDtp = filter === 'all' || filter === 'grafika';
 
   const catLabel = (id: CategoryId) => c.categories[id].title;
 
@@ -465,6 +468,55 @@ function Work() {
           ))}
         </motion.div>
       )}
+
+      {/* Grafika a DTP */}
+      <AnimatePresence>
+        {showDtp && (
+          <motion.div
+            key="dtp"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="mt-20 sm:mt-28"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
+              <h3 className="font-display text-4xl sm:text-6xl">
+                <span className="text-clay">{c.dtpTitle}</span>
+              </h3>
+              <p className="max-w-md text-ink/75">
+                <Txt>{c.dtpText}</Txt>
+              </p>
+            </div>
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-3 sm:gap-5 [&>*]:mb-6 sm:[&>*]:mb-8">
+              {c.dtp.map((d, i) => (
+                <FadeUp key={d.src} delay={(i % 3) * 0.08} y={24}>
+                  <figure className="group break-inside-avoid">
+                    <div className="overflow-hidden rounded-md bg-paper-deep">
+                      <img
+                        src={`${d.src}-700.webp`}
+                        srcSet={`${d.src}-700.webp 700w, ${d.src}.webp 1400w`}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        width={d.w}
+                        height={d.h}
+                        loading="lazy"
+                        alt={`${d.title}: ${d.note}`}
+                        className="block w-full h-auto transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <figcaption className="mt-3 flex items-baseline justify-between gap-4">
+                      <span>
+                        <span className="font-display text-xl sm:text-2xl leading-tight">{d.title}</span>
+                        <span className="block text-sm text-ink/65">{d.note}</span>
+                      </span>
+                      <span className="font-mono text-xs text-ink/60">{d.year}</span>
+                    </figcaption>
+                  </figure>
+                </FadeUp>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Fotografie */}
       <AnimatePresence>
