@@ -76,6 +76,36 @@ function graphics(lang: 'cs' | 'en'): ExtraWork[] {
   ];
 }
 
+const D = '/images/dtp/';
+
+export interface DtpItem {
+  /** cesta bez přípony, existuje -700.webp a .webp */
+  src: string;
+  w: number;
+  h: number;
+  title: string;
+  note: string;
+  year: string;
+}
+
+function dtp(lang: 'cs' | 'en'): DtpItem[] {
+  const cs = lang === 'cs';
+  return [
+    { src: D + 'eeree-dl', w: 1400, h: 1127, title: 'eeree', note: cs ? 'Skládaný DL leták pro značku ponožkobot' : 'Folded DL leaflet for a sock-shoe brand', year: '2024' },
+    { src: D + 'eeree-banner', w: 1080, h: 1080, title: 'eeree', note: cs ? 'Kampaň na sociální sítě' : 'Social media campaign', year: '2024' },
+    { src: D + 'jpk-dl', w: 1400, h: 1127, title: 'JPK Ski School', note: cs ? 'DL leták lyžařské školy a půjčovny' : 'DL leaflet for a ski school and rental', year: '2024' },
+    { src: D + 'kamono-dl', w: 1400, h: 1187, title: 'Kamono', note: cs ? 'DL leták kamenických výrobků' : 'DL leaflet for stone products', year: '2024' },
+    { src: D + 'racex-brozura', w: 1400, h: 933, title: 'RaceX', note: cs ? 'Brožura pro obce' : 'Brochure for municipalities', year: '2025' },
+    { src: D + 'monicar', w: 1400, h: 988, title: 'Autoškola Monicar', note: cs ? 'Logo a polep vozu' : 'Logo and car wrap', year: '2025' },
+    { src: D + 'chotebor', w: 1400, h: 767, title: 'Pivovar Chotěboř', note: cs ? 'Návrh etikety na plechovku' : 'Can label design', year: '2025' },
+    { src: D + 'akinu', w: 1400, h: 2320, title: 'Akinu', note: cs ? 'Návrh obalů pamlsků pro zvířata' : 'Pet treat packaging design', year: '2024' },
+    { src: D + 'yomax', w: 1400, h: 627, title: 'Yomax', note: cs ? 'Plachta a piktogramy výroby' : 'Fence banner and production pictograms', year: '2024' },
+    { src: D + 'justfreedive', w: 1400, h: 933, title: 'Just Free Dive', note: cs ? 'Merch a aplikace loga' : 'Merch and logo applications', year: '2025' },
+    { src: D + 'vceliste', w: 1400, h: 1450, title: 'Včeliště', note: cs ? 'Obálka e-booku' : 'E-book cover', year: '2025' },
+    { src: D + 'bosonozka', w: 1400, h: 875, title: 'Bosonožka', note: cs ? 'Grafika pro sociální sítě e-shopu' : 'Social graphics for an online shop', year: '2025' },
+  ];
+}
+
 export interface SiteContent {
   nav: { about: string; work: string; past: string; present: string; contact: string; menu: string; close: string };
   hero: {
@@ -102,6 +132,9 @@ export interface SiteContent {
     categories: Record<CategoryId, { title: string; text: string }>;
     open: string;
     extra: ExtraWork[];
+    dtpTitle: string;
+    dtpText: string;
+    dtp: DtpItem[];
     photoTitle: string;
     photoText: string;
     photos: Photo[];
@@ -196,12 +229,15 @@ const cs: SiteContent = {
     all: 'Vše',
     categories: {
       ux: { title: 'UX design', text: 'Výzkum, informační architektura, wireframy a testování.' },
-      grafika: { title: 'Grafika', text: 'Vizuální identity, tiskoviny a digitální grafika.' },
+      grafika: { title: 'Grafika a DTP', text: 'Vizuální identity, tiskoviny, obaly a digitální grafika.' },
       vyvoj: { title: 'Vývoj aplikací a prototypů', text: 'Funkční PWA, interní nástroje a rychlé prototypy.' },
       foto: { title: 'Fotografie', text: 'Černobílý dokument, lidé a obyčejné dny.' },
     },
     open: 'Otevřít',
     extra: graphics('cs'),
+    dtpTitle: 'Grafika a DTP',
+    dtpText: 'Tiskoviny, obaly a grafika pro sítě. Letáky, které se skládají, etikety, které musí fungovat na regálu, a polepy, které se čtou za jízdy.',
+    dtp: dtp('cs'),
     photoTitle: 'Fotografie',
     photoText: 'Fotím černobíle a nejradši lidi, kteří se před objektivem nepředvádějí. Série Jsou mezi námi vznikla v Domově sv. Anežky, kde jsem pracoval jako sociální asistent. My day – Time je tichý deník jednoho dne poskládaný z hodin, kalendářů a drobností.',
     photos: PHOTOS,
@@ -335,12 +371,15 @@ const en: SiteContent = {
     all: 'All',
     categories: {
       ux: { title: 'UX design', text: 'Research, information architecture, wireframes and testing.' },
-      grafika: { title: 'Graphic design', text: 'Visual identities, print and digital graphics.' },
+      grafika: { title: 'Graphics & print', text: 'Visual identities, print, packaging and digital graphics.' },
       vyvoj: { title: 'Apps & prototypes', text: 'Working PWAs, internal tools and rapid prototypes.' },
       foto: { title: 'Photography', text: 'Black-and-white documentary, people and ordinary days.' },
     },
     open: 'Open',
     extra: graphics('en'),
+    dtpTitle: 'Graphics & print',
+    dtpText: 'Print, packaging and social graphics. Leaflets that fold, labels that have to work on a shelf, and car wraps you read at speed.',
+    dtp: dtp('en'),
     photoTitle: 'Photography',
     photoText: 'I shoot black and white, mostly people who are not performing for the lens. Jsou mezi námi (They are among us) was taken at Domov sv. Anežky, where I worked as a social care assistant. My day – Time is a quiet diary of a single day, pieced together from clocks, calendars and small things.',
     photos: PHOTOS,
