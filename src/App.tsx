@@ -8,6 +8,7 @@ import Home from './redesign/Home';
 
 const LazyProjectPage = lazy(() => import('./components/ProjectPage').then((m) => ({ default: m.ProjectPage })));
 const PrivacyPage = lazy(() => import('./components/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
+const WorkPage = lazy(() => import('./redesign/WorkPage'));
 const NotesPage = lazy(() => import('./redesign/NotesPage').then((m) => ({ default: m.NotesPage })));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
@@ -67,6 +68,7 @@ export default function App() {
           <Suspense fallback={<div className="min-h-screen" />}>
             {match.name === 'project' && <LazyProjectPage />}
             {match.name === 'privacy' && <PrivacyPage />}
+            {match.name === 'work' && <WorkPage />}
             {(match.name === 'notes' || match.name === 'note') && <NotesPage />}
             {match.name === 'notfound' && <NotFoundPage />}
           </Suspense>

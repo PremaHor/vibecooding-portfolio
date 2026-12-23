@@ -7,7 +7,7 @@
  */
 import type { Lang } from '../i18n/translations-critical';
 
-export type CategoryId = 'ux' | 'grafika' | 'vyvoj' | 'foto' | 'video';
+export type CategoryId = 'ux' | 'grafika' | 'vyvoj' | '3d' | 'video' | 'foto';
 
 export interface TimelineItem {
   period: string;
@@ -165,6 +165,7 @@ export interface SiteContent {
     videoText: string;
     videos: VideoItem[];
     videoLinkLabel: string;
+    page: { label: string; title: string; intro: string; more: string; items: string; external: string; teaserTitle: string; teaserIntro: string; viewAll: string; dtpCardNote: string; vizCardNote: string };
     photoTitle: string;
     photoText: string;
     photos: Photo[];
@@ -226,7 +227,7 @@ export interface SiteContent {
 }
 
 const cs: SiteContent = {
-  nav: { about: 'O mně', work: 'Portfolio', past: 'Charita', present: 'Flora', contact: 'Kontakt', menu: 'Menu', close: 'Zavřít' },
+  nav: { about: 'O mně', work: 'Práce', past: 'Charita', present: 'Flora', contact: 'Kontakt', menu: 'Menu', close: 'Zavřít' },
   hero: {
     eyebrow: 'Osobní portfolio · 2026',
     firstName: 'Přemysl',
@@ -255,7 +256,7 @@ const cs: SiteContent = {
   work: {
     label: '02 — Portfolio',
     title: 'Vybraná práce',
-    intro: 'Projekty rozdělené podle toho, jakou roli jsem v nich hrál. Některé patří do více kategorií, grafika vede na Behance.',
+    intro: 'Projekty rozdělené podle toho, jakou roli jsem v nich hrál. Některé patří do více kategorií.',
     all: 'Vše',
     categories: {
       ux: { title: 'UX design', text: 'Výzkum, informační architektura, wireframy a testování.' },
@@ -263,6 +264,7 @@ const cs: SiteContent = {
       vyvoj: { title: 'Vývoj aplikací a prototypů', text: 'Funkční PWA, interní nástroje a rychlé prototypy.' },
       foto: { title: 'Fotografie', text: 'Černobílý dokument, lidé a obyčejné dny.' },
       video: { title: 'Video', text: 'Návody a ukázky aplikací.' },
+      '3d': { title: '3D vizualizace', text: 'Sály a akce ve 3D dřív, než se do nich začnou nosit stoly.' },
     },
     open: 'Otevřít',
     extra: graphics('cs'),
@@ -273,6 +275,7 @@ const cs: SiteContent = {
     videoText: 'Návody a ukázky, ve kterých je vidět, jak moje aplikace fungují v praxi.',
     videos: videos('cs'),
     videoLinkLabel: 'Case study',
+    page: { label: 'Práce', title: 'Práce', intro: 'Aplikace, grafika, 3D vizualizace, video a fotografie. Vyberte obor, nebo si projděte všechno.', more: 'Další obory', items: 'položek', external: 'Behance', teaserTitle: 'Vybraná práce', teaserIntro: 'Šest věcí, na které jsem nejvíc hrdý. Zbytek najdete na stránce Práce.', viewAll: 'Celé portfolio', dtpCardNote: 'Letáky, obaly, polepy a grafika pro sítě', vizCardNote: 'Sály a akce ve 3D, jeden si můžete projít' },
     photoTitle: 'Fotografie',
     photoText: 'Fotím černobíle a nejradši lidi, kteří se před objektivem nepředvádějí. Série Jsou mezi námi vznikla v Domově sv. Anežky, kde jsem pracoval jako sociální asistent. My day – Time je tichý deník jednoho dne poskládaný z hodin, kalendářů a drobností.',
     photos: PHOTOS,
@@ -402,7 +405,7 @@ const en: SiteContent = {
   work: {
     label: '02 — Work',
     title: 'Selected work',
-    intro: 'Projects grouped by the role I played. Some belong to more than one category; graphic work links to Behance.',
+    intro: 'Projects grouped by the role I played. Some belong to more than one category.',
     all: 'All',
     categories: {
       ux: { title: 'UX design', text: 'Research, information architecture, wireframes and testing.' },
@@ -410,6 +413,7 @@ const en: SiteContent = {
       vyvoj: { title: 'Apps & prototypes', text: 'Working PWAs, internal tools and rapid prototypes.' },
       foto: { title: 'Photography', text: 'Black-and-white documentary, people and ordinary days.' },
       video: { title: 'Video', text: 'App walkthroughs and demos.' },
+      '3d': { title: '3D visualisation', text: 'Halls and events in 3D before the first table is carried in.' },
     },
     open: 'Open',
     extra: graphics('en'),
@@ -420,6 +424,7 @@ const en: SiteContent = {
     videoText: 'Walkthroughs and demos that show how my apps work in practice.',
     videos: videos('en'),
     videoLinkLabel: 'Case study',
+    page: { label: 'Work', title: 'Work', intro: 'Apps, graphics, 3D visualisation, video and photography. Pick a field or browse everything.', more: 'More fields', items: 'items', external: 'Behance', teaserTitle: 'Selected work', teaserIntro: 'Six things I am most proud of. The rest is on the Work page.', viewAll: 'All work', dtpCardNote: 'Leaflets, packaging, car wraps and social graphics', vizCardNote: 'Halls and events in 3D, one you can walk through' },
     photoTitle: 'Photography',
     photoText: 'I shoot black and white, mostly people who are not performing for the lens. Jsou mezi námi (They are among us) was taken at Domov sv. Anežky, where I worked as a social care assistant. My day – Time is a quiet diary of a single day, pieced together from clocks, calendars and small things.',
     photos: PHOTOS,

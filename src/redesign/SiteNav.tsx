@@ -47,6 +47,10 @@ export function SiteNav() {
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
+    if (id === 'work') {
+      navigate('/prace');
+      return;
+    }
     if (location.pathname === '/') {
       scrollToId(id);
       return;
@@ -83,7 +87,7 @@ export function SiteNav() {
           <ul className="hidden md:flex items-center gap-8 lg:gap-10 font-mono text-[11px] uppercase tracking-[0.18em]">
             {SECTIONS.slice(0, 4).map((id) => (
               <li key={id}>
-                <a href={`/#${id}`} onClick={go(id)} className="link-line pb-1">
+                <a href={id === 'work' ? '/prace' : `/#${id}`} onClick={go(id)} className="link-line pb-1">
                   {labels[id]}
                 </a>
               </li>
@@ -127,7 +131,7 @@ export function SiteNav() {
               {SECTIONS.map((id, i) => (
                 <li key={id} className="overflow-hidden">
                   <motion.a
-                    href={`/#${id}`}
+                    href={id === 'work' ? '/prace' : `/#${id}`}
                     onClick={go(id)}
                     className="flex items-baseline gap-4 font-display text-[13vw] leading-[1.05]"
                     initial={{ y: '100%' }}
