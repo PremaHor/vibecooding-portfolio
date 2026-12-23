@@ -10,7 +10,7 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { Link } from '../router';
+import { Link, useRouter } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
 import { NOTES, NOTES_COPY, formatNoteDate } from './notes';
@@ -20,7 +20,7 @@ import { ContactSection } from './Contact';
 import { WorkCard } from './WorkCard';
 
 const Scene3D = lazy(() => import('./Scene3D'));
-import { scrollToId } from './scroll';
+import { scrollToId, useScrollToHashOnMount } from './scroll';
 import { introDelay } from './Intro';
 
 const PAD = 'px-5 sm:px-8 lg:px-12';
@@ -42,6 +42,7 @@ function LocalClock() {
 function Hero() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].hero;
+  const home = SITE_CONTENT[lang].home;
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -125,108 +126,30 @@ function Hero() {
         </motion.ul>
       </div>
 
-      <motion.button
-        type="button"
-        onClick={() => scrollToId('about')}
-        className="mt-8 self-start font-mono text-[11px] uppercase tracking-[0.18em] flex items-center gap-3 group"
+      <motion.div
+        className="mt-8 flex flex-wrap gap-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: d + 1.1 }}
       >
-        <span className="relative block h-8 w-px bg-ink/20 overflow-hidden">
-          <span className="absolute inset-x-0 top-0 h-1/2 bg-ink animate-[scrollhint_1.8s_ease-in-out_infinite]" />
-        </span>
-        {c.scroll}
-      </motion.button>
-      <style>{`@keyframes scrollhint{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}`}</style>
-    </section>
-  );
-}
-
-function Marquee() {
-  const { lang } = useLanguage();
-  const roles = SITE_CONTENT[lang].hero.roles;
-  const row = [...roles, ...roles];
-  return (
-    <div className="border-y border-ink/15 py-5 sm:py-7 overflow-hidden select-none" aria-hidden>
-      <div className="marquee-track flex w-max whitespace-nowrap">
-        {[0, 1].map((k) => (
-          <div key={k} className="flex">
-            {row.map((r, i) => (
-              <span key={`${k}-${i}`} className="font-display text-4xl sm:text-6xl lg:text-7xl px-6 sm:px-10 flex items-center gap-6 sm:gap-10">
-                <span className={i % 2 ? 'text-moss' : ''}>{r}</span>
-                <span className="text-clay text-2xl sm:text-4xl">✺</span>
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* O mně                                                               */
-/* ------------------------------------------------------------------ */
-
-function Word({ word, progress, range }: { key?: React.Key; word: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
-  return (
-    <>
-      <motion.span style={{ opacity }}>{word}</motion.span>{' '}
-    </>
-  );
-}
-
-function ScrollWords({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
-  const words = text.split(' ');
-  if (reduce) return <p className="font-display text-[clamp(1.9rem,4.6vw,4.4rem)] leading-[1.08]">{text}</p>;
-  return (
-    <p ref={ref} className="font-display text-[clamp(1.9rem,4.6vw,4.4rem)] leading-[1.08]">
-      {words.map((w, i) => (
-        <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
-      ))}
-    </p>
-  );
-}
-
-function About() {
-  const { lang } = useLanguage();
-  const c = SITE_CONTENT[lang].about;
-  return (
-    <section id="about" className={`${PAD} py-24 sm:py-36 lg:py-44`}>
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-3">
-          <Label>{c.label}</Label>
-        </div>
-        <div className="lg:col-span-9">
-          <ScrollWords text={c.statement} />
-          <div className="mt-16 sm:mt-24 grid gap-12 md:grid-cols-2">
-            <div className="space-y-5 text-lg leading-relaxed text-ink/80 max-w-prose">
-              {c.body.map((p, i) => (
-                <FadeUp key={i} delay={i * 0.1}>
-                  <p>
-                    <Txt>{p}</Txt>
-                  </p>
-                </FadeUp>
-              ))}
-            </div>
-            <dl className="border-t border-ink/20">
-              {c.facts.map((f, i) => (
-                <FadeUp key={f.k} delay={i * 0.06} y={16} className="grid grid-cols-[7rem_1fr] gap-4 border-b border-ink/20 py-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60 pt-1">{f.k}</dt>
-                  <dd className="text-base sm:text-lg">
-                    <Txt>{f.v}</Txt>
-                  </dd>
-                </FadeUp>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </div>
+        <Link
+          to="/prace"
+          className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-paper font-mono text-[11px] uppercase tracking-[0.18em] hover:bg-clay transition-colors duration-300"
+        >
+          {home.ctaWork}
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+        </Link>
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToId('contact');
+          }}
+          className="inline-flex items-center gap-3 rounded-full border border-ink/30 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] hover:border-ink transition-colors duration-300"
+        >
+          {home.ctaContact}
+        </a>
+      </motion.div>
     </section>
   );
 }
@@ -298,333 +221,95 @@ function projectThumb(p: Project) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Minulost: charita (horizontální scroll na desktopu)                 */
-/* ------------------------------------------------------------------ */
 
-function Past() {
+const ABOUT_SECTIONS = ['about', 'past', 'present'];
+
+/** Staré odkazy /#about, /#past, /#present teď vedou na stránku O mně. */
+function useLegacyHashRedirect() {
+  const { navigate } = useRouter();
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (ABOUT_SECTIONS.includes(id)) navigate(`/o-mne#${id}`, { replace: true });
+  }, [navigate]);
+}
+
+/* ───────────────────────── Co dělám ───────────────────────── */
+const DISCIPLINE_IMAGES: Record<CategoryId, string> = {
+  ux: '/images/projects/konfigurator-3d-960.webp',
+  vyvoj: '/images/projects/octanorm-960.webp',
+  grafika: '/images/dtp/eeree-dl-700.webp',
+  '3d': '/images/flora/ples-poster.webp',
+  video: '/images/video/navod-konfigurator.webp',
+  foto: '/images/photos/mezi-nami-01-700.webp',
+};
+
+function Disciplines() {
   const { lang } = useLanguage();
-  const c = SITE_CONTENT[lang].past;
-  const ref = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
-  const [horizontal, setHorizontal] = useState(false);
-  const reduce = useReducedMotion();
-
-  useLayoutEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const measure = () => {
-      const on = mq.matches && !reduce;
-      setHorizontal(on);
-      const track = trackRef.current;
-      if (track && on) setDistance(Math.max(0, track.scrollWidth - window.innerWidth));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (trackRef.current) ro.observe(trackRef.current);
-    window.addEventListener('resize', measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener('resize', measure);
-    };
-  }, [reduce]);
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const distanceMV = useMotionValue(0);
-  useEffect(() => distanceMV.set(horizontal ? distance : 0), [distance, horizontal, distanceMV]);
-  const x = useTransform([scrollYProgress, distanceMV] as MotionValue<number>[], ([p, d]: number[]) => -p * d);
-  const bar = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-
-  const panels = (
-    <>
-      <div className="shrink-0 lg:w-[46vw] flex flex-col justify-between gap-10 lg:pr-[6vw]">
-        <Label className="text-paper/70">{c.label}</Label>
-        <div>
-          <h2 className="font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.9]">
-            <MaskLines lines={[c.title.split(' ').slice(0, 1).join(' '), <span key="t" className="text-clay">{c.title.split(' ').slice(1).join(' ')}</span>]} />
-          </h2>
-          <p className="mt-8 text-lg leading-relaxed text-paper/80 max-w-md">
-            <Txt>{c.intro}</Txt>
-          </p>
+  const c = SITE_CONTENT[lang];
+  const order: CategoryId[] = ['ux', 'grafika', '3d', 'video', 'foto'];
+  return (
+    <section className={`${PAD} py-24 sm:py-32 border-t border-ink/15`}>
+      <div className="grid gap-8 lg:grid-cols-12 items-end mb-12 sm:mb-16">
+        <div className="lg:col-span-10">
+          <Label className="mb-6">{c.home.disciplinesLabel}</Label>
+          <h2 className="font-display text-5xl sm:text-7xl leading-[0.95]">{c.home.disciplinesTitle}</h2>
         </div>
       </div>
-      {c.items.map((item, i) => (
-        <article key={i} className="shrink-0 lg:w-[34vw] flex flex-col gap-6 lg:border-l border-paper/15 lg:pl-10 lg:pr-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
-            <span className="text-clay mr-3">0{i + 1}</span>
-            <Txt>{item.period}</Txt>
-          </p>
-          {item.image ? (
-            <div className="w-full aspect-[4/3] overflow-hidden rounded-md bg-[#24221c]">
-              <img src={item.image} alt={stripPlaceholder(item.title)} loading="lazy" className={`h-full w-full object-cover ${item.image.includes("/photos/") ? "grayscale" : ""}`} />
-            </div>
-          ) : (
-            <ImagePlaceholder dark label={lang === 'cs' ? `Fotka z charity ${i + 1}` : `Charity photo ${i + 1}`} className="w-full aspect-[4/3] rounded-md" />
-          )}
-          <h3 className="font-display text-3xl sm:text-4xl leading-tight">
-            <Txt>{item.title}</Txt>
-          </h3>
-          <p className="text-paper/75 leading-relaxed">
-            <Txt>{item.text}</Txt>
-          </p>
-          {item.link && (
-            <Link to={item.link.to} className="group inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
-              <span className="link-line pb-0.5">{item.link.label}</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+      <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-10 lg:grid-cols-5">
+        {order.map((f, i) => (
+          <FadeUp key={f} delay={i * 0.06}>
+            <Link to={`/prace?obor=${f}`} className="group block">
+              <div className="overflow-hidden rounded-md bg-paper-deep aspect-[4/5]">
+                <img
+                  src={DISCIPLINE_IMAGES[f]}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04] ${f === 'foto' ? 'grayscale' : ''}`}
+                />
+              </div>
+              <p className="mt-4 font-display text-xl sm:text-2xl leading-tight group-hover:text-clay transition-colors">{f === 'ux' ? c.home.uxTitle : c.work.categories[f].title}</p>
+              <p className="mt-1 text-sm text-ink/65">{c.work.categories[f].text}</p>
             </Link>
-          )}
-        </article>
-      ))}
-      <div className="shrink-0 lg:w-[40vw] flex items-center lg:pl-10">
-        <blockquote className="font-display serif-italic text-[clamp(2rem,4vw,3.6rem)] leading-[1.1] text-paper">
-          <span className="text-clay">“</span>
-          <Txt>{c.quote}</Txt>
-          <span className="text-clay">”</span>
-        </blockquote>
-      </div>
-    </>
-  );
-
-  return (
-    <section
-      id="past"
-      ref={ref}
-      className="bg-ink text-paper relative"
-      style={horizontal ? { height: `calc(100vh + ${distance}px)` } : undefined}
-    >
-      <div className={horizontal ? 'sticky top-0 h-screen overflow-hidden flex flex-col' : ''}>
-        <motion.div
-          ref={trackRef}
-          style={horizontal ? { x } : undefined}
-          className={horizontal ? `flex flex-1 items-stretch ${PAD} pt-28 pb-16 w-max` : `flex flex-col gap-16 sm:gap-20 ${PAD} py-24 sm:py-32`}
-        >
-          {panels}
-        </motion.div>
-        {horizontal && (
-          <div className={`${PAD} pb-8`}>
-            <div className="h-px bg-paper/15 relative">
-              <motion.div className="absolute inset-y-0 left-0 bg-clay" style={{ width: bar }} />
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Současnost: Flora Olomouc                                           */
-/* ------------------------------------------------------------------ */
-
-type VisualItem = { title: string; note: string; poster: string; video?: string; interactive?: boolean };
-type VisualLabels = { play: string; explore: string; exploreHint: string; reset: string };
-
-export function VisualCard({ item, labels }: { key?: React.Key; item: VisualItem; labels: VisualLabels }) {
-  const [playing, setPlaying] = useState(false);
-  const playLabel = item.interactive ? labels.explore : labels.play;
-  return (
-    <figure>
-      <div className="relative overflow-hidden rounded-md bg-paper-deep aspect-video">
-        {item.interactive && playing ? (
-          <Suspense fallback={null}>
-            <Scene3D hint={labels.exploreHint} resetLabel={labels.reset} title={item.title} />
-          </Suspense>
-        ) : item.video && playing ? (
-          <video
-            src={item.video}
-            poster={item.poster}
-            className="absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            controls
-            playsInline
-            muted
-            loop
-          />
-        ) : (
-          <>
-            <img src={item.poster} alt={item.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-            {(item.video || item.interactive) && (
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                className="group absolute inset-0 flex items-center justify-center bg-ink/10 hover:bg-ink/20 transition-colors"
-                aria-label={`${playLabel}: ${item.title}`}
-              >
-                <span className="flex h-20 min-w-20 px-4 items-center justify-center rounded-full bg-paper/90 text-ink font-mono text-[11px] uppercase tracking-[0.18em] transition-transform group-hover:scale-105">
-                  {playLabel}
-                </span>
-              </button>
-            )}
-          </>
-        )}
-      </div>
-      <figcaption className="mt-4">
-        <p className="font-display text-2xl">{item.title}</p>
-        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">{item.note}</p>
-      </figcaption>
-    </figure>
-  );
-}
-
-function Present() {
-  const { lang } = useLanguage();
-  const c = SITE_CONTENT[lang].present;
-  const imgRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: imgRef, offset: ['start end', 'center center'] });
-  const inset = useTransform(scrollYProgress, [0, 1], reduce ? ['inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 0%)'] : ['inset(12% 18% 12% 18%)', 'inset(0% 0% 0% 0%)']);
-
-  return (
-    <section id="present" className={`${PAD} py-24 sm:py-36 lg:py-44`}>
-      <Label className="mb-10">{c.label}</Label>
-      <h2 className="font-display text-[clamp(3rem,10.5vw,10rem)] leading-[0.9]">
-        <MaskLines lines={[c.role, <span key="p" className="text-moss text-[0.55em] leading-[1.1] block mt-3">{c.place}</span>]} />
-      </h2>
-
-      <motion.div ref={imgRef} style={{ clipPath: inset }} className="mt-14 sm:mt-20">
-        <img
-          src="/images/flora/hala-ples.webp"
-          srcSet="/images/flora/hala-ples-800.webp 800w, /images/flora/hala-ples.webp 1600w, /images/flora/hala-ples-2400.webp 2400w"
-          sizes="100vw"
-          alt={c.imageAlt}
-          loading="lazy"
-          decoding="async"
-          className="w-full aspect-[4/3] sm:aspect-[21/9] object-cover rounded-md"
-        />
-      </motion.div>
-
-      <div className="mt-16 sm:mt-24 grid gap-14 lg:grid-cols-12">
-        <FadeUp className="lg:col-span-5">
-          <p className="text-xl sm:text-2xl leading-snug">
-            <Txt>{c.intro}</Txt>
-          </p>
-        </FadeUp>
-        <ol className="lg:col-span-6 lg:col-start-7 border-t border-ink/20">
-          {c.duties.map((d, i) => (
-            <li key={i} className="border-b border-ink/20">
-              <FadeUp delay={i * 0.06} y={16} className="flex gap-6 py-5 text-lg">
-                <span className="font-mono text-xs text-clay pt-1.5">0{i + 1}</span>
-                <Txt>{d}</Txt>
-              </FadeUp>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="mt-20 sm:mt-28 grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 border-t border-ink/20 pt-10">
-        {c.stats.map((s, i) => (
-          <FadeUp key={i} delay={i * 0.08}>
-            <p className="font-display text-6xl sm:text-7xl lg:text-8xl leading-none">
-              <Txt>{s.value}</Txt>
-            </p>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">{s.label}</p>
           </FadeUp>
         ))}
       </div>
-
-      <div className="mt-20 sm:mt-28 border-t border-ink/20 pt-10">
-        <div className="grid gap-6 lg:grid-cols-12 mb-10 sm:mb-14">
-          <div className="lg:col-span-5">
-            <Label className="mb-5">{c.gallery.label}</Label>
-            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.gallery.title}</h3>
-          </div>
-          <p className="lg:col-span-6 lg:col-start-7 self-end text-lg leading-relaxed text-ink/75">
-            <Txt>{c.gallery.text}</Txt>
-          </p>
-        </div>
-        <div className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4">
-          {c.gallery.photos.map((ph, i) => (
-            <FadeUp key={ph.src} delay={(i % 4) * 0.06}>
-              <figure>
-                <div className="overflow-hidden rounded-md bg-paper-deep aspect-[4/3]">
-                  <img
-                    src={`${ph.src}-800.webp`}
-                    srcSet={`${ph.src}-800.webp 800w, ${ph.src}.webp 1600w`}
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    alt={ph.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
-                  />
-                </div>
-                <figcaption className="mt-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ink/60">{ph.caption}</figcaption>
-              </figure>
-            </FadeUp>
-          ))}
-        </div>
-      </div>
-
-      <FadeUp className="mt-20 sm:mt-28">
-        <Link
-          to={c.caseStudy.to}
-          className="group grid gap-8 lg:grid-cols-12 items-center border-t border-ink/20 pt-10"
-        >
-          <div className="lg:col-span-7 overflow-hidden rounded-md bg-paper-deep">
-            <img
-              src={c.caseStudy.image}
-              alt={c.caseStudy.imageAlt}
-              width={960}
-              height={540}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
-          </div>
-          <div className="lg:col-span-5">
-            <Label className="mb-5">{c.caseStudy.label}</Label>
-            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.caseStudy.title}</h3>
-            <p className="mt-6 text-lg leading-relaxed text-ink/75">
-              <Txt>{c.caseStudy.text}</Txt>
-            </p>
-            <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] link-line">
-              {c.caseStudy.cta}
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-            </span>
-          </div>
-        </Link>
-      </FadeUp>
-
-      <div className="mt-20 sm:mt-28 border-t border-ink/20 pt-10">
-        <div className="grid gap-6 lg:grid-cols-12 mb-10 sm:mb-14">
-          <div className="lg:col-span-5">
-            <Label className="mb-5">{c.visuals.label}</Label>
-            <h3 className="font-display text-4xl sm:text-6xl leading-[0.95]">{c.visuals.title}</h3>
-          </div>
-          <p className="lg:col-span-6 lg:col-start-7 self-end text-lg leading-relaxed text-ink/75">
-            <Txt>{c.visuals.text}</Txt>
-          </p>
-        </div>
-        <div className="grid gap-8 md:grid-cols-2">
-          {c.visuals.items.map((v, i) => (
-            <FadeUp key={v.poster} delay={i * 0.08} className={i === 0 ? 'md:col-span-2' : undefined}>
-              <VisualCard item={v} labels={c.visuals} />
-            </FadeUp>
-          ))}
-        </div>
-      </div>
-
-      <FadeUp className="mt-20 sm:mt-28 rounded-md bg-moss text-paper p-8 sm:p-12 lg:p-16 grid gap-6 lg:grid-cols-12">
-        <h3 className="lg:col-span-5 font-display text-3xl sm:text-5xl leading-[1.05]">
-          {c.bridgeTitle}
-        </h3>
-        <p className="lg:col-span-6 lg:col-start-7 text-lg leading-relaxed text-paper/85">
-          <Txt>{c.bridge}</Txt>
-        </p>
-      </FadeUp>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-
-function useScrollToHashOnMount() {
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id) return;
-    const t = window.setTimeout(() => {
-      if (scrollToId(id, true)) window.history.replaceState(null, '', '/');
-    }, 120);
-    return () => window.clearTimeout(t);
-  }, []);
+/* ───────────────────────── Příběh ve třech krocích ───────────────────────── */
+function Story() {
+  const { lang } = useLanguage();
+  const c = SITE_CONTENT[lang].home;
+  return (
+    <section className={`bg-ink text-paper ${PAD} py-24 sm:py-32`}>
+      <Label className="mb-6 text-paper/70">{c.storyLabel}</Label>
+      <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] max-w-4xl">{c.storyTitle}</h2>
+      <ol className="mt-14 sm:mt-20 grid gap-12 md:grid-cols-3 md:gap-8">
+        {c.story.map((s, i) => (
+          <FadeUp key={s.label} delay={i * 0.08}>
+            <li className="list-none">
+              <div className="overflow-hidden rounded-md bg-[#24221c] aspect-[4/3]">
+                <img src={s.image} alt="" loading="lazy" decoding="async" className={`h-full w-full object-cover ${s.gray ? 'grayscale' : ''}`} />
+              </div>
+              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
+                <span className="text-clay mr-3">{i + 1}</span>
+                {s.label}
+              </p>
+              <p className="mt-3 text-lg leading-relaxed text-paper/85">
+                <Txt>{s.text}</Txt>
+              </p>
+            </li>
+          </FadeUp>
+        ))}
+      </ol>
+      <Link to="/o-mne" className="group mt-14 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
+        <span className="link-line pb-0.5">{c.storyMore}</span>
+        <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+      </Link>
+    </section>
+  );
 }
 
 /* ───────────────────────── Zápisky (nejnovější) ───────────────────────── */
@@ -665,15 +350,14 @@ function NotesTeaser() {
 }
 
 export default function Home() {
-  useScrollToHashOnMount();
+  useLegacyHashRedirect();
+  useScrollToHashOnMount('/');
   return (
     <>
       <Hero />
-      <Marquee />
-      <About />
       <WorkTeaser />
-      <Past />
-      <Present />
+      <Disciplines />
+      <Story />
       <NotesTeaser />
       <ContactSection />
     </>

@@ -8,7 +8,7 @@ import { SITE_CONTENT } from './content';
 import { EASE } from './ui';
 import { scrollToId } from './scroll';
 
-const SECTIONS = ['about', 'work', 'past', 'present', 'contact'] as const;
+type NavItem = { key: string; to: string; label: string };
 
 export function SiteNav() {
   const { lang } = useLanguage();
@@ -44,27 +44,26 @@ export function SiteNav() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const go = (id: string) => (e: React.MouseEvent) => {
+  const goHome = (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
-    if (id === 'work') {
-      navigate('/prace');
-      return;
-    }
-    if (location.pathname === '/') {
-      scrollToId(id);
-      return;
-    }
-    navigate(`/#${id}`);
+    if (location.pathname === '/') scrollToId('top');
+    else navigate('/');
   };
 
-  const labels: Record<(typeof SECTIONS)[number], string> = {
-    about: c.nav.about,
-    work: c.nav.work,
-    past: c.nav.past,
-    present: c.nav.present,
-    contact: c.nav.contact,
+  // Kontakt je dole na každé stránce; když tu není, vede na úvod.
+  const goContact = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setOpen(false);
+    if (!scrollToId('contact')) navigate('/#contact');
   };
+
+  const items: NavItem[] = [
+    { key: 'work', to: '/prace', label: c.nav.work },
+    { key: 'about', to: '/o-mne', label: c.nav.about },
+    { key: 'notes', to: '/zapisky', label: NOTES_COPY[lang].label },
+  ];
+  const isActive = (to: string) => location.pathname === to || location.pathname.startsWith(`${to}/`);
 
   return (
     <>
@@ -81,26 +80,21 @@ export function SiteNav() {
           className="flex items-center justify-between px-5 sm:px-8 lg:px-12 py-5 sm:py-6"
           aria-label={lang === 'cs' ? 'Hlavní navigace' : 'Main navigation'}
         >
-          <a href="/" onClick={go('top')} className="font-display text-xl sm:text-2xl leading-none" aria-label="Přemysl Horák">
+          <a href="/" onClick={goHome} className="font-display text-xl sm:text-2xl leading-none" aria-label="Přemysl Horák">
             Přemysl Horák<span className="text-clay">.</span>
           </a>
           <ul className="hidden md:flex items-center gap-8 lg:gap-10 font-mono text-[11px] uppercase tracking-[0.18em]">
-            {SECTIONS.slice(0, 4).map((id) => (
-              <li key={id}>
-                <a href={id === 'work' ? '/prace' : `/#${id}`} onClick={go(id)} className="link-line pb-1">
-                  {labels[id]}
-                </a>
+            {items.map((it) => (
+              <li key={it.key}>
+                <Link to={it.to} className="link-line pb-1" aria-current={isActive(it.to) ? 'page' : undefined}>
+                  {it.label}
+                </Link>
               </li>
             ))}
-            <li>
-              <Link to="/zapisky" className="link-line pb-1">
-                {NOTES_COPY[lang].label}
-              </Link>
-            </li>
           </ul>
           <a
             href="/#contact"
-            onClick={go('contact')}
+            onClick={goContact}
             className="hidden md:inline-flex items-center gap-2 rounded-full border border-paper/40 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] hover:bg-paper hover:text-ink transition-colors duration-300"
           >
             {c.nav.contact}
@@ -128,33 +122,25 @@ export function SiteNav() {
             transition={{ duration: 0.7, ease: EASE }}
           >
             <ul className="space-y-1">
-              {SECTIONS.map((id, i) => (
-                <li key={id} className="overflow-hidden">
-                  <motion.a
-                    href={id === 'work' ? '/prace' : `/#${id}`}
-                    onClick={go(id)}
-                    className="flex items-baseline gap-4 font-display text-[13vw] leading-[1.05]"
+              {[...items, { key: 'contact', to: '/#contact', label: c.nav.contact }].map((it, i) => (
+                <li key={it.key} className="overflow-hidden">
+                  <motion.div
                     initial={{ y: '100%' }}
                     animate={{ y: '0%' }}
                     transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.05 }}
                   >
-                    <span className="font-mono text-xs text-clay">0{i + 1}</span>
-                    {labels[id]}
-                  </motion.a>
+                    {it.key === 'contact' ? (
+                      <a href={it.to} onClick={goContact} className="block font-display text-[13vw] leading-[1.05]">
+                        {it.label}
+                      </a>
+                    ) : (
+                      <Link to={it.to} onClick={() => setOpen(false)} className="block font-display text-[13vw] leading-[1.05]">
+                        {it.label}
+                      </Link>
+                    )}
+                  </motion.div>
                 </li>
               ))}
-              <li className="overflow-hidden">
-                <motion.div
-                  initial={{ y: '100%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.8, ease: EASE, delay: 0.15 + SECTIONS.length * 0.05 }}
-                >
-                  <Link to="/zapisky" onClick={() => setOpen(false)} className="flex items-baseline gap-4 font-display text-[13vw] leading-[1.05]">
-                    <span className="font-mono text-xs text-clay">0{SECTIONS.length + 1}</span>
-                    {NOTES_COPY[lang].label}
-                  </Link>
-                </motion.div>
-              </li>
             </ul>
             <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/50">horakpremysl85@gmail.com</p>
           </motion.div>

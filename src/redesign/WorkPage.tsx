@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
 import { SITE_CONTENT, PHOTO_SERIES, type CategoryId } from './content';
 import { EASE, FadeUp, Label, MaskLines, Txt } from './ui';
-import { VisualCard } from './Home';
+import { VisualCard } from './VisualCard';
 import { ContactSection } from './Contact';
 import { WorkCard } from './WorkCard';
 

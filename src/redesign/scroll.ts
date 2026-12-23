@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+
 type LenisLike = { scrollTo: (target: HTMLElement | number, opts?: { offset?: number; duration?: number; immediate?: boolean }) => void };
 
 declare global {
@@ -18,4 +20,19 @@ export function scrollToId(id: string, immediate = false) {
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: 0, immediate });
   else el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth', block: 'start' });
   return true;
+}
+
+/** Po načtení stránky dojede na sekci z #hash a hash z adresy uklidí. */
+export function useScrollToHashOnMount(path: string) {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    // Stránka se může ještě skládat (líně načtené části, obrázky): dojet hned a pak ještě jednou.
+    const timers = [150, 800].map((ms, i) =>
+      window.setTimeout(() => {
+        if (scrollToId(id, true) && i === 1) window.history.replaceState(null, '', path + window.location.search);
+      }, ms),
+    );
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [path]);
 }
