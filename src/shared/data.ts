@@ -31,7 +31,7 @@ export interface Project {
   compactDetailPreview?: boolean;
   tags: string[];
   /** Kategorie portfolia (nový web): ux | grafika | vyvoj | foto */
-  categories: ('ux' | 'grafika' | 'vyvoj' | 'foto')[];
+  categories: ('ux' | 'grafika' | 'vyvoj' | 'foto' | 'marketing')[];
   year: string;
   client: string;
   role: string;
@@ -155,7 +155,7 @@ export const PROJECTS: Project[] = [
   {
     id: 2,
     slug: "adcalc",
-    categories: ['vyvoj'],
+    categories: ['vyvoj', 'marketing'],
     title: "AdCalc",
     category: "Interní nástroj",
     description:
