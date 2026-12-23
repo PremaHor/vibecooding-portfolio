@@ -31,7 +31,7 @@ export interface Project {
   compactDetailPreview?: boolean;
   tags: string[];
   /** Kategorie portfolia (nový web): ux | grafika | vyvoj | foto */
-  categories: ('ux' | 'grafika' | 'vyvoj' | 'foto' | 'video')[];
+  categories: ('ux' | 'grafika' | 'vyvoj' | '3d' | 'video' | 'foto')[];
   year: string;
   client: string;
   role: string;
