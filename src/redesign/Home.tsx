@@ -235,7 +235,7 @@ function About() {
 /* ------------------------------------------------------------------ */
 
 type Filter = 'all' | CategoryId;
-const CATEGORY_ORDER: CategoryId[] = ['ux', 'grafika', 'vyvoj', 'foto'];
+const CATEGORY_ORDER: CategoryId[] = ['ux', 'grafika', 'vyvoj', 'foto', 'video'];
 
 function useFinePointer() {
   const [fine, setFine] = useState(false);
@@ -265,12 +265,14 @@ function Work() {
   const sy = useSpring(my, { stiffness: 220, damping: 26, mass: 0.6 });
 
   const counts = useMemo(() => {
-    const res: Record<Filter, number> = { all: PROJECTS.length + c.extra.length, ux: 0, grafika: 0, vyvoj: 0, foto: 0 };
+    const res: Record<Filter, number> = { all: PROJECTS.length + c.extra.length, ux: 0, grafika: 0, vyvoj: 0, foto: 0, video: 0 };
     for (const p of PROJECTS) for (const cat of p.categories) res[cat]++;
     for (const e of c.extra) res[e.category]++;
     res.foto += c.photos.length;
     res.all += c.photos.length;
     res.grafika += c.dtp.length;
+    res.video += c.videos.length;
+    res.all += c.videos.length;
     res.all += c.dtp.length;
     return res;
   }, [c]);
@@ -279,6 +281,7 @@ function Work() {
   const extras = c.extra.filter((e) => filter === 'all' || e.category === filter);
   const showPhotos = filter === 'all' || filter === 'foto';
   const showDtp = filter === 'all' || filter === 'grafika';
+  const showVideo = filter === 'all' || filter === 'video';
 
   const catLabel = (id: CategoryId) => c.categories[id].title;
 
@@ -512,6 +515,60 @@ function Work() {
                     </figcaption>
                   </figure>
                 </FadeUp>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Video */}
+      <AnimatePresence>
+        {showVideo && (
+          <motion.div
+            key="video"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="mt-20 sm:mt-28"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
+              <h3 className="font-display text-4xl sm:text-6xl">
+                <span className="text-clay">{c.videoTitle}</span>
+              </h3>
+              <p className="max-w-md text-ink/75">
+                <Txt>{c.videoText}</Txt>
+              </p>
+            </div>
+            <div className="grid gap-10">
+              {c.videos.map((v) => (
+                <figure key={v.src}>
+                  <div className="overflow-hidden rounded-md bg-ink">
+                    <video
+                      src={v.src}
+                      poster={v.poster}
+                      controls
+                      preload="none"
+                      playsInline
+                      width={1920}
+                      height={1080}
+                      className="block w-full h-auto aspect-video"
+                      aria-label={v.title}
+                    />
+                  </div>
+                  <figcaption className="mt-4 grid gap-3 sm:grid-cols-12 sm:items-baseline">
+                    <span className="sm:col-span-5 font-display text-2xl sm:text-3xl leading-tight">{v.title}</span>
+                    <span className="sm:col-span-5 text-ink/70">{v.note}</span>
+                    <span className="sm:col-span-2 flex items-center justify-end gap-4 font-mono text-xs text-ink/60">
+                      {v.year}
+                      {v.link && (
+                        <Link to={v.link} className="group inline-flex items-center gap-1 uppercase tracking-[0.12em] text-ink">
+                          <span className="link-line pb-0.5">{c.videoLinkLabel}</span>
+                          <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+                        </Link>
+                      )}
+                    </span>
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </motion.div>
