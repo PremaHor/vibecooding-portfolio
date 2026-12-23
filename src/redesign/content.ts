@@ -235,7 +235,7 @@ export interface SiteContent {
     story: { label: string; text: string; image: string; gray?: boolean }[];
     storyMore: string;
   };
-  aboutPage: { title: string };
+  aboutPage: { title: string; careerLabel: string; careerTitle: string; career: { years: string; role: string; org: string; note: string }[] };
   placeholder: string;
 }
 
@@ -256,14 +256,15 @@ const cs: SiteContent = {
     statement:
       'Navrhuji aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví. Kreslím rozhraní, píšu kód, fotím a stavím výstavy, protože mě baví vidět, jak nápad dostává skutečný tvar.',
     body: [
-      'K designu jsem nepřišel rovnou. Pracoval jsem jako sociální asistent v Domově sv. Anežky, s lidmi bez domova v situacích, kde se nedá nic zahrát. Naučil jsem se poslouchat, ptát se na podstatné a nedělat věci složitější, než musí být.',
-      'Dnes dělám totéž v jiném materiálu. Jednou je to rozhraní aplikace, jindy plakát, fotka nebo expozice pro tisíce návštěvníků. Obor se mění, otázka zůstává stejná: komu to má sloužit a jak to udělat poctivě.',
+      'Začínal jsem v roce 2005 jako grafik a DTP v olomoucké firmě Grapo. Do roku 2018 jsem pak pracoval ve výrobě: u velkoformátového tisku a řezacího plotru, pět let u CTP osvitu tiskových desek v Mafře a necelý rok ve scénografické dílně, kde jsme stavěli prvky pro výstavy, film i divadlo. Vím, co se s grafikou stane, když opustí obrazovku.',
+      'Pak přišlo osm let v Charitě Olomouc. V Domově sv. Anežky jsem pracoval s lidmi v situacích, kde se nedá nic zahrát. Naučil jsem se poslouchat, ptát se na podstatné a nedělat věci složitější, než musí být. Z téhle praxe vznikl RiskLight.',
+      'Od roku 2024 navrhuji na volné noze a od října 2026 jsem mistr realizace na Výstavišti Flora Olomouc. Jednou je to rozhraní aplikace, jindy leták, fotka nebo celý sál. Otázka zůstává stejná: komu to má sloužit a jak to udělat poctivě.',
     ],
     facts: [
-      { k: 'Teď', v: 'Mistr realizace, Výstaviště Flora Olomouc' },
+      { k: 'Teď', v: 'Mistr realizace, Výstaviště Flora Olomouc · grafik na volné noze' },
       { k: 'Dělám', v: 'Aplikace a UX, grafika a DTP, 3D vizualizace, video, fotografie' },
       { k: 'Nástroje', v: 'Figma, React, TypeScript, AI nástroje, foťák' },
-      { k: 'Dříve', v: 'Sociální asistent, Domov sv. Anežky (Charita Olomouc)' },
+      { k: 'Dříve', v: 'Polygrafie a reklamní výroba, scénografie, Charita Olomouc' },
     ],
   },
   work: {
@@ -299,7 +300,7 @@ const cs: SiteContent = {
     title: 'Roky v charitě',
     intro: 'Než jsem začal navrhovat aplikace, pracoval jsem jako sociální asistent v Domově sv. Anežky na Svatém Kopečku. Charita Olomouc tam poskytuje domov lidem bez domova, kteří se už sami o sebe úplně nepostarají. Ta práce mě naučila víc o designu než kterýkoli kurz: řešení, které neobstojí v obyčejném dni skutečného člověka, není řešení.',
     items: [
-      { period: 'Domov sv. Anežky', image: P + 'charita-01-700.webp', title: 'Sociální asistent', text: 'Každodenní podpora lidí bez domova se sníženou soběstačností: pomoc s hygienou, jídlem a doprovody k lékaři, ale hlavně čas na rozhovor. Cílem bylo udržet, co lidé ještě zvládnou sami, a kde to šlo, pomoct jim zpátky do běžného života.' },
+      { period: 'Domov sv. Anežky · 2018–2026', image: P + 'charita-01-700.webp', title: 'Sociální asistent', text: 'Každodenní podpora lidí bez domova se sníženou soběstačností: pomoc s hygienou, jídlem a doprovody k lékaři, ale hlavně čas na rozhovor. Cílem bylo udržet, co lidé ještě zvládnou sami, a kde to šlo, pomoct jim zpátky do běžného života.' },
       { period: 'Praxe', image: P + 'charita-02-700.webp', title: 'Informace, které se ztrácejí', text: 'Viděl jsem, jak se důležité informace o klientech ztrácejí mezi papíry, tabulkami a předáváním služeb. Nástroje existovaly, jen nebyly stavěné pro práci u lidí, ale u stolu.' },
       { period: 'Přechod', image: '/images/projects/5-960.webp', title: 'Z Anežky k RiskLightu', text: 'Z té zkušenosti vznikl RiskLight, aplikace pro sledování stavu a rizik klientů v reálném čase, pilotovaná s Charitou Olomouc. První projekt, ve kterém se moje dva světy potkaly v jednom produktu.', link: { to: '/project/risklight', label: 'Případová studie RiskLight' } },
     ],
@@ -401,7 +402,22 @@ const cs: SiteContent = {
     ],
     storyMore: 'Celý příběh na stránce O mně',
   },
-  aboutPage: { title: 'O mně' },
+  aboutPage: {
+    title: 'O mně',
+    careerLabel: 'Praxe',
+    careerTitle: 'Dvacet let od tiskových dat k\u00a0realizaci',
+    career: [
+      { years: '2026–', role: 'Mistr realizace', org: 'Výstaviště Flora Olomouc', note: 'Realizace akcí a expozic, nástroje pro sklad a stánky Octanorm, 3D vizualizace sálů.' },
+      { years: '2024–', role: 'Grafický designér', org: 'Na volné noze', note: 'Identity, tiskoviny, obaly, weby a prototypy aplikací. Figma, Adobe Creative Suite, React.' },
+      { years: '2018–2026', role: 'Pracovník v sociálních službách', org: 'Charita Olomouc', note: 'Domov sv. Anežky. Dokumentace, rizikové situace, každodenní práce s klienty. Odtud vznikl RiskLight.' },
+      { years: '2017–2018', role: 'Tiskař', org: 'SLAM.cz, Olomouc', note: 'Velkoformátový tisk, příprava dat, barevnost, laminace, řezání a kašírování.' },
+      { years: '2012–2017', role: 'Obsluha CTP osvitové jednotky', org: 'Mafra, Olomouc', note: 'Příprava a kontrola dat k osvitu, tiskové desky pro ofsetový tisk, kalibrace a údržba.' },
+      { years: '2011–2012', role: 'Technický pracovník ve scénografii', org: 'Scenografie s.r.o., Praha', note: 'Výroba a instalace scénických prvků pro výstavy, film a divadlo.' },
+      { years: '2009–2011', role: 'Tiskař', org: 'Spyron, Praha', note: 'Řezací plotr, POS materiály a polepy, data v Illustratoru a InDesignu.' },
+      { years: '2007–2009', role: 'Tiskař', org: 'Studio 66, Praha', note: 'Velkoformátový tisk od přípravy dat po dokončovací práce.' },
+      { years: '2005–2006', role: 'Grafik a DTP', org: 'Grapo, Olomouc', note: 'Návrhy a data pro billboardy, bannery a polepy, RIP a tisk.' },
+    ],
+  },
   placeholder: 'Doplnit',
 };
 
@@ -422,14 +438,15 @@ const en: SiteContent = {
     statement:
       'I design apps, graphics and 3D visualisations for places where things actually get built. I draw interfaces, write code, take photos and build exhibitions, because I love watching an idea take real shape.',
     body: [
-      'I did not come to design directly. I worked as a social care assistant at Domov sv. Anežky, a home for people without a home, in situations where nothing can be faked. I learned to listen, ask about what matters and keep things no more complicated than they need to be.',
-      'Today I do the same in a different material. Sometimes it is an app interface, sometimes a poster, a photo or an exhibition for thousands of visitors. The field changes, the question stays: who is this for, and how do I do it honestly.',
+      'I started in 2005 as a graphic designer and DTP operator at Grapo in Olomouc. Until 2018 I then worked in production: large-format printing and plotter cutting, five years running a CTP platesetter at Mafra and almost a year in a scenic workshop building pieces for exhibitions, film and theatre. I know what happens to graphics once they leave the screen.',
+      'Then came eight years at Charita Olomouc. At Domov sv. Anežky I worked with people in situations where nothing can be faked. I learned to listen, ask about what matters and keep things no more complicated than they need to be. RiskLight grew out of that work.',
+      'Since 2024 I have been designing as a freelancer, and since October 2026 I have been site supervisor at the Flora Olomouc Exhibition Centre. Sometimes it is an app interface, sometimes a flyer, a photo or a whole hall. The question stays the same: who is this for, and how do I do it honestly.',
     ],
     facts: [
-      { k: 'Now', v: 'Site supervisor, Flora Olomouc Exhibition Centre' },
+      { k: 'Now', v: 'Site supervisor, Flora Olomouc Exhibition Centre · freelance designer' },
       { k: 'I do', v: 'Apps and UX, graphics and print, 3D visualisation, video, photography' },
       { k: 'Tools', v: 'Figma, React, TypeScript, AI tools, camera' },
-      { k: 'Before', v: 'Social care assistant, Domov sv. Anežky (Charita Olomouc)' },
+      { k: 'Before', v: 'Print and sign production, scenic workshop, Charita Olomouc' },
     ],
   },
   work: {
@@ -465,7 +482,7 @@ const en: SiteContent = {
     title: 'Years in charity',
     intro: 'Before I designed apps, I worked as a social care assistant at Domov sv. Anežky in Svatý Kopeček. Charita Olomouc runs it as a home for homeless people who can no longer fully look after themselves. That work taught me more about design than any course: a solution that fails on an ordinary day of a real person is not a solution.',
     items: [
-      { period: 'Domov sv. Anežky', image: P + 'charita-01-700.webp', title: 'Social care assistant', text: 'Daily support for homeless people with reduced self-sufficiency: help with hygiene, meals and doctor visits, but above all time to talk. The goal was to keep what people could still do themselves and, where possible, help them back into ordinary life.' },
+      { period: 'Domov sv. Anežky · 2018–2026', image: P + 'charita-01-700.webp', title: 'Social care assistant', text: 'Daily support for homeless people with reduced self-sufficiency: help with hygiene, meals and doctor visits, but above all time to talk. The goal was to keep what people could still do themselves and, where possible, help them back into ordinary life.' },
       { period: 'Practice', image: P + 'charita-02-700.webp', title: 'Information that gets lost', text: 'I saw important information about clients get lost between paper, spreadsheets and shift handovers. The tools existed, they were just built for the desk, not for work with people.' },
       { period: 'Shift', image: '/images/projects/5-960.webp', title: 'From Anežka to RiskLight', text: 'That experience became RiskLight, an app for tracking clients’ condition and risks in real time, piloted with Charita Olomouc. The first project where my two worlds met in one product.', link: { to: '/project/risklight', label: 'RiskLight case study' } },
     ],
@@ -567,7 +584,22 @@ const en: SiteContent = {
     ],
     storyMore: 'The full story on the About page',
   },
-  aboutPage: { title: 'About' },
+  aboutPage: {
+    title: 'About',
+    careerLabel: 'Experience',
+    careerTitle: 'Twenty years from print files to the build site',
+    career: [
+      { years: '2026–', role: 'Site supervisor', org: 'Flora Olomouc Exhibition Centre', note: 'Delivering events and exhibitions, tools for the Octanorm warehouse and stands, 3D hall visualisations.' },
+      { years: '2024–', role: 'Graphic designer', org: 'Freelance', note: 'Identities, print, packaging, websites and app prototypes. Figma, Adobe Creative Suite, React.' },
+      { years: '2018–2026', role: 'Social services worker', org: 'Charita Olomouc', note: 'Domov sv. Anežky. Records, risk situations, daily work with clients. RiskLight grew out of this.' },
+      { years: '2017–2018', role: 'Printer', org: 'SLAM.cz, Olomouc', note: 'Large-format printing, file prep, colour, lamination, cutting and mounting.' },
+      { years: '2012–2017', role: 'CTP platesetter operator', org: 'Mafra, Olomouc', note: 'Preparing and checking files for exposure, offset printing plates, calibration and maintenance.' },
+      { years: '2011–2012', role: 'Scenic technician', org: 'Scenografie s.r.o., Prague', note: 'Building and installing scenic pieces for exhibitions, film and theatre.' },
+      { years: '2009–2011', role: 'Printer', org: 'Spyron, Prague', note: 'Plotter cutting, POS materials and vinyl graphics, files in Illustrator and InDesign.' },
+      { years: '2007–2009', role: 'Printer', org: 'Studio 66, Prague', note: 'Large-format printing from file prep to finishing.' },
+      { years: '2005–2006', role: 'Graphic designer and DTP', org: 'Grapo, Olomouc', note: 'Designs and files for billboards, banners and vehicle graphics, RIP and print.' },
+    ],
+  },
   placeholder: 'To do',
 };
 

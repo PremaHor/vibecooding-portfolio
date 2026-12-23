@@ -308,12 +308,44 @@ function Present() {
 }
 
 
+function Career() {
+  const { lang } = useLanguage();
+  const c = SITE_CONTENT[lang].aboutPage;
+  return (
+    <section id="career" className={`${PAD} pb-24 sm:pb-36`}>
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-3">
+          <Label>{c.careerLabel}</Label>
+        </div>
+        <div className="lg:col-span-9">
+          <h2 className="font-display text-4xl sm:text-6xl leading-[0.95] max-w-3xl">{c.careerTitle}</h2>
+          <ol className="mt-12 sm:mt-16 border-t border-ink/20">
+            {c.career.map((r, i) => (
+              <li key={r.years + r.org} className="border-b border-ink/20">
+                <FadeUp delay={Math.min(i, 4) * 0.05} y={16} className="grid gap-2 sm:gap-6 py-6 sm:grid-cols-[8.5rem_1fr_1.2fr]">
+                  <span className="font-mono text-xs text-clay pt-1.5">{r.years}</span>
+                  <div>
+                    <p className="font-display text-2xl leading-tight">{r.role}</p>
+                    <p className="mt-1 text-sm text-ink/60">{r.org}</p>
+                  </div>
+                  <p className="text-ink/75 leading-relaxed">{r.note}</p>
+                </FadeUp>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function AboutPage() {
   useScrollToHashOnMount('/o-mne');
   return (
     <>
       <PageHeader />
       <About />
+      <Career />
       <Past />
       <Present />
       <ContactSection />
