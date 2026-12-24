@@ -8,12 +8,11 @@ const en = {
       privacyLink: 'Privacy policy',
     },
     notFound: {
-      artboardLabel: 'Error page v0.1',
-      title: '404: Design not found',
-      description: "I haven't styled this page yet… and honestly, haven't coded it either. But the white space around it looks quite minimalist, don't you think?",
-      button: 'Back to reality (Home)',
-      dimensions: 'W: 404px  H: undefined',
-      cursorLabel: 'Forgotten cursor',
+      label: 'Error 404',
+      title: 'This page does not exist',
+      description: 'The address may have changed, or I moved the page. Try the Work page, or go back home.',
+      home: 'Back home',
+      work: 'My work',
     },
     privacy: {
       title: 'Privacy Policy',

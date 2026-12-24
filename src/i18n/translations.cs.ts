@@ -8,12 +8,11 @@ const cs = {
       privacyLink: 'Zásady ochrany soukromí',
     },
     notFound: {
-      artboardLabel: 'Chybová stránka v0.1',
-      title: '404: Design not found',
-      description: 'Tuhle stránku jsem ještě nenastyloval… a popravdě ani nenaprogramoval. Ale ta bílá plocha kolem vypadá docela minimalisticky, že?',
-      button: 'Zpět do reality (Domů)',
-      dimensions: 'W: 404px  H: undefined',
-      cursorLabel: 'Zapomenutý kurzor',
+      label: 'Chyba 404',
+      title: 'Tahle stránka neexistuje',
+      description: 'Možná se změnila adresa, nebo jsem stránku přesunul. Zkuste stránku Práce, nebo se vraťte na úvod.',
+      home: 'Na úvod',
+      work: 'Moje práce',
     },
     privacy: {
       title: 'Zásady ochrany soukromí',
