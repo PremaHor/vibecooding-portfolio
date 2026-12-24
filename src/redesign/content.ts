@@ -246,7 +246,7 @@ const cs: SiteContent = {
     firstName: 'Přemysl',
     lastName: 'Horák',
     roles: ['Aplikace a UX', 'Grafika a DTP', '3D vizualizace', 'Video a fotografie'],
-    lead: 'Navrhuji aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví: výstavy, akce, sklady. Ve dne jsem mistr realizace na Výstavišti Flora Olomouc, takže problémy řeším tam, kde vznikají.',
+    lead: 'Navrhuji aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví: výstavy, akce, sklady. Přes deset let jsem pracoval v tisku a reklamní výrobě, dnes jsem mistr realizace na Výstavišti Flora Olomouc.',
     scroll: 'Scrolluj',
     location: 'Olomouc, CZ',
     portraitAlt: 'Portrét Přemysla Horáka',
@@ -254,11 +254,11 @@ const cs: SiteContent = {
   about: {
     label: 'Kdo jsem',
     statement:
-      'Navrhuji aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví. Kreslím rozhraní, píšu kód, fotím a stavím výstavy, protože mě baví vidět, jak nápad dostává skutečný tvar.',
+      'Navrhuji aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví. Kreslím rozhraní, píšu kód, připravuju data pro tisk a stavím sály pro akce.',
     body: [
       'Začínal jsem v roce 2005 jako grafik a DTP v olomoucké firmě Grapo. Do roku 2018 jsem pak pracoval ve výrobě: u velkoformátového tisku a řezacího plotru, pět let u CTP osvitu tiskových desek v Mafře a necelý rok ve scénografické dílně, kde jsme stavěli prvky pro výstavy, film i divadlo. Vím, co se s grafikou stane, když opustí obrazovku.',
-      'Pak přišlo osm let v Charitě Olomouc. V Domově sv. Anežky jsem pracoval s lidmi v situacích, kde se nedá nic zahrát. Naučil jsem se poslouchat, ptát se na podstatné a nedělat věci složitější, než musí být. Z téhle praxe vznikl RiskLight.',
-      'Od roku 2024 navrhuji na volné noze a od října 2026 jsem mistr realizace na Výstavišti Flora Olomouc. Jednou je to rozhraní aplikace, jindy leták, fotka nebo celý sál. Otázka zůstává stejná: komu to má sloužit a jak to udělat poctivě.',
+      'Pak přišlo osm let v Charitě Olomouc. V Domově sv. Anežky jsem se staral o lidi, kteří se už sami o sebe úplně nepostarají. Naučil jsem se poslouchat a nedělat věci složitější, než musí být. Z téhle práce vznikl RiskLight.',
+      'Od roku 2024 navrhuji na volné noze, od října 2026 jsem mistr realizace na Výstavišti Flora Olomouc. Vedle toho dělám letáky, obaly, loga a aplikace pro menší firmy.',
     ],
     facts: [
       { k: 'Teď', v: 'Mistr realizace, Výstaviště Flora Olomouc · grafik na volné noze' },
@@ -273,17 +273,17 @@ const cs: SiteContent = {
     intro: 'Projekty rozdělené podle toho, jakou roli jsem v nich hrál. Některé patří do více kategorií.',
     all: 'Vše',
     categories: {
-      ux: { title: 'UX design', text: 'Výzkum, informační architektura, wireframy a testování.' },
-      grafika: { title: 'Grafika a DTP', text: 'Vizuální identity, tiskoviny, obaly a digitální grafika.' },
-      vyvoj: { title: 'Vývoj aplikací a prototypů', text: 'Funkční PWA, interní nástroje a rychlé prototypy.' },
-      foto: { title: 'Fotografie', text: 'Černobílý dokument, lidé a obyčejné dny.' },
+      ux: { title: 'UX design', text: 'Rozhraní interních nástrojů, aplikací a webů. Od toku obrazovek po klikací prototyp.' },
+      grafika: { title: 'Grafika a DTP', text: 'Loga, letáky, obaly, etikety, polepy aut a grafika pro sítě.' },
+      vyvoj: { title: 'Vývoj aplikací a prototypů', text: 'Aplikace a prototypy pro provoz: sklad, kalkulace zakázek, konfigurátor stánků.' },
+      foto: { title: 'Fotografie', text: 'Černobílý dokument. Většinou lidé, kteří se před objektivem nepředvádějí.' },
       video: { title: 'Video', text: 'Návody a ukázky aplikací.' },
       '3d': { title: '3D vizualizace', text: 'Sály a akce ve 3D dřív, než se do nich začnou nosit stoly.' },
     },
     open: 'Otevřít',
     extra: graphics('cs'),
     dtpTitle: 'Grafika a DTP',
-    dtpText: 'Tiskoviny, obaly a grafika pro sítě. Letáky, které se skládají, etikety, které musí fungovat na regálu, a polepy, které se čtou za jízdy.',
+    dtpText: 'Letáky, obaly, etikety, polepy a grafika pro sítě. Data pro tisk připravuju tak, jak jsem je léta sám přebíral v tiskárně.',
     dtp: dtp('cs'),
     videoTitle: 'Video',
     videoText: 'Návody a ukázky, ve kterých je vidět, jak moje aplikace fungují v praxi.',
@@ -298,24 +298,24 @@ const cs: SiteContent = {
   past: {
     label: 'Dříve',
     title: 'Roky v charitě',
-    intro: 'Než jsem začal navrhovat aplikace, pracoval jsem jako sociální asistent v Domově sv. Anežky na Svatém Kopečku. Charita Olomouc tam poskytuje domov lidem bez domova, kteří se už sami o sebe úplně nepostarají. Ta práce mě naučila víc o designu než kterýkoli kurz: řešení, které neobstojí v obyčejném dni skutečného člověka, není řešení.',
+    intro: 'V letech 2018 až 2026 jsem pracoval jako sociální asistent v Domově sv. Anežky na Svatém Kopečku. Charita Olomouc tam poskytuje domov lidem bez domova, kteří se už sami o sebe úplně nepostarají. Hodně z toho, jak dnes navrhuju, mám odtud: nástroj, který nejde použít ve spěchu a s plnýma rukama, nikdo používat nebude.',
     items: [
       { period: 'Domov sv. Anežky · 2018–2026', image: P + 'charita-01-700.webp', title: 'Sociální asistent', text: 'Každodenní podpora lidí bez domova se sníženou soběstačností: pomoc s hygienou, jídlem a doprovody k lékaři, ale hlavně čas na rozhovor. Cílem bylo udržet, co lidé ještě zvládnou sami, a kde to šlo, pomoct jim zpátky do běžného života.' },
-      { period: 'Praxe', image: P + 'charita-02-700.webp', title: 'Informace, které se ztrácejí', text: 'Viděl jsem, jak se důležité informace o klientech ztrácejí mezi papíry, tabulkami a předáváním služeb. Nástroje existovaly, jen nebyly stavěné pro práci u lidí, ale u stolu.' },
-      { period: 'Přechod', image: '/images/projects/5-960.webp', title: 'Z Anežky k RiskLightu', text: 'Z té zkušenosti vznikl RiskLight, aplikace pro sledování stavu a rizik klientů v reálném čase, pilotovaná s Charitou Olomouc. První projekt, ve kterém se moje dva světy potkaly v jednom produktu.', link: { to: '/project/risklight', label: 'Případová studie RiskLight' } },
+      { period: 'Praxe', image: P + 'charita-02-700.webp', title: 'Informace, které se ztrácejí', text: 'Důležité informace o klientech se ztrácely mezi papíry, tabulkami a předáváním služeb. Systémy existovaly, jenže se v nich pracovalo u počítače, a ne u klienta.' },
+      { period: 'Přechod', image: '/images/projects/5-960.webp', title: 'Z Anežky k RiskLightu', text: 'Z té zkušenosti vznikl RiskLight, aplikace pro sledování stavu a rizik klientů, kterou sdílí celý tým. Poprvé jsem tu použil design a kód na problém, který jsem znal z vlastní práce.', link: { to: '/project/risklight', label: 'Případová studie RiskLight' } },
     ],
-    quote: 'Nejlepší rozhraní je to, kterého si člověk ve špatný den ani nevšimne.',
+    quote: 'Navrhuju pro špatný den: spěch, únava a telefon v jedné ruce.',
   },
   present: {
     label: 'Teď',
     role: 'Mistr realizace',
     place: 'Výstaviště Flora Olomouc',
-    intro: 'Na Výstaviště Flora Olomouc jsem nastoupil letos na podzim. Jako mistr realizace odpovídám za to, aby se z výkresu stala skutečnost: expozice, stánky i celé výstavní plochy musí stát včas, správně a tak, aby obstály před tisíci návštěvníky.',
+    intro: 'Na Výstaviště Flora Olomouc jsem nastoupil v říjnu 2026. Jako mistr realizace odpovídám za to, aby expozice, stánky i celé sály stály včas a podle výkresu dřív, než přijdou první návštěvníci.',
     duties: [
       'Realizace expozic a výstavních ploch',
       'Koordinace řemeslníků a dodavatelů',
       'Hlídání termínů, kvality a rozpočtu',
-      'Rychlá rozhodnutí na místě, když plán narazí na realitu',
+      'Řešení na místě, když něco nesedí s výkresem',
     ],
     stats: [
       { value: '1.', label: 'sezóna, kterou na Floře zažívám zevnitř' },
@@ -323,7 +323,7 @@ const cs: SiteContent = {
       { value: '0', label: 'prostoru pro improvizaci v den otevření' },
     ],
     bridgeTitle: 'Co si z toho beru do designu',
-    bridge: 'Jsem tu krátce, a to je výhoda i závazek. Ještě vidím věci, které ostatním dávno splynuly, a každý den se učím od lidí, kteří výstavy stavěli dlouho přede mnou. Stavba výstavy je UX v měřítku 1:1. Musím myslet na to, kudy lidé půjdou, kde se zastaví a co uvidí jako první. A když něco nesedí, nejde to opravit dalším commitem. Tahle disciplína mě drží při zemi i u obrazovky.',
+    bridge: 'Na Floře jsem krátce a pořád se učím od lidí, kteří tu výstavy stavějí roky. Z grafiky si sem nesu cit pro to, kudy lidé půjdou a co uvidí jako první. Zpátky k obrazovce si odnáším respekt k tomu, že chyba v sále se nedá opravit kliknutím.',
     imageAlt: 'Hala Výstaviště Flora Olomouc připravená na ples',
     more: { label: 'Sklad Octanorm a 3D vizualizace z Flory', to: '/prace?obor=3d' },
     caseStudy: {
@@ -338,7 +338,7 @@ const cs: SiteContent = {
     gallery: {
       label: 'Z haly',
       title: 'Jedna hala, pokaždé jiná',
-      text: 'Stejný prostor je jeden týden konferencí, další koncertem, večírkem nebo výstavou. Moje práce je ta proměna mezi tím.',
+      text: 'Stejná hala je jeden týden konferencí, další koncertem nebo výstavou. Já mám na starosti přestavbu mezi tím.',
       photos: [
         { src: '/images/flora/hala-konference', alt: 'Konferenční uspořádání se stoly a pódiem', caption: 'Konference' },
         { src: '/images/flora/hala-koncert-pred', alt: 'Prázdná hala s řadami židlí před koncertem', caption: 'Koncert · před' },
@@ -368,7 +368,7 @@ const cs: SiteContent = {
   contact: {
     label: 'Kontakt',
     title: 'Napište mi',
-    intro: 'Zaujalo vás něco z mé práce, máte postřeh nebo jen chcete pozdravit? Budu rád za zprávu. A pokud chystáte zajímavý projekt na pomezí designu, technologií a lidí, rád se zapojím.',
+    intro: 'Napište, co chystáte, nebo se zeptejte na některý z projektů. Na zajímavou zakázku z grafiky, aplikací nebo 3D vizualizací si čas rád najdu.',
     form: {
       name: 'Jméno',
       email: 'E-mail',
@@ -391,13 +391,13 @@ const cs: SiteContent = {
     ctaWork: 'Moje práce',
     ctaContact: 'Napište mi',
     disciplinesLabel: 'Co dělám',
-    disciplinesTitle: 'Pět oborů, jedna otázka: komu to slouží',
+    disciplinesTitle: 'Na čem pracuju',
     uxTitle: 'UX a aplikace',
     storyLabel: 'Příběh',
     storyTitle: 'Od charity k výstavišti',
     story: [
       { label: 'Domov sv. Anežky', text: 'Jako sociální asistent jsem se naučil poslouchat a nedělat věci složitější, než musí být.', image: '/images/photos/charita-01-700.webp', gray: true },
-      { label: 'RiskLight', text: 'Z té zkušenosti vznikla aplikace pro sledování rizik klientů, pilotovaná s Charitou Olomouc.', image: '/images/projects/5-960.webp' },
+      { label: 'RiskLight', text: 'Z té zkušenosti vznikla aplikace pro sledování rizik klientů, kterou sdílí celý tým.', image: '/images/projects/5-960.webp' },
       { label: 'Výstaviště Flora', text: 'Od podzimu 2026 jsem mistr realizace na Floře a stavím nástroje, které pomáhají stavět akce.', image: '/images/flora/hala-ples-800.webp' },
     ],
     storyMore: 'Celý příběh na stránce O mně',
@@ -428,7 +428,7 @@ const en: SiteContent = {
     firstName: 'Přemysl',
     lastName: 'Horák',
     roles: ['Apps and UX', 'Graphics and print', '3D visualisation', 'Video and photography'],
-    lead: 'I design apps, graphics and 3D visualisations for places where things actually get built: exhibitions, events, warehouses. By day I am site supervisor at the Flora Olomouc Exhibition Centre, so I solve problems where they start.',
+    lead: 'I design apps, graphics and 3D visualisations for places where things actually get built: exhibitions, events, warehouses. I spent over ten years in print and sign production, and today I am site supervisor at the Flora Olomouc Exhibition Centre.',
     scroll: 'Scroll',
     location: 'Olomouc, CZ',
     portraitAlt: 'Portrait of Přemysl Horák',
@@ -436,11 +436,11 @@ const en: SiteContent = {
   about: {
     label: 'About',
     statement:
-      'I design apps, graphics and 3D visualisations for places where things actually get built. I draw interfaces, write code, take photos and build exhibitions, because I love watching an idea take real shape.',
+      'I design apps, graphics and 3D visualisations for places where things actually get built. I draw interfaces, write code, prepare print files and set up halls for events.',
     body: [
       'I started in 2005 as a graphic designer and DTP operator at Grapo in Olomouc. Until 2018 I then worked in production: large-format printing and plotter cutting, five years running a CTP platesetter at Mafra and almost a year in a scenic workshop building pieces for exhibitions, film and theatre. I know what happens to graphics once they leave the screen.',
-      'Then came eight years at Charita Olomouc. At Domov sv. Anežky I worked with people in situations where nothing can be faked. I learned to listen, ask about what matters and keep things no more complicated than they need to be. RiskLight grew out of that work.',
-      'Since 2024 I have been designing as a freelancer, and since October 2026 I have been site supervisor at the Flora Olomouc Exhibition Centre. Sometimes it is an app interface, sometimes a flyer, a photo or a whole hall. The question stays the same: who is this for, and how do I do it honestly.',
+      'Then came eight years at Charita Olomouc. At Domov sv. Anežky I cared for people who can no longer fully look after themselves. I learned to listen and not to make things more complicated than they need to be. RiskLight grew out of that work.',
+      'Since 2024 I have been designing as a freelancer, and since October 2026 I have been site supervisor at the Flora Olomouc Exhibition Centre. Alongside that I make flyers, packaging, logos and apps for smaller businesses.',
     ],
     facts: [
       { k: 'Now', v: 'Site supervisor, Flora Olomouc Exhibition Centre · freelance designer' },
@@ -455,17 +455,17 @@ const en: SiteContent = {
     intro: 'Projects grouped by the role I played. Some belong to more than one category.',
     all: 'All',
     categories: {
-      ux: { title: 'UX design', text: 'Research, information architecture, wireframes and testing.' },
-      grafika: { title: 'Graphics & print', text: 'Visual identities, print, packaging and digital graphics.' },
-      vyvoj: { title: 'Apps & prototypes', text: 'Working PWAs, internal tools and rapid prototypes.' },
-      foto: { title: 'Photography', text: 'Black-and-white documentary, people and ordinary days.' },
+      ux: { title: 'UX design', text: 'Interfaces for internal tools, apps and websites. From screen flow to clickable prototype.' },
+      grafika: { title: 'Graphics & print', text: 'Logos, flyers, packaging, labels, vehicle graphics and social media visuals.' },
+      vyvoj: { title: 'Apps & prototypes', text: 'Apps and prototypes for operations: a warehouse, job quoting, a stand configurator.' },
+      foto: { title: 'Photography', text: 'Black-and-white documentary. Mostly people who do not perform for the camera.' },
       video: { title: 'Video', text: 'App walkthroughs and demos.' },
       '3d': { title: '3D visualisation', text: 'Halls and events in 3D before the first table is carried in.' },
     },
     open: 'Open',
     extra: graphics('en'),
     dtpTitle: 'Graphics & print',
-    dtpText: 'Print, packaging and social graphics. Leaflets that fold, labels that have to work on a shelf, and car wraps you read at speed.',
+    dtpText: 'Flyers, packaging, labels, vehicle graphics and social visuals. I prepare print files the way I used to receive them in the print shop for years.',
     dtp: dtp('en'),
     videoTitle: 'Video',
     videoText: 'Walkthroughs and demos that show how my apps work in practice.',
@@ -480,24 +480,24 @@ const en: SiteContent = {
   past: {
     label: 'Before',
     title: 'Years in charity',
-    intro: 'Before I designed apps, I worked as a social care assistant at Domov sv. Anežky in Svatý Kopeček. Charita Olomouc runs it as a home for homeless people who can no longer fully look after themselves. That work taught me more about design than any course: a solution that fails on an ordinary day of a real person is not a solution.',
+    intro: 'From 2018 to 2026 I worked as a social care assistant at Domov sv. Anežky in Svatý Kopeček. Charita Olomouc runs it as a home for homeless people who can no longer fully look after themselves. A lot of how I design comes from there: a tool you cannot use in a hurry with your hands full will not get used.',
     items: [
       { period: 'Domov sv. Anežky · 2018–2026', image: P + 'charita-01-700.webp', title: 'Social care assistant', text: 'Daily support for homeless people with reduced self-sufficiency: help with hygiene, meals and doctor visits, but above all time to talk. The goal was to keep what people could still do themselves and, where possible, help them back into ordinary life.' },
-      { period: 'Practice', image: P + 'charita-02-700.webp', title: 'Information that gets lost', text: 'I saw important information about clients get lost between paper, spreadsheets and shift handovers. The tools existed, they were just built for the desk, not for work with people.' },
-      { period: 'Shift', image: '/images/projects/5-960.webp', title: 'From Anežka to RiskLight', text: 'That experience became RiskLight, an app for tracking clients’ condition and risks in real time, piloted with Charita Olomouc. The first project where my two worlds met in one product.', link: { to: '/project/risklight', label: 'RiskLight case study' } },
+      { period: 'Practice', image: P + 'charita-02-700.webp', title: 'Information that gets lost', text: 'Important information about clients got lost between paper, spreadsheets and shift handovers. The systems existed, but you used them at a computer, not with the client.' },
+      { period: 'Shift', image: '/images/projects/5-960.webp', title: 'From Anežka to RiskLight', text: 'That experience became RiskLight, an app for tracking clients’ condition and risks that the whole team shares. It was the first time I used design and code on a problem I knew from my own work.', link: { to: '/project/risklight', label: 'RiskLight case study' } },
     ],
-    quote: 'The best interface is the one nobody notices on a bad day.',
+    quote: 'I design for a bad day: rush, tiredness and a phone in one hand.',
   },
   present: {
     label: 'Now',
     role: 'Site supervisor',
     place: 'Flora Olomouc Exhibition Centre',
-    intro: 'I joined the Flora Olomouc Exhibition Centre this autumn. As site supervisor I make sure drawings become reality: exhibits, stands and whole exhibition areas have to stand on time, done right and ready for thousands of visitors.',
+    intro: 'I joined the Flora Olomouc Exhibition Centre in October 2026. As site supervisor I make sure exhibitions, stands and whole halls stand on time and to the drawing before the first visitors arrive.',
     duties: [
       'Building exhibitions and exhibition spaces',
       'Coordinating craftspeople and suppliers',
       'Keeping deadlines, quality and budget in check',
-      'Quick decisions on site when the plan meets reality',
+      'Solving things on site when they do not match the drawing',
     ],
     stats: [
       { value: '1st', label: 'season I am seeing from the inside' },
@@ -505,7 +505,7 @@ const en: SiteContent = {
       { value: '0', label: 'room for improvisation on opening day' },
     ],
     bridgeTitle: 'What it brings to my design work',
-    bridge: 'I have not been here long, and that is both an advantage and a commitment. I still notice things others stopped seeing years ago, and every day I learn from people who were building exhibitions long before me. Building an exhibition is UX at 1:1 scale. I have to think about where people walk, where they stop and what they see first. And when something is off, no commit will fix it. That discipline keeps me grounded at the screen too.',
+    bridge: 'I have not been at Flora long and I am still learning from people who have built exhibitions here for years. From graphic design I bring a sense of where people will walk and what they see first. Back at the screen I take with me respect for the fact that a mistake in a hall cannot be fixed with a click.',
     imageAlt: 'Flora Olomouc hall set up for a ball',
     more: { label: 'Octanorm Warehouse and 3D visualisations from Flora', to: '/prace?obor=3d' },
     caseStudy: {
@@ -520,7 +520,7 @@ const en: SiteContent = {
     gallery: {
       label: 'From the hall',
       title: 'One hall, never the same',
-      text: 'The same space is a conference one week and a concert, party or exhibition the next. My job is the change in between.',
+      text: 'The same hall is a conference one week and a concert or an exhibition the next. I am in charge of the changeover in between.',
       photos: [
         { src: '/images/flora/hala-konference', alt: 'Conference layout with tables and stage', caption: 'Conference' },
         { src: '/images/flora/hala-koncert-pred', alt: 'Empty hall with rows of chairs before a concert', caption: 'Concert · before' },
@@ -550,7 +550,7 @@ const en: SiteContent = {
   contact: {
     label: 'Contact',
     title: 'Say hello',
-    intro: 'Something caught your eye, you have a thought to share or just want to say hi? I will be glad to hear from you. And if you are planning an interesting project where design, technology and people meet, I would be glad to join in.',
+    intro: 'Tell me what you are planning, or ask about one of the projects. I am happy to make time for an interesting job in graphics, apps or 3D visualisation.',
     form: {
       name: 'Name',
       email: 'E-mail',
@@ -573,13 +573,13 @@ const en: SiteContent = {
     ctaWork: 'My work',
     ctaContact: 'Get in touch',
     disciplinesLabel: 'What I do',
-    disciplinesTitle: 'Five fields, one question: who is it for',
+    disciplinesTitle: 'What I work on',
     uxTitle: 'UX and apps',
     storyLabel: 'Story',
     storyTitle: 'From a care home to an exhibition centre',
     story: [
       { label: 'St Agnes Home', text: 'As a social care assistant I learned to listen and not to make things more complicated than they need to be.', image: '/images/photos/charita-01-700.webp', gray: true },
-      { label: 'RiskLight', text: 'That experience led to an app for tracking client risks, piloted with Charita Olomouc.', image: '/images/projects/5-960.webp' },
+      { label: 'RiskLight', text: 'That experience led to an app for tracking client risks that the whole team shares.', image: '/images/projects/5-960.webp' },
       { label: 'Flora Exhibition Centre', text: 'Since autumn 2026 I have been site supervisor at Flora, building tools that help put events together.', image: '/images/flora/hala-ples-800.webp' },
     ],
     storyMore: 'The full story on the About page',

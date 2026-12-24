@@ -1,15 +1,15 @@
 /** „V kostce“: výsledek projektu v jedné větě, zobrazený hned pod nadpisem case study. */
 export const PROJECT_RESULTS: Record<string, { cs: string; en: string }> = {
   risklight: {
-    cs: 'Tým má rizika klientů na jednom místě, seřazená podle naléhavosti a sdílená v reálném čase, místo papírů a předávání ústně.',
-    en: 'The team sees client risks in one place, sorted by urgency and shared in real time, instead of paper notes and verbal handovers.',
+    cs: 'Rizika klientů na jednom místě, seřazená podle naléhavosti a sdílená v týmu v reálném čase, místo papírů a předávání ústně.',
+    en: 'Client risks in one place, sorted by urgency and shared across the team in real time, instead of paper notes and verbal handovers.',
   },
   'octanorm-sklad': {
     cs: 'Sklad výstavního systému má stav, kterému jde věřit, a na otázku „kolik stánků z toho postavíme“ odpoví jedno kliknutí.',
     en: 'The exhibition system warehouse now has stock figures you can trust, and “how many stands can we build?” takes one click.',
   },
   'octanorm-konfigurator': {
-    cs: 'Z přání klienta je rovnou zákres v pavilonu, kusovník porovnaný se skladem a plán stavby, který stavěč otevře v telefonu.',
+    cs: 'Z přání klienta je rovnou zákres v pavilonu, kusovník porovnaný se skladem a plán stavby, který se otevře v telefonu přímo na place.',
     en: 'A client request turns straight into a layout in the hall, a parts list checked against stock and a build plan the crew can open on a phone.',
   },
   adcalc: {
@@ -25,8 +25,8 @@ export const PROJECT_RESULTS: Record<string, { cs: string; en: string }> = {
     en: 'Parents can find what they need on the institute’s website, even on a phone. A dated table-based site became fast, accessible and clear.',
   },
   'decision-balance': {
-    cs: 'Koncept, který z rozhodování dělá hru: vážená kritéria v RPG kabátě ukážou nejlepší volbu jasně a s nadhledem.',
-    en: 'A concept that turns decisions into a game: weighted criteria in an RPG skin show the best option clearly and with a light touch.',
+    cs: 'Koncept, který z rozhodování dělá hru: zadáte kritéria s vahami a aplikace ukáže, co vychází nejlépe.',
+    en: 'A concept that turns decisions into a game: enter weighted criteria and the app shows what scores best.',
   },
   arboris: {
     cs: 'Ukázkový web pro prémiové dřevostavby, který vede návštěvníka od prvního dojmu ke kontaktu a funguje i bez myši.',

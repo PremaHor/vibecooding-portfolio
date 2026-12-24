@@ -310,13 +310,13 @@ const cs = {
     projects: {
       risklight: {
         category: 'PWA',
-        description: 'Modulární mobil-first aplikace pro sledování rizik, správu klientů a týmovou spolupráci v reálném čase.',
-        fullDescription: 'RiskLight spojuje ochranu života s přehlednou evidencí.',
+        description: 'Mobilní aplikace pro sledování stavu a rizik klientů, kterou sdílí celý tým. Navrhl a naprogramoval jsem ji sám.',
+        fullDescription: 'RiskLight dává týmu jedno místo pro stav a rizika klientů.',
         notionCaseStudyLabel: 'Case study (Notion)',
-        quote: 'Projekt mi dal hlubokou zkušenost s end-to-end vývojem produktu, od identifikace problému přes návrh řešení až po technickou realizaci.',
+        quote: 'Na RiskLightu jsem si poprvé prošel celou cestu sám: od rozhovorů s kolegy přes návrh až po databázi a nasazení.',
         structured: {
           goalTitle: 'Jaký problém RiskLight řeší',
-          goal: 'V organizacích pracujících s lidmi jsou informace o jednotlivcích často **roztříštěné** do více nástrojů, tabulek nebo papírových záznamů. Chybí **jednotné místo**, kde by bylo možné sledovat aktuální stav, rizika a jejich vývoj v čase. Stávající systémy pokrývají administrativu, ale **nejsou přizpůsobené rychlé práci v terénu**. Jsou pomalé, vázané na stůl a nepodporují sdílení v reálném čase.',
+          goal: 'V organizacích pracujících s lidmi jsou informace o jednotlivcích často **roztříštěné** do více nástrojů, tabulek nebo papírových záznamů. Chybí **jednotné místo**, kde by bylo možné sledovat aktuální stav, rizika a jejich vývoj v čase. Stávající systémy pokrývají administrativu, ale **nejsou přizpůsobené rychlé práci přímo u klienta**. Jsou pomalé, vázané na stůl a nepodporují sdílení v reálném čase.',
           solutionTitle: 'Řešení',
           solution: 'Navrhl a vyvinul jsem **mobil-first PWA aplikaci** postavenou na **Reactu (TypeScript)** a **Supabase**. Původní MVP vzniklo ve FlutterFlow + Firebase, ale finální verze byla vědomě přepsána do Reactu pro **lepší škálovatelnost a kontrolu nad architekturou**. Aplikace vytváří sdílený, strukturovaný prostor, kde každý člen týmu pracuje nad stejnými aktuálními daty a změny jsou okamžitě viditelné.',
           benefitsTitle: 'Co aplikace umí',
@@ -326,11 +326,11 @@ const cs = {
             '**sdílení dat v rámci týmu** v reálném čase, bez manuálního předávání',
             '**systémové integrace**: volání, e-maily, Google Maps navigace, GPS souřadnice',
             '**česká i anglická** jazyková verze',
-            '**škálovatelná architektura** s obecným modelem entity „osoba" použitelným i pro školství nebo HR',
+            '**obecný model „osoba“**, který jde použít i ve školství nebo HR',
           ],
           problemTitle: 'Proč aplikace vznikla',
           problem: [
-            'Impulzem byla vlastní zkušenost z terénních služeb, kde robustní systémy sice existovaly, ale **selhávaly v reálném pracovním kontextu** mimo kancelář.',
+            'Vycházel jsem z vlastní praxe v sociálních službách. Systémy existovaly, jenže **se v nich pracovalo u počítače**, a ne u klienta.',
             'Data byla statická, nesdílená v reálném čase, a mobilní telefon, který má každý pracovník u sebe, nebyl do procesu zapojený.',
             'Cílem nebylo nahradit existující systémy, ale **doplnit je lehkým mobilním nástrojem**, který umožní pracovat s informacemi okamžitě a odkudkoliv.',
           ],
@@ -345,8 +345,8 @@ const cs = {
           challengesTitle: 'Výzvy a jak jsem je řešil',
           challenges: [
             '**Technické** Komplexní logika (reporting, historie změn, týmové sdílení) nejprve v low-code prostředí, později řešená přepisem do custom Reactu.',
-            '**UX** Zachovat jednoduchost i při rozšiřování funkcí. Rozhraní musí být rychle použitelné v terénu, bez drobných prvků a dlouhého soustředění.',
-            '**Solo vývoj end-to-end** Veškeré rozhodování, návrh i implementace bez podpory týmu. Klíčem byla prioritizace, vědomé kompromisy a rozdělení práce na menší kroky.',
+            '**UX** Zachovat jednoduchost i při rozšiřování funkcí. Rozhraní musí jít rychle použít přímo u klienta, bez drobných prvků a dlouhého soustředění.',
+            '**Všechno sám** Veškeré rozhodování, návrh i implementace bez podpory týmu. Klíčem byla prioritizace, vědomé kompromisy a rozdělení práce na menší kroky.',
           ],
           statsTitle: 'Čísla',
           stats: [
@@ -357,18 +357,18 @@ const cs = {
           lessonsTitle: 'Co mi projekt dal',
           lessons: [
             'Jistotu v **produktovém rozhodování** pod omezeními. Menší rozsah na začátku by umožnil rychlejší iterace.',
-            'Zkušenost s **end-to-end odpovědností** za celý produkt: výzkum, UX, UI, vývoj, databáze, nasazení.',
-            'Potvrzení, že **kombinace doménové znalosti, UX myšlení a technické realizace** má reálnou hodnotu a je přenositelná do dalších oblastí.',
+            'Odpovědnost za **celý produkt**: výzkum, UX, UI, vývoj, databázi i nasazení.',
+            '**Znalost oboru zkracuje návrh.** Věděl jsem, na co se kolegové ptají, a nemusel jsem to hádat.',
           ],
         },
       },
       'octanorm-konfigurator': {
         category: 'Prototyp aplikace',
         subtitle:
-          'Konfigurátor výstavních stánků z modulárního systému Octanorm. Od přání klienta přes zákres do pavilonu až po plán stavby, podle kterého stavěči postaví stánek bez telefonování.',
+          'Konfigurátor výstavních stánků z modulárního systému Octanorm. Od přání klienta přes zákres do pavilonu až po plán stavby, podle kterého se stánek postaví bez telefonování.',
         subtitleLine2: '',
         description:
-          'Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby pro stavěče.',
+          'Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby.',
         fullDescription:
           'Konfigurátor převádí „chci stánek 3 × 2 m s pultem“ na přesný zákres v pavilonu, seznam dílů a plán stavby pro každý stánek.',
         quote:
@@ -376,12 +376,12 @@ const cs = {
         structured: {
           goalTitle: 'Kontext',
           goal:
-            'Na Výstavišti Flora Olomouc se stánky pro vystavovatele staví z modulárního systému **Octanorm**. Každá akce začíná stejně: klient chce stánek určité velikosti, s pultem, se skladem, s nápisem na čele. Z toho je potřeba udělat **zákres do pavilonu**, spočítat **díly** a předat stavěčům **plán, podle kterého stánek postaví**.\n\nKonfigurátor navazuje na aplikaci **Sklad Octanorm**. Ta ví, co je na skladě. Konfigurátor řeší, co se z toho postaví, pro koho a kam.',
+            'Na Výstavišti Flora Olomouc se stánky pro vystavovatele staví z modulárního systému **Octanorm**. Každá akce začíná stejně: klient chce stánek určité velikosti, s pultem, se skladem, s nápisem na čele. Z toho je potřeba udělat **zákres do pavilonu**, spočítat **díly** a připravit **plán, podle kterého se stánek postaví**.\n\nKonfigurátor navazuje na aplikaci **Sklad Octanorm**. Ta ví, co je na skladě. Konfigurátor řeší, co se z toho postaví, pro koho a kam.',
           problemTitle: 'Co bylo potřeba vyřešit',
           problem: [
             'Zákres stánků do pavilonu se dělá **ručně nad výkresem**. Kolize se sloupem, únikovou cestou nebo vchodem se často ukáže až při stavbě.',
             'Kusovník pro celou akci se skládá z jednotlivých stánků a **sousední stánky sdílejí stěny a stojky**. Spočítat to z hlavy je pomalé a chybové.',
-            'Stavěči potřebují pro každý stánek **jasný list**: kde stojí, jak je otočený, kde má dveře, čelo a nábytek. Ideálně v telefonu přímo na place.',
+            'Na place je potřeba pro každý stánek **jasný list**: kde stojí, jak je otočený, kde má dveře, čelo a nábytek. Ideálně v telefonu přímo na place.',
           ],
           solutionTitle: 'Řešení',
           solution:
@@ -395,7 +395,7 @@ const cs = {
             '**kusovník akce** porovnaný se skladem, společné stěny a stojky sousedů se počítají jen jednou',
             '**nábytek z Octanormu** (pulty, vitríny, regály), který jde ve stánku táhnout a otáčet',
             '**3D náhled** celého pavilonu',
-            '**plán stavby** pro stavěče: tisk na A4, verze pro mobil s rozcestníkem stánků, CSV',
+            '**plán stavby**: tisk na A4, verze pro mobil s rozcestníkem stánků, CSV',
             '**ceník a podklad pro klienta** z nastavitelných cen',
           ],
           processTitle: 'Proces',
@@ -409,7 +409,7 @@ const cs = {
           challenges: [
             '**Sdílené stěny** Když stojí stánky vedle sebe nebo záda na záda, stěny a stojky se nesmí počítat dvakrát. Jinak kusovník slibuje víc materiálu, než je potřeba.',
             '**Rychlost a jednoduchost** Prototyp musí běžet kdekoliv, i z jednoho souboru. Proto čisté HTML a JavaScript a data uložená v prohlížeči nebo v souboru.',
-            '**Plán, kterému stavěč rozumí** Každý list začíná tím, kde stánek stojí a kam míří otevřená strana. Teprve pak přichází materiál.',
+            '**Plán, kterému se dá rozumět na place** Každý list začíná tím, kde stánek stojí a kam míří otevřená strana. Teprve pak přichází materiál.',
           ],
           statsTitle: 'Čísla',
           stats: [
@@ -420,7 +420,7 @@ const cs = {
           lessonsTitle: 'Co mi projekt dal',
           lessons: [
             'Druhá aplikace nad stejným provozem jde výrazně rychleji. **Porozumění z první se dá znovu použít.**',
-            'Nejcennější výstup není obrazovka, ale **papír v ruce stavěče**. Tam se ukáže, jestli návrh funguje.',
+            'Nejcennější výstup není obrazovka, ale **papír v ruce na place**. Tam se ukáže, jestli návrh funguje.',
             'Prototyp v čistém HTML stačil na ověření nápadu. **Ne každý nástroj potřebuje framework a server.**',
           ],
         },
@@ -498,9 +498,9 @@ const cs = {
         fullDescription:
           'Kvíz PWA spojuje průvodce nastavením, strukturované generování přes Gemini a produkční nasazení na Vercel.',
         quote:
-          'Spojit lehký klient, bezpečný server a chování LLM tak, aby byl kvíz zábavný a zároveň předvídatelný, bylo jádrem výzvy.',
+          'Nejtěžší bylo přimět jazykový model, aby psal zábavné kvízy, a přitom pořád ve stejném formátu.',
         techNote:
-          'Zdůrazňuji **fullstack** práci (UI + API), návrh promptů, validaci výstupu LLM vůči schématu, UX průvodce, přístupnost v obsahu kvízu, PWA a produkční běh na Vercelu.',
+          'Udělal jsem **UI i API**, prompty, kontrolu výstupu modelu proti schématu, průvodce nastavením, přístupnost obsahu kvízu, PWA a nasazení na Vercel.',
         prototypeOnRequest:
           'Odkaz na prototyp zašlu na vyžádání.',
         structured: {
@@ -530,7 +530,7 @@ const cs = {
         fullDescription:
           'AdCalc spojuje reklamní kalkulaci, **jednu pravdu o zakázkách** pro celý tým, **adresář s prioritami** a zákaznické PDF ve vizuálním stylu značky, v rozhraní, které obstojí i na mobilu v terénu.',
         quote:
-          'Nejde o přidat další políčka. Jde o to, aby se celý tým díval na **stejná čísla** a zákazník dostal dokument, za kterým se firma nezastydí, ne export, který vypadá interně.',
+          'Celý tým se dívá na **stejná čísla** a zákazník dostane PDF, za které se firma nemusí stydět.',
         techNote:
           'Od produktové logiky a UI/UX přes implementaci ve **Reactu 19** a napojení na **Firebase** až po **PDF pipeline** (jsPDF, vložené fonty) a nasazení s **CSP**.',
         structured: {
@@ -556,18 +556,18 @@ const cs = {
         category: 'Redesign webu',
         subtitle: 'Redesign a restrukturalizace webového portálu s důrazem na přístupnost a informační architekturu.',
         subtitleLine2: '',
-        description: 'Kompletní redesign webu Dětského diagnostického ústavu v Olomouci. Nahrazení zastaralého table layoutu moderním, sémantickým a přístupným kódem.',
+        description: 'Redesign webu Dětského diagnostického ústavu v Olomouci. Starý web postavený na tabulkách jsem nahradil přehledným, rychlým a přístupným.',
         fullDescription: 'Redesign webu DDÚ Olomouc přináší novou vizuální identitu a přehlednější strukturu informací.',
-        quote: 'Důraz na přehlednost a přístupnost pro rodiče i pedagogy se promítl do každého detailu. Výsledkem je web, který slouží všem bez ohledu na zařízení nebo omezení.',
+        quote: 'Rodiče a pedagogové hledají na webu hlavně služby, dokumenty a kontakt. Podle toho jsem web postavil.',
         structured: {
           goalTitle: 'Výzva',
           goal: 'Dětský diagnostický ústav v Olomouci poskytuje péči pro děti od 3 do 18 let. Původní web byl postavený na **zastaralém table layoutu**, nepřehledný, bez responzivity a nesplňoval základní standardy přístupnosti. Cílová skupina, **rodiče a pedagogové**, potřebovala rychle najít informace o službách, dokumenty a kontakty.',
           solutionTitle: 'Řešení',
-          solution: 'Nahradil jsem celý table layout **moderním, sémantickým HTML a CSS**. Navrhl jsem novou **informační architekturu**, která logicky odděluje jednotlivé sekce (Škola, SVP, Jídelna) a usnadňuje orientaci. Web je postaven jako **mobil-first** s důrazem na **přístupnost (WCAG)** pro čtečky obrazovky a uživatele s omezením.',
+          solution: 'Celý tabulkový layout jsem nahradil **sémantickým HTML a CSS**. Navrhl jsem novou **informační architekturu**, která logicky odděluje jednotlivé sekce (Škola, SVP, Jídelna) a usnadňuje orientaci. Web je postaven jako **mobil-first** s důrazem na **přístupnost (WCAG)** pro čtečky obrazovky a uživatele s omezením.',
           benefitsTitle: 'Výsledky',
           benefits: [
-            '**bleskový výkon** díky lehkému HTML/CSS bez balastu',
-            '**intuitivní hierarchie** Škola, SVP a Jídelna jsou nyní logicky odděleny',
+            '**rychlé načítání** díky čistému HTML a CSS',
+            '**jasné rozdělení** na Školu, SVP a Jídelnu',
             '**mobil-first přístup** pro rodiče na cestách',
             '**SEO optimalizace** pro lepší vyhledatelnost služeb ústavu',
             '**přístupnost (WCAG)** pro čtečky obrazovky a slabozraké uživatele',
@@ -579,19 +579,19 @@ const cs = {
         category: 'Koncept',
         subtitle: 'Koncept mobilní aplikace pro objektivní rozhodování s vizuálním stylem inspirovaným RPG rozhraním.',
         subtitleLine2: '',
-        description: 'Mobilní aplikace pro strukturované rozhodování s unikátním Fantasy/RPG designem. Matematický model vážení kritérií v herním balení.',
+        description: 'Koncept mobilní aplikace pro rozhodování: zadáte možnosti a kritéria s vahami a aplikace spočítá, co vychází nejlépe. Celé v kabátě fantasy hry.',
         fullDescription: 'Decision Balance je koncept mobilní aplikace pro podporu rozhodování.',
-        quote: 'React Native mi umožnil bleskově prototypovat nativní mobilní zážitek a ověřit, zda může matematický model v „RPG balení" pomoci s reálným rozhodováním.',
+        quote: 'V React Native jsem rychle ověřil, jestli herní kabát pomůže lidem rozhodování dotáhnout do konce.',
         structured: {
           goalTitle: 'Výzva',
           goal: 'Lidé často rozhodují impulzivně nebo se zaseknou v nekonečném zvažování. Chyběl nástroj, který by **strukturoval rozhodovací proces**, přiřadil váhy jednotlivým kritériím a vizualizoval, která volba objektivně nejlépe odpovídá prioritám uživatele.',
           solutionTitle: 'Řešení',
-          solution: 'Navrhl a vyvinul jsem **koncept mobilní aplikace v React Native**, která převádí rozhodování do strukturovaného matematického modelu. Uživatel definuje možnosti, nastaví kritéria a jejich váhy, a aplikace vizualizuje výsledek.\nKreativní design inspirovaný **Fantasy/RPG rozhraním** byl zvolen vědomě. Dodává procesu pocit „osudovosti" a zvyšuje angažovanost uživatele, díky čemuž se jinak suchý analytický nástroj stává zážitkem.',
+          solution: 'Navrhl a vyvinul jsem **koncept mobilní aplikace v React Native**, která převádí rozhodování do strukturovaného matematického modelu. Uživatel definuje možnosti, nastaví kritéria a jejich váhy, a aplikace vizualizuje výsledek.\nKreativní design inspirovaný **Fantasy/RPG rozhraním** byl zvolen vědomě. Dodává rozhodování váhu a suchý výpočet díky němu baví.',
           benefitsTitle: 'Klíčové prvky',
           benefits: [
             '**matematický model vážení** kritérií pro objektivní porovnání možností',
-            '**unikátní Fantasy/RPG vizuální styl** zvyšující angažovanost a dodávající váhu rozhodnutí',
-            '**custom UI komponenty** navržené od nuly pro herní zážitek',
+            '**fantasy/RPG vizuální styl**, který rozhodnutí dodá váhu',
+            '**vlastní UI komponenty** navržené od nuly',
             '**React Native** pro nativní mobilní výkon na iOS i Androidu',
             '**vizualizace výsledků** jasně ukazující nejlepší volbu',
           ],
@@ -607,7 +607,7 @@ const cs = {
         fullDescription:
           'Arboris propojuje prémiový vizuální úvod, sekci hodnot, galerii realizací, proces spolupráce a výzvu ke kontaktu na jedné stránce.',
         quote:
-          'Sladit prémiový vizuál, chování galerie a českou typografii v kódu tak, aby stránka působila jako reálný byznys, přestože jde o ukázkový obsah, byl hlavní cíl.',
+          'Chtěl jsem, aby ukázkový web působil jako web skutečné firmy, včetně české typografie a galerie ovladatelné z klávesnice.',
         structured: {
           goalTitle: 'Kontext a záměr',
           goal:
@@ -629,26 +629,26 @@ const cs = {
         subtitle: 'Koncept prototypu platformy pro bezpeněžní domluvu výměn: nabídky v okolí, přímá komunikace a jasný proces od zájmu až po potvrzené obchody.',
         subtitleLine2: '',
         description:
-          'TrhniSi je koncept prototypu mobilně-first marketplace, kde hodnota mění majitele - ne peněženku. Procházejte nabídky, ukládejte inspiration, začněte výměnu a domluvte detaily přímo s druhou stranou. Prototyp je navržený jako rychlá a spolehlivá ukázka produktu - včetně chráněného uživatelského účtu, správy nabídek a živého chatu.',
+          'Koncept mobilního tržiště, kde se věci a služby vyměňují, ne prodávají. Prototyp umí uživatelský účet, správu nabídek, ukládání zájmu a živý chat pro domluvu výměny.',
         fullDescription:
-          'TrhniSi - koncept prototypu směnného marketplace: nabídky, zájem přes swipe nebo uložení a domluva výměny v mobilní PWA.',
+          'TrhniSi: koncept směnného tržiště. Nabídky, zájem přes swipe nebo uložení a domluva výměny v mobilní PWA.',
         quote:
-          'Lidé často nevědí, kde bezpečně a jednoduše vyměnit věci nebo služby. Tento koncept prototypu to řeší tokem objevovat - uchovat zájem - napsat - domluvit výměnu.',
+          'Lidé často nevědí, kde bezpečně vyměnit věci nebo služby. Prototyp to řeší čtyřmi kroky: najít nabídku, uložit si ji, napsat a domluvit výměnu.',
         techNote:
-          'Za rozhraním stojí moderní frontend (React, Vite) a Firebase pro autentizaci a realtime komunikaci. Design vychází z návrhu ve Figmě, implementace řeší responzivitu, práci s formuláři a péči o právní i informační stránky aplikace. Výsledek ukazuje, že umím spojit designový intent, produktový flow a funkční doručení.',
+          'Za rozhraním stojí React a Vite a Firebase pro autentizaci a realtime komunikaci. Design vychází z návrhu ve Figmě, implementace řeší responzivitu, práci s formuláři a péči o právní i informační stránky aplikace.',
         structured: {
           goalTitle: 'Proč to dává smysl',
           goal:
-            'Lidé často nevědí, kde bezpečně a jednoduše vyměnit věci nebo služby. TrhniSi to řeší srozumitelným tokem: objevovat -> uchovat zájem -> napsat -> domluvit výměnu. Důraz je na přehled, důvěru v komunikaci a na to, aby celý zážitek seděl hlavně na mobilu - tam, kde reálně vzniká první kontakt.',
+            'Lidé často nevědí, kde bezpečně a jednoduše vyměnit věci nebo služby. TrhniSi to řeší srozumitelným tokem: objevovat → uchovat zájem → napsat → domluvit výměnu. Důraz je na přehled, důvěru v komunikaci a na mobil, protože tam první kontakt opravdu vzniká.',
           solutionTitle: 'Řešení',
           solution:
             'TrhniSi staví jasný proces od objevení nabídky až po potvrzení výměny. Uživatel nejdřív objevuje relevantní nabídky, ukládá zájem, pak navazuje přímou komunikaci a domlouvá detaily v chatu. Tím se snižuje chaos v domluvě a každá výměna má srozumitelný stav.',
           benefitsTitle: 'Highlights',
           benefits: [
-            '**Zažitek jako z nativní appky**: PWA, rychlé ovládání, orientace "na palubě".',
-            '**End-to-end cesta obchodu**: nabídka -> zájem -> domluva v chatu -> žádosti o výměnu a správa stavu nabídek.',
+            '**Ovládání jako v nativní aplikaci**: PWA, rychlá odezva, pohodlné na mobilu.',
+            '**Celá cesta výměny**: nabídka → zájem → domluva v chatu → žádost o výměnu a stav nabídky.',
             '**Důvěryhodný backend pro chat**: strukturovaná data a pravidla přístupu, aby konverzace i účasti zůstaly pod kontrolou.',
-            '**Produkční myšlení**: oddělení veřejného prohlížení a chráněných částí pro přihlášené uživatele, stejně jako v reálných produktech.',
+            '**Veřejná a chráněná část**: nabídky si projde kdokoli, chat a výměny jen přihlášení.',
           ],
         },
       },
@@ -658,11 +658,11 @@ const cs = {
         subtitle: 'Nástroj pro designéry, kteří chtějí předávat brand manuály jinak.',
         subtitleLine2: '',
         description:
-          'Brand Identity Studio je webová aplikace, která mění způsob, jakým designéři prezentují vizuální identitu klientům. Místo statického PDF dostane klient interaktivní brand manuál, ve kterém může v reálném čase prozkoumat značku a odeslat zpětnou vazbu přímo designérovi.',
+          'Webová aplikace, ve které designér předá klientovi interaktivní brand manuál místo PDF. Klient si značku projde a zpětnou vazbu pošle přímo k jednotlivým částem.',
         fullDescription:
           'Projekt je vlastní koncept prototypu. Cílem je ověřit rychlejší a přehlednější schvalování brand identity mezi designérem a klientem.',
         quote:
-          'Brand manuál má být živý dokument, ne archiv.',
+          'Chtěl jsem, aby klient schvaloval značku v kontextu, a ne nad sadou obrázků v PDF.',
         techNote:
           'Pod kapotou: React a TypeScript pro komponentovou architekturu, Tailwind CSS pro tokeny mapované na CSS proměnné, Zustand s localStorage persistencí, volitelně Supabase s PostgreSQL a RLS, Vite pro rychlý build a Vercel pro deploy. Architektura je navržená tak, aby aplikace fungovala lokálně i jako SaaS podle jediné env proměnné.',
         structured: {
