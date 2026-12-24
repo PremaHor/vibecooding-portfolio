@@ -134,7 +134,7 @@ export const PROJECTS: Project[] = [
     title: "Konfigurátor stánků Octanorm",
     category: "Prototyp aplikace",
     description:
-      "Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby pro stavěče.",
+      "Prototyp konfigurátoru stánků Octanorm pro Výstaviště Flora Olomouc: zákres do rastrů pavilonů, kusovník porovnaný se skladem, 3D náhled a plán stavby.",
     fullDescription:
       "Konfigurátor převádí přání klienta na zákres v pavilonu, seznam dílů a plán stavby pro každý stánek.",
     image: "/images/projects/konfigurator.webp",
