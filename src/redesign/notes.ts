@@ -34,7 +34,7 @@ export const NOTES_COPY: Record<'cs' | 'en', NotesCopy> = {
   cs: {
     label: 'Zápisky',
     title: 'Zápisky',
-    intro: 'Krátké texty o tom, co právě řeším. Na pomezí designu, technologií a práce s lidmi.',
+    intro: 'Krátké texty o tom, co právě řeším: aplikace pro provoz, grafika a stavba akcí.',
     read: 'Číst',
     minutes: 'min čtení',
     back: 'Všechny zápisky',
@@ -45,7 +45,7 @@ export const NOTES_COPY: Record<'cs' | 'en', NotesCopy> = {
   en: {
     label: 'Notes',
     title: 'Notes',
-    intro: 'Short pieces on what I am working on right now. Where design, technology and people meet.',
+    intro: 'Short pieces on what I am working on: apps for operations, graphics and building events.',
     read: 'Read',
     minutes: 'min read',
     back: 'All notes',

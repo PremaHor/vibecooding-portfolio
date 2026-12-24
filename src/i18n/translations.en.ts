@@ -312,10 +312,10 @@ const en = {
         category: 'PWA',
         client: 'Personal project',
         role: 'End-to-end (UX, UI, dev, product)',
-        description: 'Modular mobile-first app for risk tracking, client management and real-time team collaboration.',
-        fullDescription: 'RiskLight combines life safety with clear record keeping.',
+        description: 'A mobile app for tracking clients’ condition and risks that the whole team shares. I designed and built it on my own.',
+        fullDescription: 'RiskLight gives the team one place for clients’ condition and risks.',
         notionCaseStudyLabel: 'Case study (Notion)',
-        quote: 'This project gave me deep experience with end-to-end product development, from problem identification through solution design to technical implementation.',
+        quote: 'RiskLight was the first time I went the whole way on my own: from talking to colleagues through design to the database and deployment.',
         structured: {
           goalTitle: 'What problem RiskLight solves',
           goal: 'In organizations working with people, information about individuals is often **fragmented** across multiple tools, spreadsheets or paper records. There is no **single place** to track current status, risks and their development over time. Existing systems cover administration but are **not adapted for fast fieldwork**. They are slow, desk-bound and do not support real-time sharing.',
@@ -328,11 +328,11 @@ const en = {
             '**real-time team data sharing**, no manual handoffs',
             '**system integrations**: calls, emails, Google Maps navigation, GPS coordinates',
             '**Czech and English** language support',
-            '**scalable architecture** with a generic "person" entity model applicable to education or HR',
+            'a **generic “person” model** that also works for education or HR',
           ],
           problemTitle: 'Why the app was created',
           problem: [
-            'The impulse came from my own experience in field services, where robust systems existed but **failed in real-world work contexts** outside the office.',
+            'It came from my own work in social services. The systems existed, but **you used them at a computer**, not with the client.',
             'Data was static, not shared in real time, and the mobile phone, which every worker carries, was not part of the process.',
             'The goal was not to replace existing systems but to **supplement them with a lightweight mobile tool** that allows working with information instantly from anywhere.',
           ],
@@ -347,8 +347,8 @@ const en = {
           challengesTitle: 'Challenges and how I solved them',
           challenges: [
             '**Technical** Complex logic (reporting, change history, team sharing) first in a low-code environment, later solved by rewriting to custom React.',
-            '**UX** Maintaining simplicity while expanding features. The interface must be quickly usable in the field, without small elements and long focus times.',
-            '**Solo end-to-end development** All decision-making, design and implementation without team support. The key was prioritization, deliberate trade-offs and breaking work into smaller steps.',
+            '**UX** Maintaining simplicity while expanding features. The interface must be quick to use right next to the client, without small elements and long focus times.',
+            '**All on my own** All decision-making, design and implementation without team support. The key was prioritization, deliberate trade-offs and breaking work into smaller steps.',
           ],
           statsTitle: 'Numbers',
           stats: [
@@ -359,7 +359,7 @@ const en = {
           lessonsTitle: 'What this project taught me',
           lessons: [
             'Confidence in **product decision-making** under constraints. Smaller scope early on would have allowed faster iterations.',
-            'Experience with **end-to-end ownership** of an entire product: research, UX, UI, development, database, deployment.',
+            'Ownership of the **whole product**: research, UX, UI, development, database and deployment.',
             'Confirmation that **combining domain knowledge, UX thinking and technical implementation** has real value and is transferable to other areas.',
           ],
         },
@@ -570,9 +570,9 @@ const en = {
         role: 'Developer & designer',
         subtitle: 'Redesign and restructuring of a web portal with focus on accessibility and information architecture.',
         subtitleLine2: '',
-        description: 'Complete website redesign for the Children\'s Diagnostic Institute in Olomouc. Replacing an outdated table layout with modern, semantic and accessible code.',
+        description: 'Website redesign for the Children\'s Diagnostic Institute in Olomouc. I replaced an old table-based site with a clear, fast and accessible one.',
         fullDescription: 'The DDÚ Olomouc website redesign brings a new visual identity and clearer information structure.',
-        quote: 'The emphasis on clarity and accessibility for parents and educators was reflected in every detail. The result is a website that serves everyone regardless of device or limitations.',
+        quote: 'Parents and teachers mostly look for services, documents and contacts. I built the site around that.',
         structured: {
           goalTitle: 'Challenge',
           goal: 'The Children\'s Diagnostic Institute in Olomouc provides care for children aged 3 to 18. The original website was built on an **outdated table layout**, cluttered, non-responsive and did not meet basic accessibility standards. The target audience, **parents and educators**, needed to quickly find information about services, documents and contacts.',
@@ -581,7 +581,7 @@ const en = {
           benefitsTitle: 'Results',
           benefits: [
             '**blazing performance** thanks to lightweight HTML/CSS without bloat',
-            '**intuitive hierarchy** School, SVP and Canteen are now logically separated',
+            '**clear split** into School, SVP and Canteen',
             '**mobile-first approach** for parents on the go',
             '**SEO optimization** for better discoverability of institute services',
             '**accessibility (WCAG)** for screen readers and visually impaired users',
@@ -595,9 +595,9 @@ const en = {
         role: 'Creative UX/UI & developer',
         subtitle: 'A mobile app concept for objective decision-making with a visual style inspired by RPG interfaces.',
         subtitleLine2: '',
-        description: 'Mobile app for structured decision-making with a unique Fantasy/RPG design. Mathematical criteria-weighting model in a game-like package.',
+        description: 'A mobile app concept for decisions: enter options and weighted criteria and the app works out what scores best. All in a fantasy game skin.',
         fullDescription: 'Decision Balance is a concept for a mobile decision support app.',
-        quote: 'React Native allowed me to rapidly prototype a native mobile experience and validate whether a mathematical model in an "RPG package" can help with real-world decision-making.',
+        quote: 'React Native let me check quickly whether a game skin helps people actually finish a decision.',
         structured: {
           goalTitle: 'Challenge',
           goal: 'People often decide impulsively or get stuck in endless deliberation. There was no tool to **structure the decision-making process**, assign weights to individual criteria and visualize which option objectively best matches the user\'s priorities.',
@@ -606,7 +606,7 @@ const en = {
           benefitsTitle: 'Key elements',
           benefits: [
             '**mathematical weighting model** for objective comparison of options',
-            '**unique Fantasy/RPG visual style** increasing engagement and adding weight to decisions',
+            '**fantasy/RPG visual style** that gives a decision some weight',
             '**custom UI components** designed from scratch for a game-like experience',
             '**React Native** for native mobile performance on iOS and Android',
             '**result visualization** clearly showing the best choice',
@@ -625,7 +625,7 @@ const en = {
         fullDescription:
           'Arboris connects a premium visual intro, values, project gallery, collaboration story, and a contact call-to-action on one scrolling page.',
         quote:
-          'Balancing a premium visual, gallery behavior, and Czech typography in code so the page feels like a real business, even with sample content, was the main goal.',
+          'I wanted the sample site to feel like a real company’s website, down to Czech typography and a gallery you can use with the keyboard.',
         structured: {
           goalTitle: 'Context and intent',
           goal:
@@ -650,13 +650,13 @@ const en = {
         subtitle: 'A concept prototype of a cashless exchange platform: nearby offers, direct communication, and a clear path from interest to confirmed trades.',
         subtitleLine2: '',
         description:
-          'TrhniSi is a concept prototype of a mobile-first marketplace where value changes hands, not money. Browse offers, save interest, start an exchange, and agree details directly with the other side. The prototype is built as a fast and reliable product demonstration, including protected accounts, listing management, and live chat.',
+          'A mobile marketplace concept where things and services are swapped, not sold. The prototype has accounts, listing management, saved interest and live chat to agree an exchange.',
         fullDescription:
-          'TrhniSi - concept prototype of a barter marketplace: offers, interest via swipe or save, and exchange negotiation in a mobile PWA.',
+          'TrhniSi: a barter marketplace concept. Offers, interest via swipe or save, and agreeing an exchange in a mobile PWA.',
         quote:
           'People often do not know where to exchange things or services safely and simply. This concept prototype solves it with a clear flow: discover, save interest, message, agree exchange.',
         techNote:
-          'Behind the interface is a modern frontend stack (React, Vite) and Firebase for authentication and realtime communication. The design follows Figma and the implementation covers responsiveness, form handling, and legal and information pages. The outcome shows I can connect design intent, product flow, and functional delivery.',
+          'Behind the interface is a modern frontend stack (React, Vite) and Firebase for authentication and realtime communication. The design follows Figma and the implementation covers responsiveness, form handling, and legal and information pages.',
         structured: {
           goalTitle: 'Why this makes sense',
           goal:
@@ -666,10 +666,10 @@ const en = {
             'TrhniSi sets a clear process from offer discovery to confirmed exchange. Users discover relevant offers, save interest, open direct conversation, and agree details in chat. This reduces negotiation chaos and gives every exchange a clear status.',
           benefitsTitle: 'Highlights',
           benefits: [
-            '**Native-like experience**: PWA, fast interactions, and "on-board" navigation.',
-            '**End-to-end trade flow**: offer -> interest -> chat negotiation -> exchange requests and listing state management.',
+            '**Feels like a native app**: PWA, quick response, comfortable on a phone.',
+            '**The whole exchange flow**: offer → interest → chat → exchange request and listing status.',
             '**Trustworthy chat backend**: structured data and access rules to keep conversations and participants controlled.',
-            '**Production thinking**: split between public browsing and protected areas for signed-in users, like real products.',
+            '**Public and private parts**: anyone can browse offers, chat and exchanges need an account.',
           ],
         },
       },
@@ -685,7 +685,7 @@ const en = {
         fullDescription:
           'This is a personal concept prototype focused on faster and clearer brand identity approval.',
         quote:
-          'A brand manual should be a living document, not an archive.',
+          'I wanted clients to approve a brand in context, not over a set of pictures in a PDF.',
         techNote:
           'Under the hood: React, TypeScript, Tailwind CSS tokens mapped to CSS variables, Zustand with localStorage persistence, optional Supabase, Vite, and Vercel.',
         structured: {
