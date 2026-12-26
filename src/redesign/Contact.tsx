@@ -50,7 +50,7 @@ export function ContactSection() {
   const [first, ...rest] = c.title.split(' ');
 
   return (
-    <section id="contact" className="bg-ink text-paper px-5 sm:px-8 lg:px-12 pt-24 sm:pt-36 pb-16 sm:pb-24">
+    <section id="contact" className="bg-ink text-paper px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-28 sm:pt-40 lg:pt-48 pb-20 sm:pb-28 lg:pb-32">
       <Label className="text-paper/70 mb-10">{c.label}</Label>
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">

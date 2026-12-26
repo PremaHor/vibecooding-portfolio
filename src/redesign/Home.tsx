@@ -23,7 +23,7 @@ const Scene3D = lazy(() => import('./Scene3D'));
 import { scrollToId, useScrollToHashOnMount } from './scroll';
 import { introDelay } from './Intro';
 
-const PAD = 'px-5 sm:px-8 lg:px-12';
+const PAD = 'px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24';
 
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
@@ -267,10 +267,10 @@ function WorkTeaser() {
   const cards = ['octanorm-konfigurator', 'octanorm-sklad', 'adcalc', 'risklight'].map(pick).filter((p): p is Project => !!p);
 
   return (
-    <section id="work" className={`${PAD} pt-24 sm:pt-32 pb-24 sm:pb-36`}>
+    <section id="work" className={`${PAD} pt-28 sm:pt-40 lg:pt-48 pb-28 sm:pb-40 lg:pb-48`}>
       <div className="grid gap-8 lg:grid-cols-12 items-end">
         <div className="lg:col-span-8">
-          <Label className="mb-8">{c.label}</Label>
+          <Label className="mb-8 sm:mb-10">{c.label}</Label>
           <h2 className="font-display text-[clamp(3.2rem,11vw,10rem)] leading-[0.9]">
             <MaskLines lines={[c.page.teaserTitle.split(' ')[0], <span key="b" className="text-moss">{c.page.teaserTitle.split(' ').slice(1).join(' ')}</span>]} />
           </h2>
@@ -282,7 +282,7 @@ function WorkTeaser() {
         </FadeUp>
       </div>
 
-      <div className="mt-14 sm:mt-20 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-16 sm:mt-24 lg:mt-28 grid gap-x-6 lg:gap-x-10 gap-y-16 sm:gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((p) => (
           <WorkCard
             key={p.slug}
@@ -299,7 +299,7 @@ function WorkTeaser() {
         <WorkCard to="/prace?obor=grafika" image="/images/dtp/eeree-dl-700.webp" title={catLabel('grafika')} meta={c.page.dtpCardNote} />
       </div>
 
-      <div className="mt-16 sm:mt-20 flex justify-center sm:justify-end">
+      <div className="mt-20 sm:mt-24 flex justify-center sm:justify-end">
         <Magnetic strength={0.25}>
         <Link
           to="/prace"
@@ -347,8 +347,8 @@ function Disciplines() {
   const c = SITE_CONTENT[lang];
   const order: CategoryId[] = ['ux', 'grafika', '3d', 'video', 'foto'];
   return (
-    <section className={`${PAD} py-24 sm:py-32 border-t border-ink/15`}>
-      <div className="grid gap-8 lg:grid-cols-12 items-end mb-12 sm:mb-16">
+    <section className={`${PAD} py-28 sm:py-40 lg:py-48 border-t border-ink/15`}>
+      <div className="grid gap-8 lg:grid-cols-12 items-end mb-14 sm:mb-20 lg:mb-24">
         <div className="lg:col-span-7">
           <Label className="mb-6">{c.home.disciplinesLabel}</Label>
           <h2 className="font-display text-5xl sm:text-7xl leading-[0.95]">{c.home.disciplinesTitle}</h2>
@@ -357,7 +357,7 @@ function Disciplines() {
           <Txt>{c.home.disciplinesIntro}</Txt>
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-10 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-12 sm:gap-y-14 lg:grid-cols-5">
         {order.map((f, i) => (
           <FadeUp key={f} delay={i * 0.06}>
             <Link to={`/prace?obor=${f}`} className="group block">
@@ -385,10 +385,10 @@ function Story() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].home;
   return (
-    <section className={`bg-ink text-paper ${PAD} py-24 sm:py-32`}>
+    <section className={`bg-ink text-paper ${PAD} py-28 sm:py-40 lg:py-48`}>
       <Label className="mb-6 text-paper/70">{c.storyLabel}</Label>
       <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] max-w-4xl">{c.storyTitle}</h2>
-      <ol className="mt-14 sm:mt-20 grid gap-12 md:grid-cols-3 md:gap-8">
+      <ol className="mt-16 sm:mt-24 lg:mt-28 grid gap-14 md:grid-cols-3 md:gap-10 lg:gap-12">
         {c.story.map((s, i) => (
           <FadeUp key={s.label} delay={i * 0.08} as="li" className="list-none">
               <div className="overflow-hidden rounded-md bg-[#24221c] aspect-[4/3]">
@@ -404,7 +404,7 @@ function Story() {
           </FadeUp>
         ))}
       </ol>
-      <div className="mt-14 flex md:justify-end">
+      <div className="mt-16 sm:mt-20 flex md:justify-end">
         <Link to="/o-mne" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
           <span className="link-line pb-0.5">{c.storyMore}</span>
           <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
@@ -421,7 +421,7 @@ function NotesTeaser() {
   const note = NOTES[lang][0];
   if (!note) return null;
   return (
-    <section id="notes" className={`${PAD} py-20 sm:py-28 border-t border-ink/15`}>
+    <section id="notes" className={`${PAD} py-24 sm:py-36 lg:py-40 border-t border-ink/15`}>
       <div className="grid lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-4">
           <Label className="text-ink/70">{c.latest}</Label>

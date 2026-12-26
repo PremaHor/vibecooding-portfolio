@@ -14,7 +14,7 @@ export function SiteFooter() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].footer;
   return (
-    <footer className="bg-ink text-paper px-5 sm:px-8 lg:px-12 pt-10 pb-8 overflow-hidden">
+    <footer className="bg-ink text-paper px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-10 pb-8 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-6 border-t border-paper/15 pt-8 font-mono text-[11px] uppercase tracking-[0.18em]">
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {SOCIAL.map((s) => (

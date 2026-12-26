@@ -5,7 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { FadeUp, Label, MaskLines, Txt } from './ui';
 import { NOTES, NOTES_COPY, formatNoteDate, type Note } from './notes';
 
-const PAD = 'px-5 sm:px-8 lg:px-12';
+const PAD = 'px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24';
 const ORIGIN = 'https://premyslhorak.cz';
 
 /** Přepíše title a meta tagy pro sdílení, při odchodu ze stránky je vrátí. */

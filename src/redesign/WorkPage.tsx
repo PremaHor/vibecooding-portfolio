@@ -11,7 +11,7 @@ import { ContactSection } from './Contact';
 import { WorkCard } from './WorkCard';
 import { ProjectPeek, type PeekItem } from './ProjectPeek';
 
-const PAD = 'px-5 sm:px-8 lg:px-12';
+const PAD = 'px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24';
 type Filter = 'all' | CategoryId;
 export const CATEGORY_ORDER: CategoryId[] = ['ux', 'vyvoj', 'grafika', '3d', 'video', 'foto'];
 const ALL_FILTERS: Filter[] = ['all', ...CATEGORY_ORDER];
@@ -94,7 +94,7 @@ export default function WorkPage() {
         {/* Filtr: přilepený nahoře, na mobilu jeden posuvný řádek */}
         <div
           ref={barRef}
-          className="sticky z-40 -mx-5 sm:-mx-8 lg:-mx-12 mt-12 sm:mt-16 bg-paper/95 backdrop-blur border-b border-ink/10 transition-[top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className="sticky z-40 -mx-5 sm:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-24 mt-12 sm:mt-16 bg-paper/95 backdrop-blur border-b border-ink/10 transition-[top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{ top: 'var(--nav-offset, 0px)' }}
         >
           {/* pozadí i pod viditelnou horní lištou, ať pod ní neprosvítá obsah */}
@@ -102,7 +102,7 @@ export default function WorkPage() {
           <div
             role="tablist"
             aria-label={lang === 'cs' ? 'Obory' : 'Fields'}
-            className="flex gap-2 sm:gap-3 overflow-x-auto px-5 sm:px-8 lg:px-12 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-2 sm:gap-3 overflow-x-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {ALL_FILTERS.map((f) => {
               const active = filter === f;

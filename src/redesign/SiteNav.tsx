@@ -93,7 +93,7 @@ export function SiteNav() {
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
         <nav
-          className="flex items-center justify-between px-5 sm:px-8 lg:px-12 py-5 sm:py-6"
+          className="flex items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 py-5 sm:py-6"
           aria-label={lang === 'cs' ? 'Hlavní navigace' : 'Main navigation'}
         >
           <a href="/" onClick={goHome} className="font-display text-xl sm:text-2xl leading-none" aria-label="Přemysl Horák">
