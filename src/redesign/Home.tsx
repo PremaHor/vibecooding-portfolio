@@ -203,8 +203,10 @@ function Hero() {
         >
           <HighlightTxt delay={d + 1.5}>{c.lead}</HighlightTxt>
         </motion.p>
+        {/* Z: text vlevo dole → role a akce vpravo dole, kde oko končí */}
+        <div className="sm:col-span-5 sm:col-start-8 lg:col-span-4 lg:col-start-9">
         <motion.ul
-          className="sm:col-span-4 sm:col-start-9 font-mono text-[11px] uppercase tracking-[0.18em] space-y-1.5"
+          className="font-mono text-[11px] uppercase tracking-[0.18em] space-y-1.5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: d + 0.9 }}
@@ -216,10 +218,9 @@ function Hero() {
             </li>
           ))}
         </motion.ul>
-      </div>
 
       <motion.div
-        className="mt-8 flex flex-wrap gap-3"
+        className="mt-6 flex flex-wrap gap-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: d + 1.1 }}
@@ -246,6 +247,8 @@ function Hero() {
         </a>
         </Magnetic>
       </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -296,7 +299,7 @@ function WorkTeaser() {
         <WorkCard to="/prace?obor=grafika" image="/images/dtp/eeree-dl-700.webp" title={catLabel('grafika')} meta={c.page.dtpCardNote} />
       </div>
 
-      <div className="mt-16 sm:mt-20 flex justify-center">
+      <div className="mt-16 sm:mt-20 flex justify-center sm:justify-end">
         <Magnetic strength={0.25}>
         <Link
           to="/prace"
@@ -346,10 +349,13 @@ function Disciplines() {
   return (
     <section className={`${PAD} py-24 sm:py-32 border-t border-ink/15`}>
       <div className="grid gap-8 lg:grid-cols-12 items-end mb-12 sm:mb-16">
-        <div className="lg:col-span-10">
+        <div className="lg:col-span-7">
           <Label className="mb-6">{c.home.disciplinesLabel}</Label>
           <h2 className="font-display text-5xl sm:text-7xl leading-[0.95]">{c.home.disciplinesTitle}</h2>
         </div>
+        <p className="lg:col-span-4 lg:col-start-9 max-w-md text-lg text-ink/75">
+          <Txt>{c.home.disciplinesIntro}</Txt>
+        </p>
       </div>
       <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-10 lg:grid-cols-5">
         {order.map((f, i) => (
@@ -398,10 +404,12 @@ function Story() {
           </FadeUp>
         ))}
       </ol>
-      <Link to="/o-mne" className="group mt-14 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
-        <span className="link-line pb-0.5">{c.storyMore}</span>
-        <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
-      </Link>
+      <div className="mt-14 flex md:justify-end">
+        <Link to="/o-mne" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
+          <span className="link-line pb-0.5">{c.storyMore}</span>
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+        </Link>
+      </div>
     </section>
   );
 }

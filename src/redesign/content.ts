@@ -227,6 +227,7 @@ export interface SiteContent {
     ctaContact: string;
     disciplinesLabel: string;
     disciplinesTitle: string;
+    disciplinesIntro: string;
     uxTitle: string;
     storyLabel: string;
     storyTitle: string;
@@ -391,6 +392,7 @@ const cs: SiteContent = {
     ctaContact: 'Napište mi',
     disciplinesLabel: 'Co dělám',
     disciplinesTitle: 'Na čem pracuju',
+    disciplinesIntro: 'Pět oborů, ve kterých dělám. Vyberte jeden a projděte si práci z něj.',
     uxTitle: 'Aplikace pro provoz',
     storyLabel: 'Příběh',
     storyTitle: 'Od charity k výstavišti',
@@ -574,6 +576,7 @@ const en: SiteContent = {
     ctaContact: 'Get in touch',
     disciplinesLabel: 'What I do',
     disciplinesTitle: 'What I work on',
+    disciplinesIntro: 'Five fields I work in. Pick one to browse the work.',
     uxTitle: 'Apps for operations',
     storyLabel: 'Story',
     storyTitle: 'From a care home to an exhibition centre',
