@@ -35,12 +35,12 @@ export function SiteFooter() {
         </div>
       </div>
       <p
-        className="font-display leading-[0.8] text-[15.5vw] mt-12 -mb-[0.12em] whitespace-nowrap select-none text-paper"
+        className="font-display leading-[0.8] text-[15.5vw] mt-12 pb-[0.14em] whitespace-nowrap select-none text-paper"
         aria-hidden
       >
         Přemysl <span className="text-clay">Horák</span>
       </p>
-      <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/70">
+      <p className="mt-8 sm:mt-12 border-t border-paper/15 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/70">
         © {new Date().getFullYear()} Přemysl Horák · {c.rights}
       </p>
     </footer>
