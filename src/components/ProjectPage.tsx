@@ -7,7 +7,7 @@ import { fixCzechTypography, fixDashes } from '../utils/czechTypography';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translationsPromise } from '../i18n/translations';
 import { projectLocaleField } from '../i18n/projectLocale';
-import { PROJECTS, getImageSrcSet, getProjectImageSrcSet } from '../shared/data';
+import { PROJECTS, SHOWCASE_PROJECTS, getImageSrcSet, getProjectImageSrcSet } from '../shared/data';
 import { PROJECT_RESULTS } from '../shared/projectResults';
 
 const renderWithBold = (text: string, lang: 'cs' | 'en'): React.ReactNode => {
@@ -158,7 +158,9 @@ export const ProjectPage = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const projectIndex = PROJECTS.findIndex(p => p.slug === slug);
   const project = PROJECTS[projectIndex];
-  const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
+  // „Další projekt“ jen z ukázek práce; z projektu, který je jen v Playgroundu, vede na první ukázku.
+  const showIndex = SHOWCASE_PROJECTS.findIndex((p) => p.slug === slug);
+  const nextProject = SHOWCASE_PROJECTS[(showIndex + 1) % SHOWCASE_PROJECTS.length];
   const tr = project ? t.projects[project.slug as keyof typeof t.projects] : null;
   const displayTitle = project ? projectLocaleField(lang, tr, 'title', project) : '';
   const displayClient = project ? projectLocaleField(lang, tr, 'client', project) : '';

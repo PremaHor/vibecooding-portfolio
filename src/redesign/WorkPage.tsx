@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
+import { SHOWCASE_PROJECTS as PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
 import { SITE_CONTENT, PHOTO_SERIES, type CategoryId } from './content';
 import { EASE, FadeUp, Label, MaskLines, Txt } from './ui';
 import { VisualCard } from './VisualCard';
@@ -89,7 +89,13 @@ export default function WorkPage() {
         </div>
 
         {/* Filtr: přilepený nahoře, na mobilu jeden posuvný řádek */}
-        <div ref={barRef} className="sticky top-0 z-40 -mx-5 sm:-mx-8 lg:-mx-12 mt-12 sm:mt-16 bg-paper/95 backdrop-blur border-b border-ink/10">
+        <div
+          ref={barRef}
+          className="sticky z-40 -mx-5 sm:-mx-8 lg:-mx-12 mt-12 sm:mt-16 bg-paper/95 backdrop-blur border-b border-ink/10 transition-[top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          style={{ top: 'var(--nav-offset, 0px)' }}
+        >
+          {/* pozadí i pod viditelnou horní lištou, ať pod ní neprosvítá obsah */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full bg-paper/95 backdrop-blur transition-[height] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" style={{ height: 'var(--nav-offset, 0px)' }} />
           <div
             role="tablist"
             aria-label={lang === 'cs' ? 'Obory' : 'Fields'}

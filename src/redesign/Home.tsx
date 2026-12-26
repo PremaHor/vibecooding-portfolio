@@ -12,7 +12,7 @@ import {
 import { ArrowUpRight } from 'lucide-react';
 import { Link, useRouter } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
+import { SHOWCASE_PROJECTS as PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
 import { NOTES, NOTES_COPY, formatNoteDate } from './notes';
 import { SITE_CONTENT, PHOTO_SERIES, stripPlaceholder, type CategoryId } from './content';
 import { EASE, FadeUp, HighlightTxt, ImagePlaceholder, Label, Magnetic, MaskLines, Txt, useDesktopMotion } from './ui';
