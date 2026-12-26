@@ -18,10 +18,12 @@ type CardProps = {
   year?: string;
   badge?: string;
   big?: boolean;
+  /** Místo odkazu otevře náhled na webu (např. projekt z Behance). */
+  onOpen?: () => void;
 };
 
 /** Jednotná karta práce: náhled, název, obor, rok. Externí odkaz má štítek a ikonu. */
-export function WorkCard({ to, external, image, srcSet, contain, title, meta, year, badge, big }: CardProps) {
+export function WorkCard({ to, external, image, srcSet, contain, title, meta, year, badge, big, onOpen }: CardProps) {
   // Jemný paralax náhledu při scrollu (jen počítač): obrázek je o 12 % větší a posouvá se pomaleji než stránka.
   const frame = useRef<HTMLDivElement>(null);
   const desktop = useDesktopMotion() && !contain;
@@ -29,7 +31,7 @@ export function WorkCard({ to, external, image, srcSet, contain, title, meta, ye
   const y = useTransform(scrollYProgress, [0, 1], desktop ? ['-5%', '5%'] : ['0%', '0%']);
   const reduce = useReducedMotion();
   const { lang } = useLanguage();
-  const cursor = external ? 'Behance ↗' : lang === 'cs' ? 'Otevřít' : 'Open';
+  const cursor = onOpen ? (lang === 'cs' ? 'Zobrazit' : 'View') : external ? 'Behance ↗' : lang === 'cs' ? 'Otevřít' : 'Open';
   const inner = (
     <>
       <motion.div
@@ -53,7 +55,7 @@ export function WorkCard({ to, external, image, srcSet, contain, title, meta, ye
         {badge && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-paper/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">
             {badge}
-            <ArrowUpRight className="w-3 h-3" aria-hidden />
+            {!onOpen && <ArrowUpRight className="w-3 h-3" aria-hidden />}
           </span>
         )}
       </motion.div>
@@ -64,6 +66,12 @@ export function WorkCard({ to, external, image, srcSet, contain, title, meta, ye
       <p className="mt-1 text-sm text-ink/65">{meta}</p>
     </>
   );
+  if (onOpen)
+    return (
+      <button type="button" onClick={onOpen} className="group block w-full text-left" data-cursor={cursor} aria-haspopup="dialog">
+        {inner}
+      </button>
+    );
   if (external)
     return (
       <a href={to} target="_blank" rel="noopener noreferrer" className="group block" data-cursor={cursor}>

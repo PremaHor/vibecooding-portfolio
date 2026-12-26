@@ -6,6 +6,7 @@ import { useRouter } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fixCzechTypography } from '../utils/czechTypography';
 import { PLAY_ITEMS, PLAYGROUND_COPY, type PlayItem } from './playground';
+import { ProjectPeek, type PeekItem } from './ProjectPeek';
 
 const MIN = 0.2;
 const MAX = 2.5;
@@ -187,8 +188,12 @@ export default function PlaygroundPage() {
   const openItem = (it: PlayItem) => {
     if (dragged.current) return;
     if ('to' in it && it.to) navigate(it.to);
-    else if ('href' in it && it.href) window.open(it.href, '_blank', 'noopener,noreferrer');
+    // odkaz ven (Behance) se neotevře hned: nejdřív náhled na webu, odkaz je v něm
+    else if ('href' in it && it.href && it.type === 'image')
+      setPeek({ title: it.title, image: it.src, meta: it.note, url: it.href });
   };
+  const [peek, setPeek] = useState<PeekItem | null>(null);
+  const closePeek = useCallback(() => setPeek(null), []);
 
   return (
     <section className="relative h-[100svh] overflow-hidden bg-paper-deep select-none">
@@ -240,6 +245,7 @@ export default function PlaygroundPage() {
           <LocateFixed className="h-4 w-4" aria-hidden />
         </CtlButton>
       </div>
+      <ProjectPeek item={peek} onClose={closePeek} />
     </section>
   );
 }

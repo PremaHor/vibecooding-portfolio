@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../router';
@@ -9,6 +9,7 @@ import { EASE, FadeUp, Label, MaskLines, Txt } from './ui';
 import { VisualCard } from './VisualCard';
 import { ContactSection } from './Contact';
 import { WorkCard } from './WorkCard';
+import { ProjectPeek, type PeekItem } from './ProjectPeek';
 
 const PAD = 'px-5 sm:px-8 lg:px-12';
 type Filter = 'all' | CategoryId;
@@ -29,6 +30,8 @@ export default function WorkPage() {
   const c = SITE_CONTENT[lang].work;
   const visuals = SITE_CONTENT[lang].present.visuals;
   const [filter, setFilterState] = useState<Filter>(readFilter);
+  const [peek, setPeek] = useState<PeekItem | null>(null);
+  const closePeek = useCallback(() => setPeek(null), []);
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -158,8 +161,9 @@ export default function WorkPage() {
               <WorkCard
                 key={e.title}
                 to={e.url ?? '#'}
-                external
-                badge={c.page.external}
+                onOpen={() =>
+                  setPeek({ title: e.title, image: e.image ?? '', meta: `${catLabel(e.category)} · ${e.note}`, year: e.year, url: e.url })
+                }
                 image={e.image ?? ''}
                 title={e.title}
                 meta={`${catLabel(e.category)} · ${e.note}`}
@@ -354,6 +358,7 @@ export default function WorkPage() {
       </AnimatePresence>
 
       </section>
+      <ProjectPeek item={peek} onClose={closePeek} />
       <ContactSection />
     </>
   );
