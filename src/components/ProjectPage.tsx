@@ -7,6 +7,7 @@ import { fixCzechTypography, fixDashes } from '../utils/czechTypography';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translationsPromise } from '../i18n/translations';
 import { projectLocaleField } from '../i18n/projectLocale';
+import { BoothsAnimation } from './BoothsAnimation';
 import { PROJECTS, SHOWCASE_PROJECTS, getImageSrcSet, getProjectImageSrcSet } from '../shared/data';
 import { PROJECT_RESULTS } from '../shared/projectResults';
 
@@ -431,6 +432,32 @@ export const ProjectPage = () => {
                   </a>
                 </p>
               </motion.div>
+            )}
+
+            {project.appIntro && (
+              <motion.figure
+                initial={reduce ? false : { opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative mt-12 sm:mt-16 md:mt-20 h-[300px] sm:h-[380px] md:h-[420px] overflow-hidden rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] bg-[#0a2540] shadow-2xl"
+              >
+                <BoothsAnimation className="absolute inset-0 h-full w-full" />
+                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-[#0a2540] via-[#0a2540]/80 to-transparent" />
+                <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
+                  <img
+                    src={project.appIntro.icon}
+                    alt={lang === 'cs' ? `Ikona aplikace ${project.appIntro.name}` : `${project.appIntro.name} app icon`}
+                    width={96}
+                    height={96}
+                    className="h-20 w-20 sm:h-24 sm:w-24 rounded-[22%] shadow-[0_10px_30px_#0a254088]"
+                  />
+                  <p className="mt-4 font-display text-2xl sm:text-3xl text-white">{project.appIntro.name}</p>
+                </div>
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 px-5 pb-4 sm:pb-5 text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/70">
+                  {lang === 'cs' ? fixCzechTypography(project.appIntro.caption.cs) : project.appIntro.caption.en}
+                </figcaption>
+              </motion.figure>
             )}
 
             {project.galleryImages && project.galleryImages.length > 0 && !project.hideGalleryPreviewGrid && (
