@@ -39,6 +39,64 @@ function LocalClock() {
   return <span>{time} CET</span>;
 }
 
+/**
+ * Mrknutí: přes portrét na chvíli prolne stejnou fotku se zavřeným okem.
+ * Druhý snímek se stáhne až po načtení stránky (nezdržuje úvod), mrkne poprvé
+ * po intru a pak zhruba každých 7–11 s. Při „omezit pohyb“ se nevykreslí.
+ */
+function Wink({ delay }: { delay: number }) {
+  const reduce = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  const [closed, setClosed] = useState(false);
+
+  useEffect(() => {
+    if (reduce) return;
+    let cancelled = false;
+    const load = () => {
+      const img = new Image();
+      img.src = window.innerWidth >= 1024 ? '/images/projects/FOTKA-wink-960.webp' : '/images/projects/FOTKA-wink-640.webp';
+      img.decode().then(() => !cancelled && setReady(true), () => {});
+    };
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', load);
+    };
+  }, [reduce]);
+
+  useEffect(() => {
+    if (!ready) return;
+    let t: number;
+    const wink = (wait: number) => {
+      t = window.setTimeout(() => {
+        if (document.visibilityState === 'visible') {
+          setClosed(true);
+          window.setTimeout(() => setClosed(false), 320);
+        }
+        wink(7000 + Math.random() * 4000);
+      }, wait);
+    };
+    wink(Math.max(0, delay * 1000 - performance.now()) + 400);
+    return () => window.clearTimeout(t);
+  }, [ready, delay]);
+
+  if (reduce || !ready) return null;
+  return (
+    <img
+      src="/images/projects/FOTKA-wink-960.webp"
+      srcSet="/images/projects/FOTKA-wink-640.webp 640w, /images/projects/FOTKA-wink-960.webp 960w"
+      sizes="(min-width: 640px) 22vw, 34vw"
+      alt=""
+      aria-hidden
+      width={960}
+      height={720}
+      className="absolute inset-0 h-full w-full object-cover object-[50%_20%] grayscale contrast-[0.9] brightness-[1.12] transition-opacity duration-[60ms]"
+      style={{ opacity: closed ? 1 : 0 }}
+    />
+  );
+}
+
 function Hero() {
   const { lang } = useLanguage();
   const c = SITE_CONTENT[lang].hero;
@@ -120,17 +178,19 @@ function Hero() {
           transition={{ duration: 1.4, ease: EASE, delay: d + 0.25 }}
           style={{ x: portraitX, y: portraitShiftY }}
         >
-          <motion.img
-            style={{ y: portraitY }}
-            src="/images/projects/FOTKA-960.webp"
-            srcSet="/images/projects/FOTKA-640.webp 640w, /images/projects/FOTKA-960.webp 960w"
-            sizes="(min-width: 640px) 22vw, 34vw"
-            alt={c.portraitAlt}
-            width={960}
-            height={720}
-            fetchPriority="high"
-            className="h-[115%] w-full object-cover object-[50%_20%] mix-blend-multiply grayscale contrast-[0.9] brightness-[1.12]"
-          />
+          <motion.div style={{ y: portraitY }} className="relative h-[115%] w-full mix-blend-multiply">
+            <img
+              src="/images/projects/FOTKA-960.webp"
+              srcSet="/images/projects/FOTKA-640.webp 640w, /images/projects/FOTKA-960.webp 960w"
+              sizes="(min-width: 640px) 22vw, 34vw"
+              alt={c.portraitAlt}
+              width={960}
+              height={720}
+              fetchPriority="high"
+              className="h-full w-full object-cover object-[50%_20%] grayscale contrast-[0.9] brightness-[1.12]"
+            />
+            <Wink delay={d + 2.6} />
+          </motion.div>
         </motion.div>
       </div>
 
