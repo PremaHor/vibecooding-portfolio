@@ -13,8 +13,8 @@ export const PROJECT_RESULTS: Record<string, { cs: string; en: string }> = {
     en: 'A client request turns straight into a layout in the hall, a parts list checked against stock and a build plan the crew can open on a phone.',
   },
   adcalc: {
-    cs: 'REKLY má jednu pravdu o zakázkách: od rychlé kalkulace z ceníku přes výrobu po PDF pro zákazníka, bez chaosu v tabulkách.',
-    en: 'REKLY has a single source of truth for jobs: from a quick quote off the price list through production to a client-ready PDF, without spreadsheet chaos.',
+    cs: 'REKLY si aplikaci koupila a má v ní jednu pravdu o zakázkách: od rychlé kalkulace z ceníku přes výrobu po PDF pro zákazníka, bez chaosu v tabulkách.',
+    en: 'REKLY bought the app and now has a single source of truth for jobs: from a quick quote off the price list through production to a client-ready PDF, without spreadsheet chaos.',
   },
   'kviz-pwa': {
     cs: 'Kvíz na míru publiku vznikne z pár voleb v průvodci. Otázky připraví jazykový model, aplikace běží v produkci na Vercelu.',

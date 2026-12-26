@@ -157,9 +157,9 @@ export const PROJECTS: Project[] = [
     slug: "adcalc",
     categories: ['vyvoj'],
     title: "AdCalc",
-    category: "Interní nástroj",
+    category: "CRM na míru, prodané klientovi",
     description:
-      "Interní nástroj pro REKLY: kalkulace z ceníku, sdílené zakázky podle fáze, adresář s prioritami pro návratnost klientů, archiv hotových a PDF připravené k odeslání, jedna data pro celý tým.",
+      "CRM a kalkulační nástroj na míru, který si koupila reklamní firma REKLY: kalkulace z ceníku, sdílené zakázky podle fáze, adresář s prioritami pro návratnost klientů, archiv hotových a PDF připravené k odeslání, jedna data pro celý tým.",
     fullDescription:
       "AdCalc pokrývá životní cyklus zakázky od nezávazné nabídky po výrobu, sdílený ceník ve Firebase, adresář napojený na zakázky a tisknutelné PDF bez interních řádků.",
     image: "/images/projects/addcalc.webp",

@@ -10,14 +10,14 @@ export const criticalTranslations = {
       privacyLink: 'Zásady ochrany soukromí',
     },
     seo: {
-      pageTitle: 'Přemysl Horák | Aplikace, grafika a 3D vizualizace',
-      twitterTitle: 'Přemysl Horák | Aplikace, grafika a 3D vizualizace',
+      pageTitle: 'Přemysl Horák | Aplikace pro provoz, realizace a 3D vizualizace',
+      twitterTitle: 'Přemysl Horák | Aplikace pro provoz, realizace a 3D vizualizace',
       metaDescription:
-        'Přemysl Horák z Olomouce navrhuje aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví. Mistr realizace na Výstavišti Flora Olomouc.',
+        'Přemysl Horák z Olomouce vede realizaci na Výstavišti Flora Olomouc a staví aplikace pro provoz: sklad, zakázky, stánky a 3D vizualizace akcí.',
       ogDescription:
-        'Přemysl Horák z Olomouce navrhuje aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví. Mistr realizace na Výstavišti Flora Olomouc.',
+        'Přemysl Horák z Olomouce vede realizaci na Výstavišti Flora Olomouc a staví aplikace pro provoz: sklad, zakázky, stánky a 3D vizualizace akcí.',
       jsonLdDescription:
-        'Přemysl Horák z Olomouce navrhuje aplikace, grafiku a 3D vizualizace pro místa, kde se věci opravdu staví. Mistr realizace na Výstavišti Flora Olomouc.',
+        'Přemysl Horák z Olomouce vede realizaci na Výstavišti Flora Olomouc a staví aplikace pro provoz: sklad, zakázky, stánky a 3D vizualizace akcí.',
       ogLocale: 'cs_CZ',
       ogLocaleAlternate: 'en_US',
     },
@@ -31,14 +31,14 @@ export const criticalTranslations = {
       privacyLink: 'Privacy policy',
     },
     seo: {
-      pageTitle: 'Přemysl Horák | Apps, graphics and 3D visualisation',
-      twitterTitle: 'Přemysl Horák | Apps, graphics and 3D visualisation',
+      pageTitle: 'Přemysl Horák | Operations apps, event delivery and 3D visualisation',
+      twitterTitle: 'Přemysl Horák | Operations apps, event delivery and 3D visualisation',
       metaDescription:
-        'Přemysl Horák from Olomouc designs apps, graphics and 3D visualisations for places where things actually get built. Site supervisor at the Flora Olomouc Exhibition Centre.',
+        'Přemysl Horák from Olomouc runs event delivery at the Flora Olomouc Exhibition Centre and builds apps for operations: warehouse, jobs, stands and 3D event visualisations.',
       ogDescription:
-        'Přemysl Horák from Olomouc designs apps, graphics and 3D visualisations for places where things actually get built. Site supervisor at the Flora Olomouc Exhibition Centre.',
+        'Přemysl Horák from Olomouc runs event delivery at the Flora Olomouc Exhibition Centre and builds apps for operations: warehouse, jobs, stands and 3D event visualisations.',
       jsonLdDescription:
-        'Přemysl Horák from Olomouc designs apps, graphics and 3D visualisations for places where things actually get built. Site supervisor at the Flora Olomouc Exhibition Centre.',
+        'Přemysl Horák from Olomouc runs event delivery at the Flora Olomouc Exhibition Centre and builds apps for operations: warehouse, jobs, stands and 3D event visualisations.',
       ogLocale: 'en_US',
       ogLocaleAlternate: 'cs_CZ',
     },

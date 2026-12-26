@@ -164,9 +164,8 @@ function WorkTeaser() {
   const visuals = SITE_CONTENT[lang].present.visuals;
   const catLabel = (id: CategoryId) => c.categories[id].title;
   const pick = (slug: string) => PROJECTS.find((p) => p.slug === slug);
-  const boo = c.extra.find((e) => e.title === 'BOO');
   const total = PROJECTS.length + c.extra.length + c.dtp.length + c.videos.length + c.photos.length + visuals.items.length;
-  const cards = ['octanorm-konfigurator', 'octanorm-sklad', 'risklight'].map(pick).filter((p): p is Project => !!p);
+  const cards = ['octanorm-konfigurator', 'octanorm-sklad', 'adcalc', 'risklight'].map(pick).filter((p): p is Project => !!p);
 
   return (
     <section id="work" className={`${PAD} pt-24 sm:pt-32 pb-24 sm:pb-36`}>
@@ -198,7 +197,6 @@ function WorkTeaser() {
           />
         ))}
         <WorkCard to="/prace?obor=3d" image={visuals.items[0].poster} title={catLabel('3d')} meta={c.page.vizCardNote} year="2026" />
-        {boo && <WorkCard to={boo.url ?? '#'} external badge={c.page.external} image={boo.image ?? ''} title={boo.title} meta={`${catLabel('grafika')} · ${boo.note}`} year={boo.year} />}
         <WorkCard to="/prace?obor=grafika" image="/images/dtp/eeree-dl-700.webp" title={catLabel('grafika')} meta={c.page.dtpCardNote} />
       </div>
 

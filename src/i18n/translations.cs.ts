@@ -280,13 +280,13 @@ const cs = {
         },
       },
       adcalc: {
-        category: 'Interní nástroj',
+        category: 'CRM na míru, prodané klientovi',
         videoEmbedTitle: 'AdCalc: průchod aplikací (YouTube)',
         subtitle:
           'Kalkulačka, sdílený ceník a adresář v jednom, včetně přehledu, které kontakty stojí za znovu oslovením.',
         subtitleLine2: '',
         description:
-          'Interní nástroj pro **REKLY**: rychlá kalkulace z ceníku, sdílené zakázky v celém životním cyklu, od nezávazné nabídky po schválenou výrobu, archiv hotových prací a **PDF připravené k odeslání**. **Adresář** propojuje kontakty s historií zakázek a pracuje s prioritami tak, aby bylo jasné, kde má smysl znovu se ozvat, bez chaosu v tabulkách.',
+          'CRM a kalkulační nástroj na míru, který si koupila reklamní firma **REKLY**: rychlá kalkulace z ceníku, sdílené zakázky v celém životním cyklu, od nezávazné nabídky po schválenou výrobu, archiv hotových prací a **PDF připravené k odeslání**. **Adresář** propojuje kontakty s historií zakázek a pracuje s prioritami tak, aby bylo jasné, kde má smysl znovu se ozvat, bez chaosu v tabulkách.',
         fullDescription:
           'AdCalc spojuje reklamní kalkulaci, **jednu pravdu o zakázkách** pro celý tým, **adresář s prioritami** a zákaznické PDF ve vizuálním stylu značky, v rozhraní, které obstojí i na mobilu v terénu.',
         quote:
