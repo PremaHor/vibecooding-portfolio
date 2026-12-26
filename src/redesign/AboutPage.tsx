@@ -9,7 +9,7 @@ import { FadeUp, ImagePlaceholder, Label, MaskLines, Txt } from './ui';
 import { ContactSection } from './Contact';
 import { useScrollToHashOnMount } from './scroll';
 
-const PAD = 'px-5 sm:px-8 lg:px-12';
+const PAD = 'px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24';
 /** Z Flory stačí tři fotky haly, zbytek patří do Práce. */
 const GALLERY_PICK = ['/images/flora/hala-konference', '/images/flora/hala-koncert', '/images/flora/hala-lego'];
 

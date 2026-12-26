@@ -21,7 +21,7 @@ export function NotFoundPage() {
   }, [tr.title]);
 
   return (
-    <section className="min-h-[100svh] flex flex-col justify-center px-5 sm:px-8 lg:px-12 pt-32 pb-24">
+    <section className="min-h-[100svh] flex flex-col justify-center px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-32 pb-24">
       <Label className="mb-8">{tr.label}</Label>
       <h1 className="font-display leading-[0.85] text-[clamp(7rem,30vw,26rem)]" aria-label={`404 · ${tr.title}`}>
         <MaskLines

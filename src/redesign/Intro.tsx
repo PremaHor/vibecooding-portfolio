@@ -54,7 +54,7 @@ export function Intro() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[100] bg-ink text-paper flex items-end justify-between px-5 sm:px-8 lg:px-12 pb-8"
+          className="fixed inset-0 z-[100] bg-ink text-paper flex items-end justify-between px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pb-8"
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           initial={{ clipPath: 'inset(0 0 0% 0)' }}
           transition={{ duration: 0.9, ease: EASE }}
