@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { EASE } from './ui';
+import { BEHANCE_GALLERY } from './behanceGallery';
 
 export type PeekItem = {
   title: string;
@@ -14,14 +16,16 @@ export type PeekItem = {
 };
 
 /**
- * Náhled projektu přímo na webu (místo okamžitého odchodu na Behance).
- * Zavře se křížkem, klávesou Esc nebo kliknutím mimo obrázek.
+ * Projekt přímo na webu, místo odchodu na Behance: celý projekt obrázek po obrázku
+ * v okně, které se dá projít scrollem. Obrázky jsou v /images/behance (behanceGallery.ts).
+ * Zavře se křížkem, klávesou Esc nebo kliknutím mimo okno.
  */
 export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose: () => void }) {
   const { lang } = useLanguage();
   const cs = lang === 'cs';
   const reduce = useReducedMotion();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const gallery = item ? BEHANCE_GALLERY[item.title] : undefined;
 
   useEffect(() => {
     if (!item) return;
@@ -39,7 +43,17 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
     };
   }, [item, onClose]);
 
-  return (
+  const extLink = item?.url && (
+    <a href={item.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-ink">
+      <span className="link-line pb-0.5">{cs ? 'Na Behance' : 'On Behance'}</span>
+      <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+      <span className="sr-only">{cs ? '(otevře se mimo web)' : '(opens another site)'}</span>
+    </a>
+  );
+
+  const images = gallery ?? (item ? [{ src: item.image, w: 808, h: 632 }] : []);
+
+  return createPortal(
     <AnimatePresence>
       {item && (
         <motion.div
@@ -48,55 +62,62 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
           aria-modal="true"
           aria-label={item.title}
           data-lenis-prevent
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/80 p-4 sm:p-8 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-stretch justify-center bg-ink/80 p-2 sm:p-6 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
           onClick={onClose}
         >
-          <motion.figure
-            className="relative w-full max-w-5xl max-h-full overflow-auto rounded-lg bg-paper p-3 sm:p-5 shadow-2xl"
+          <motion.div
+            className="flex w-full max-w-5xl flex-col overflow-hidden rounded-lg bg-paper shadow-2xl"
             initial={reduce ? false : { y: 40, scale: 0.97 }}
             animate={{ y: 0, scale: 1 }}
             exit={reduce ? undefined : { y: 24, scale: 0.98 }}
             transition={{ duration: 0.6, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={onClose}
-              aria-label={cs ? 'Zavřít' : 'Close'}
-              className="absolute right-5 top-5 sm:right-7 sm:top-7 z-10 grid h-11 w-11 place-items-center rounded-full bg-paper/95 text-ink shadow hover:bg-ink hover:text-paper transition-colors"
-            >
-              <X className="h-5 w-5" aria-hidden />
-            </button>
-            <img src={item.image} alt={item.title} className="block mx-auto w-auto max-w-full h-auto max-h-[68svh] rounded-md bg-paper-deep object-contain" />
-            <figcaption className="mt-4 sm:mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-1 pb-1">
-              <span>
-                <span className="block font-display text-3xl sm:text-4xl leading-tight">{item.title}</span>
-                {item.meta && <span className="mt-1 block text-ink/70">{item.meta}</span>}
+            <header className="flex items-center justify-between gap-4 border-b border-ink/10 px-4 py-3 sm:px-6 sm:py-4">
+              <span className="min-w-0">
+                <span className="block truncate font-display text-2xl sm:text-3xl leading-tight">{item.title}</span>
+                {item.meta && <span className="block truncate text-sm text-ink/70">{item.meta}</span>}
               </span>
-              <span className="flex items-center gap-5 font-mono text-xs uppercase tracking-[0.14em] text-ink/70">
-                {item.year}
-                {item.url && (
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 text-ink"
-                  >
-                    <span className="link-line pb-0.5">{cs ? 'Celý projekt na Behance' : 'Full project on Behance'}</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
-                    <span className="sr-only">{cs ? '(otevře se mimo web)' : '(opens another site)'}</span>
-                  </a>
-                )}
+              <span className="flex shrink-0 items-center gap-4 sm:gap-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/70">
+                {item.year && <span className="hidden sm:inline">{item.year}</span>}
+                {extLink}
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={onClose}
+                  aria-label={cs ? 'Zavřít' : 'Close'}
+                  className="grid h-11 w-11 place-items-center rounded-full bg-paper-deep text-ink hover:bg-ink hover:text-paper transition-colors"
+                >
+                  <X className="h-5 w-5" aria-hidden />
+                </button>
               </span>
-            </figcaption>
-          </motion.figure>
+            </header>
+            <div className="flex-1 overflow-y-auto overscroll-contain bg-paper-deep" data-lenis-prevent>
+              {images.map((im, i) => (
+                <img
+                  key={im.src}
+                  src={im.src}
+                  width={im.w}
+                  height={im.h}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  alt={i === 0 ? item.title : ''}
+                  className="mx-auto block h-auto w-full"
+                  style={{ maxWidth: im.w }}
+                />
+              ))}
+              {extLink && (
+                <p className="px-4 py-8 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink/70">{extLink}</p>
+              )}
+            </div>
+          </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
