@@ -271,7 +271,7 @@ export const ProjectPage = () => {
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
                   className="mb-12 sm:mb-16 grid gap-6 md:grid-cols-12 border-t border-ink/15 pt-6 sm:pt-8"
                 >
-                  <p className="md:col-span-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/55">
+                  <p className="md:col-span-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70">
                     {lang === 'cs' ? 'V kostce' : 'In short'}
                   </p>
                   <p className="md:col-span-6 font-display text-2xl sm:text-3xl leading-[1.2] text-ink">
@@ -284,7 +284,7 @@ export const ProjectPage = () => {
                         return (
                           <li key={i} className="md:flex md:items-baseline md:gap-3">
                             <span className="block font-display text-3xl sm:text-4xl leading-none">{m ? m[1] : s}</span>
-                            {m && <span className="mt-1 block text-xs sm:text-sm text-ink/60">{lang === 'cs' ? fixCzechTypography(m[2]) : m[2]}</span>}
+                            {m && <span className="mt-1 block text-xs sm:text-sm text-ink/70">{lang === 'cs' ? fixCzechTypography(m[2]) : m[2]}</span>}
                           </li>
                         );
                       })}
@@ -474,7 +474,7 @@ export const ProjectPage = () => {
               <div>
                 <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.tech) : fixDashes(t.project.tech)}</h4>
                 {tr && 'techNote' in tr && tr.techNote && (
-                  <p className="text-xs sm:text-sm text-ink/60 leading-relaxed mb-4 font-light">
+                  <p className="text-xs sm:text-sm text-ink/70 leading-relaxed mb-4 font-light">
                     {lang === 'cs' ? fixCzechTypography(tr.techNote as string) : fixDashes(tr.techNote as string)}
                   </p>
                 )}

@@ -88,7 +88,7 @@ export function PrivacyPage() {
             <p className="text-ink/80 leading-relaxed mb-4">
               {lang === 'cs' ? fixCzechTypography(tr.formPurpose) : fixDashes(tr.formPurpose)}
             </p>
-            <p className="text-ink/60 leading-relaxed text-sm">
+            <p className="text-ink/70 leading-relaxed text-sm">
               {lang === 'cs' ? fixCzechTypography(tr.formThirdParty) : fixDashes(tr.formThirdParty)}
             </p>
           </section>

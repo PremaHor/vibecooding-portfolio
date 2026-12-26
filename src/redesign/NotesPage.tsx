@@ -49,7 +49,7 @@ function NoteMeta({ note }: { note: Note }) {
   const { lang } = useLanguage();
   const c = NOTES_COPY[lang];
   return (
-    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/55">
+    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70">
       <time dateTime={note.date}>{formatNoteDate(note.date, lang)}</time>
       <span className="mx-3" aria-hidden>·</span>
       {note.readMinutes} {c.minutes}

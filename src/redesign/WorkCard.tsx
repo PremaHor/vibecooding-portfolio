@@ -38,7 +38,7 @@ export function WorkCard({ to, external, image, srcSet, contain, title, meta, ye
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <span className="font-display text-2xl sm:text-3xl leading-tight transition-colors group-hover:text-clay">{title}</span>
-        {year && <span className="font-mono text-xs text-ink/60 shrink-0">{year}</span>}
+        {year && <span className="font-mono text-xs text-ink/70 shrink-0">{year}</span>}
       </div>
       <p className="mt-1 text-sm text-ink/65">{meta}</p>
     </>

@@ -119,7 +119,7 @@ function Hero() {
         >
           {c.roles.map((r, i) => (
             <li key={r} className="flex gap-3 border-b border-ink/15 pb-1.5">
-              <span className="text-ink/60">0{i + 1}</span>
+              <span className="text-ink/70">0{i + 1}</span>
               {r}
             </li>
           ))}
@@ -286,8 +286,7 @@ function Story() {
       <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] max-w-4xl">{c.storyTitle}</h2>
       <ol className="mt-14 sm:mt-20 grid gap-12 md:grid-cols-3 md:gap-8">
         {c.story.map((s, i) => (
-          <FadeUp key={s.label} delay={i * 0.08}>
-            <li className="list-none">
+          <FadeUp key={s.label} delay={i * 0.08} as="li" className="list-none">
               <div className="overflow-hidden rounded-md bg-[#24221c] aspect-[4/3]">
                 <img src={s.image} alt="" loading="lazy" decoding="async" className={`h-full w-full object-cover ${s.gray ? 'grayscale' : ''}`} />
               </div>
@@ -298,7 +297,6 @@ function Story() {
               <p className="mt-3 text-lg leading-relaxed text-paper/85">
                 <Txt>{s.text}</Txt>
               </p>
-            </li>
           </FadeUp>
         ))}
       </ol>
@@ -321,7 +319,7 @@ function NotesTeaser() {
       <div className="grid lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-4">
           <Label className="text-ink/70">{c.latest}</Label>
-          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/55">
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70">
             {formatNoteDate(note.date, lang)} · {note.readMinutes} {c.minutes}
           </p>
         </div>

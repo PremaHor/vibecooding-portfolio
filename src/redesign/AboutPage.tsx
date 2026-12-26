@@ -80,7 +80,7 @@ function About() {
             <dl className="border-t border-ink/20">
               {c.facts.map((f, i) => (
                 <FadeUp key={f.k} delay={i * 0.06} y={16} className="grid grid-cols-[7rem_1fr] gap-4 border-b border-ink/20 py-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60 pt-1">{f.k}</dt>
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70 pt-1">{f.k}</dt>
                   <dd className="text-base sm:text-lg">
                     <Txt>{f.v}</Txt>
                   </dd>
@@ -282,7 +282,7 @@ function Present() {
                     className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
                   />
                 </div>
-                <figcaption className="mt-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ink/60">{ph.caption}</figcaption>
+                <figcaption className="mt-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ink/70">{ph.caption}</figcaption>
               </figure>
             </FadeUp>
           ))}
@@ -326,7 +326,7 @@ function Career() {
                   <span className="font-mono text-xs text-clay pt-1.5">{r.years}</span>
                   <div>
                     <p className="font-display text-2xl leading-tight">{r.role}</p>
-                    <p className="mt-1 text-sm text-ink/60">{r.org}</p>
+                    <p className="mt-1 text-sm text-ink/70">{r.org}</p>
                   </div>
                   <p className="text-ink/75 leading-relaxed">{r.note}</p>
                 </FadeUp>
