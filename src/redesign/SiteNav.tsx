@@ -62,6 +62,7 @@ export function SiteNav() {
     { key: 'work', to: '/prace', label: c.nav.work },
     { key: 'about', to: '/o-mne', label: c.nav.about },
     { key: 'notes', to: '/zapisky', label: NOTES_COPY[lang].label },
+    { key: 'playground', to: '/playground', label: 'Playground' },
   ];
   const isActive = (to: string) => location.pathname === to || location.pathname.startsWith(`${to}/`);
 

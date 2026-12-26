@@ -15,6 +15,7 @@ export type RouteMatch =
   | { name: 'notes' }
   | { name: 'work' }
   | { name: 'about' }
+  | { name: 'playground' }
   | { name: 'note'; slug: string }
   | { name: 'notfound' };
 
@@ -30,6 +31,7 @@ function matchPath(pathname: string): RouteMatch {
   if (p === '/zapisky') return { name: 'notes' };
   if (p === '/prace') return { name: 'work' };
   if (p === '/o-mne') return { name: 'about' };
+  if (p === '/playground') return { name: 'playground' };
   const n = /^\/zapisky\/([^/]+)$/.exec(p);
   if (n) return { name: 'note', slug: decodeURIComponent(n[1]) };
   const m = /^\/project\/([^/]+)$/.exec(p);
