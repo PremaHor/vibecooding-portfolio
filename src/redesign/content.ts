@@ -97,7 +97,6 @@ function dtp(lang: 'cs' | 'en'): DtpItem[] {
     { src: D + 'racex-brozura', w: 1400, h: 933, title: 'RaceX', note: cs ? 'Brožura pro obce' : 'Brochure for municipalities', year: '2025' },
     { src: D + 'monicar', w: 1400, h: 988, title: 'Autoškola Monicar', note: cs ? 'Logo a polep vozu' : 'Logo and car wrap', year: '2025' },
     { src: D + 'chotebor', w: 1400, h: 767, title: 'Pivovar Chotěboř', note: cs ? 'Návrh etikety na plechovku' : 'Can label design', year: '2025' },
-    { src: D + 'akinu', w: 1400, h: 2320, title: 'Akinu', note: cs ? 'Návrh obalů pamlsků pro zvířata' : 'Pet treat packaging design', year: '2024' },
     { src: D + 'yomax', w: 1400, h: 627, title: 'Yomax', note: cs ? 'Plachta a piktogramy výroby' : 'Fence banner and production pictograms', year: '2024' },
     { src: D + 'justfreedive', w: 1400, h: 933, title: 'Just Free Dive', note: cs ? 'Merch a aplikace loga' : 'Merch and logo applications', year: '2025' },
     { src: D + 'vceliste', w: 1400, h: 1450, title: 'Včeliště', note: cs ? 'Obálka e-booku' : 'E-book cover', year: '2025' },
