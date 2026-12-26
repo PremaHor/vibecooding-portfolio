@@ -72,7 +72,6 @@ function graphics(lang: 'cs' | 'en'): ExtraWork[] {
     { title: 'Logofolio 2025', category: 'grafika', year: '2025', note: cs ? 'Výběr log a značek' : 'Selected logos and marks', url: B + '227128051/Logofolio-2025-Bold-Clean-Crafted', image: G + 'logofolio.webp' },
     { title: 'Prague Pride', category: 'grafika', year: '2025', note: cs ? 'Ilustrace na festivalové kelímky' : 'Festival cup illustration', url: B + '222179959/design-for-the-festival-cups-for-Prague-Pride-Festival', image: G + 'pride.webp' },
     { title: 'Lukovo', category: 'grafika', year: '2025', note: cs ? 'Logo rezidence' : 'Residence logo', url: B + '222444875/Logo-design-for-Lukovo-Residence', image: G + 'lukovo.webp' },
-    { title: 'Strata Pharmaceuticals', category: 'grafika', year: '2025', note: cs ? 'Vizuální směr veletržních materiálů' : 'Visual direction for trade-show materials', url: B + '224265307/Strata-Pharmaceuticals', image: G + 'strata.webp' },
   ];
 }
 
@@ -98,7 +97,6 @@ function dtp(lang: 'cs' | 'en'): DtpItem[] {
     { src: D + 'racex-brozura', w: 1400, h: 933, title: 'RaceX', note: cs ? 'Brožura pro obce' : 'Brochure for municipalities', year: '2025' },
     { src: D + 'monicar', w: 1400, h: 988, title: 'Autoškola Monicar', note: cs ? 'Logo a polep vozu' : 'Logo and car wrap', year: '2025' },
     { src: D + 'chotebor', w: 1400, h: 767, title: 'Pivovar Chotěboř', note: cs ? 'Návrh etikety na plechovku' : 'Can label design', year: '2025' },
-    { src: D + 'akinu', w: 1400, h: 2320, title: 'Akinu', note: cs ? 'Návrh obalů pamlsků pro zvířata' : 'Pet treat packaging design', year: '2024' },
     { src: D + 'yomax', w: 1400, h: 627, title: 'Yomax', note: cs ? 'Plachta a piktogramy výroby' : 'Fence banner and production pictograms', year: '2024' },
     { src: D + 'justfreedive', w: 1400, h: 933, title: 'Just Free Dive', note: cs ? 'Merch a aplikace loga' : 'Merch and logo applications', year: '2025' },
     { src: D + 'vceliste', w: 1400, h: 1450, title: 'Včeliště', note: cs ? 'Obálka e-booku' : 'E-book cover', year: '2025' },

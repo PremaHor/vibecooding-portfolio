@@ -13,6 +13,10 @@ export type PeekItem = {
   year?: string;
   /** Volitelný odkaz na celý projekt (např. Behance). Otevře se jen na výslovné kliknutí. */
   url?: string;
+  /** Odstavce krátkého case study nad obrázky */
+  story?: string[];
+  /** Vlastní obrázky (jinak z BEHANCE_GALLERY podle názvu) */
+  gallery?: { src: string; w: number; h: number }[];
 };
 
 /**
@@ -25,7 +29,7 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
   const cs = lang === 'cs';
   const reduce = useReducedMotion();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const gallery = item ? BEHANCE_GALLERY[item.title] : undefined;
+  const gallery = item ? item.gallery ?? BEHANCE_GALLERY[item.title] : undefined;
 
   useEffect(() => {
     if (!item) return;
@@ -62,7 +66,7 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
           aria-modal="true"
           aria-label={item.title}
           data-lenis-prevent
-          className="fixed inset-0 z-[80] flex items-stretch justify-center bg-ink/80 p-2 sm:p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/80 p-2 sm:p-6 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -70,7 +74,7 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
           onClick={onClose}
         >
           <motion.div
-            className="flex w-full max-w-5xl flex-col overflow-hidden rounded-lg bg-paper shadow-2xl"
+            className="flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-lg bg-paper shadow-2xl"
             initial={reduce ? false : { y: 40, scale: 0.97 }}
             animate={{ y: 0, scale: 1 }}
             exit={reduce ? undefined : { y: 24, scale: 0.98 }}
@@ -96,7 +100,14 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
                 </button>
               </span>
             </header>
-            <div className="flex-1 overflow-y-auto overscroll-contain bg-paper-deep" data-lenis-prevent>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-paper-deep" data-lenis-prevent>
+              {item.story && (
+                <div className="mx-auto max-w-2xl space-y-4 px-5 py-8 sm:px-8 sm:py-10 text-ink/80 leading-relaxed">
+                  {item.story.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              )}
               {images.map((im, i) => (
                 <img
                   key={im.src}
