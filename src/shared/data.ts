@@ -41,6 +41,8 @@ export interface Project {
   galleryImages?: { src: string; alt: string }[];
   /** When true, gallery thumbnails are hidden on detail page and only lightbox is used (e.g. opened from hero). */
   hideGalleryPreviewGrid?: boolean;
+  /** Pás s ikonou aplikace a animací z přihlašovací obrazovky (zatím jen Konfigurátor Octanorm) */
+  appIntro?: { icon: string; name: string; caption: { cs: string; en: string } };
   /** YouTube video ID (embed), e.g. MC0M3jmvmBE from youtu.be/... */
   youtubeVideoId?: string;
   notionCaseStudyUrl?: string;
@@ -132,6 +134,14 @@ export const PROJECTS: Project[] = [
   {
     id: 10,
     slug: "octanorm-konfigurator",
+    appIntro: {
+      icon: "/images/projects/konfigurator-ikona.svg",
+      name: "Konfigurátor stánků",
+      caption: {
+        cs: "Ikona aplikace a animace z přihlašovací obrazovky: v rastru pavilonu se samy staví stánky, než se přihlásíte.",
+        en: "App icon and the login screen animation: booths build themselves on the hall grid while you sign in.",
+      },
+    },
     categories: ['ux', 'vyvoj'],
     title: "Konfigurátor stánků Octanorm",
     category: "Prototyp aplikace",
