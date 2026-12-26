@@ -107,6 +107,7 @@ export const PLAY_ITEMS: PlayItem[] = [
   { id: 'boo', type: 'image', x: -78, y: -728, w: 340, h: 266, rotate: 1.5, src: '/images/graphics/boo.webp', title: 'BOO', note: 'Identita festivalu', href: 'https://www.behance.net/gallery/225205895/-BOO-Visual-Identity-for-a-Film-Festival' },
   { id: 'akinu', type: 'image', x: -1300, y: 598, w: 240, h: 398, rotate: -3, src: '/images/dtp/akinu-700.webp', title: 'Akinu', note: 'Obaly pamlsků' },
   { id: 'chotebor', type: 'image', x: 1872, y: 221, w: 360, h: 198, rotate: -4, src: '/images/dtp/chotebor-700.webp', title: 'Pivovar Chotěboř', note: 'Etiketa na plechovku' },
+  { id: 'strata', type: 'image', x: 420, y: 980, w: 520, h: 234, rotate: -1.5, src: '/images/behance/strata/01.webp', title: 'Strata Pharmaceuticals', note: 'Moodboard veletržních materiálů', href: 'https://www.behance.net/gallery/224265307/Strata-Pharmaceuticals' },
   { id: 'logofolio', type: 'image', x: 1196, y: -806, w: 320, h: 250, rotate: 3, src: '/images/graphics/logofolio.webp', title: 'Logofolio', note: 'Loga a značky' },
   {
     id: 'doodles',
