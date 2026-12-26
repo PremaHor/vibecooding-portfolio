@@ -30,7 +30,7 @@ export default function Scene3D({ hint, resetLabel, title }: { hint: string; res
     <div className="absolute inset-0">
       <div ref={host} className="absolute inset-0 cursor-grab active:cursor-grabbing" role="img" aria-label={title} />
       {!ready && !failed && (
-        <div className="absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">
+        <div className="absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70">
           3D…
         </div>
       )}

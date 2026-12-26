@@ -47,7 +47,7 @@ export function VisualCard({ item, labels }: { key?: React.Key; item: VisualItem
       </div>
       <figcaption className="mt-4">
         <p className="font-display text-2xl">{item.title}</p>
-        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">{item.note}</p>
+        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70">{item.note}</p>
       </figcaption>
     </figure>
   );

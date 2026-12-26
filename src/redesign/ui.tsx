@@ -76,16 +76,20 @@ export function FadeUp({
   delay = 0,
   className,
   y = 32,
+  as = 'div',
 }: {
   key?: React.Key;
+  /** Element obalu; `li` pro položky seznamu (přístupnost) */
+  as?: 'div' | 'li';
   children: React.ReactNode;
   delay?: number;
   className?: string;
   y?: number;
 }) {
   const reduce = useReducedMotion();
+  const Tag = as === 'li' ? motion.li : motion.div;
   return (
-    <motion.div
+    <Tag
       className={className}
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -93,7 +97,7 @@ export function FadeUp({
       transition={{ duration: 0.9, ease: EASE, delay }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 

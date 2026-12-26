@@ -40,7 +40,7 @@ export function SiteFooter() {
       >
         Přemysl <span className="text-clay">Horák</span>
       </p>
-      <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
+      <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/70">
         © {new Date().getFullYear()} Přemysl Horák · {c.rights}
       </p>
     </footer>

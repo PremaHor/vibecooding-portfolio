@@ -175,7 +175,7 @@ export default function WorkPage() {
                   </div>
                   <div className="mt-4 flex items-baseline justify-between gap-3">
                     <span className="font-display text-2xl leading-tight group-hover:text-clay transition-colors">{catLabel(t.f)}</span>
-                    <span className="font-mono text-xs text-ink/60">{counts[t.f]}</span>
+                    <span className="font-mono text-xs text-ink/70">{counts[t.f]}</span>
                   </div>
                   <p className="mt-1 text-sm text-ink/65">{t.note}</p>
                 </button>
@@ -232,7 +232,7 @@ export default function WorkPage() {
                         <span className="font-display text-xl sm:text-2xl leading-tight">{d.title}</span>
                         <span className="block text-sm text-ink/65">{d.note}</span>
                       </span>
-                      <span className="font-mono text-xs text-ink/60">{d.year}</span>
+                      <span className="font-mono text-xs text-ink/70">{d.year}</span>
                     </figcaption>
                   </figure>
                 </FadeUp>
@@ -279,7 +279,7 @@ export default function WorkPage() {
                   <figcaption className="mt-4 grid gap-3 sm:grid-cols-12 sm:items-baseline">
                     <span className="sm:col-span-5 font-display text-2xl sm:text-3xl leading-tight">{v.title}</span>
                     <span className="sm:col-span-5 text-ink/70">{v.note}</span>
-                    <span className="sm:col-span-2 flex items-center justify-end gap-4 font-mono text-xs text-ink/60">
+                    <span className="sm:col-span-2 flex items-center justify-end gap-4 font-mono text-xs text-ink/70">
                       {v.year}
                       {v.link && (
                         <Link to={v.link} className="group inline-flex items-center gap-1 uppercase tracking-[0.12em] text-ink">
@@ -335,7 +335,7 @@ export default function WorkPage() {
                 </FadeUp>
               ))}
             </div>
-            <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60 flex flex-wrap gap-x-6 gap-y-2">
+            <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70 flex flex-wrap gap-x-6 gap-y-2">
               <span>{c.seriesLabel}:</span>
               {Object.values(PHOTO_SERIES).map((se) => (
                 <a key={se.url} href={se.url} target="_blank" rel="noopener noreferrer" className="link-line pb-0.5 text-ink">
