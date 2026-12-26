@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link, useLocation, useRouter } from '../router';
 import { NOTES_COPY } from './notes';
@@ -35,6 +35,20 @@ export function SiteNav() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Výška viditelné lišty pro přilepené prvky stránky (např. filtr na stránce Práce),
+  // ať se pod lištou neschovávají: var(--nav-offset) je 0 px, když je lišta schovaná.
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    const update = () => {
+      const h = headerRef.current?.offsetHeight ?? 0;
+      root.style.setProperty('--nav-offset', hidden && !open ? '0px' : `${h}px`);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [hidden, open]);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -72,6 +86,7 @@ export function SiteNav() {
         {lang === 'cs' ? 'Přeskočit na obsah' : 'Skip to content'}
       </a>
       <header
+        ref={headerRef}
         className={`fixed inset-x-0 top-0 z-50 mix-blend-difference text-paper transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           hidden && !open ? '-translate-y-full' : 'translate-y-0'
         }`}

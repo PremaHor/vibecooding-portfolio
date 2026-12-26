@@ -1,6 +1,8 @@
 export interface Project {
   id: number;
   slug: string;
+  /** Jen v Playgroundu: detail projektu existuje, ale v ukázkách práce (Práce, úvod, „Další projekt“) se neukazuje. */
+  playgroundOnly?: boolean;
   title: string;
   category: string;
   description: string;
@@ -172,6 +174,7 @@ export const PROJECTS: Project[] = [
   {
     id: 3,
     slug: "kviz-pwa",
+    playgroundOnly: true,
     categories: ['vyvoj'],
     title: "Kvíz PWA",
     category: "PWA",
@@ -218,6 +221,7 @@ export const PROJECTS: Project[] = [
   {
     id: 5,
     slug: "decision-balance",
+    playgroundOnly: true,
     categories: ['ux', 'vyvoj'],
     title: "Decision Balance",
     category: "Koncept",
@@ -236,6 +240,7 @@ export const PROJECTS: Project[] = [
   {
     id: 6,
     slug: "arboris",
+    playgroundOnly: true,
     categories: ['grafika', 'vyvoj'],
     title: "Arboris",
     category: "Ukázkový web",
@@ -267,6 +272,7 @@ export const PROJECTS: Project[] = [
   {
     id: 7,
     slug: "trhnisi",
+    playgroundOnly: true,
     categories: ['ux', 'vyvoj'],
     title: "TrhniSi",
     category: "Směnný marketplace",
@@ -301,6 +307,7 @@ export const PROJECTS: Project[] = [
   {
     id: 8,
     slug: "brand-identity-playground",
+    playgroundOnly: true,
     categories: ['grafika', 'vyvoj'],
     title: "Brand Identity Studio",
     category: "Koncept prototypu",
@@ -320,3 +327,6 @@ export const PROJECTS: Project[] = [
     role: "Produkt, branding, UI systém",
   },
 ];
+
+/** Projekty v ukázkách práce (bez těch, které jsou jen v Playgroundu). */
+export const SHOWCASE_PROJECTS: Project[] = PROJECTS.filter((p) => !p.playgroundOnly);
