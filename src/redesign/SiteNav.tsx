@@ -142,7 +142,7 @@ export function SiteNav() {
                 </li>
               ))}
             </ul>
-            <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/50">horakpremysl85@gmail.com</p>
+            <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70">horakpremysl85@gmail.com</p>
           </motion.div>
         )}
       </AnimatePresence>

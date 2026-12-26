@@ -14,7 +14,7 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 const fieldCls =
   'peer w-full bg-transparent border-0 border-b border-paper/30 rounded-none px-0 pt-7 pb-3 text-lg sm:text-xl text-paper placeholder-transparent focus:outline-none focus:border-clay transition-colors';
 const labelCls =
-  'pointer-events-none absolute left-0 top-1 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/55 transition-colors peer-focus:text-clay';
+  'pointer-events-none absolute left-0 top-1 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70 transition-colors peer-focus:text-clay';
 
 export function ContactSection() {
   const { lang } = useLanguage();
@@ -59,7 +59,7 @@ export function ContactSection() {
           </h2>
           <p className="mt-8 text-lg text-paper/75 max-w-md leading-relaxed">{c.intro}</p>
           <div className="mt-12">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/50 mb-3">{c.direct}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70 mb-3">{c.direct}</p>
             <a href={`mailto:${EMAIL}`} className="font-display text-2xl sm:text-4xl link-line pb-1 break-all">
               {EMAIL}
             </a>
@@ -106,7 +106,7 @@ export function ContactSection() {
                 <input type="text" name="_gotcha" autoComplete="off" tabIndex={-1} className="hidden" aria-hidden />
 
                 <fieldset>
-                  <legend className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/55 mb-4">{f.topic}</legend>
+                  <legend className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70 mb-4">{f.topic}</legend>
                   <div className="flex flex-wrap gap-2">
                     {f.topics.map((t) => (
                       <label
