@@ -4,6 +4,7 @@ import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { SiteNav } from './redesign/SiteNav';
 import { SiteFooter } from './redesign/SiteFooter';
 import { Intro } from './redesign/Intro';
+import { Cursor } from './redesign/Cursor';
 import Home from './redesign/Home';
 
 const LazyProjectPage = lazy(() => import('./components/ProjectPage').then((m) => ({ default: m.ProjectPage })));
@@ -78,6 +79,7 @@ export default function App() {
       </div>
       <SiteFooter />
       <CookieConsentBanner />
+      <Cursor />
     </div>
   );
 }
