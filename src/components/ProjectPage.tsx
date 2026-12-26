@@ -1,6 +1,7 @@
-import React, { use, useState, useEffect } from 'react';
+import React, { use, useState, useEffect, useRef } from 'react';
 import { useParams, Link } from '../router';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform, useReducedMotion } from 'motion/react';
+import { Magnetic, useDesktopMotion } from '../redesign/ui';
 import { ArrowLeft, ArrowRight, ExternalLink, X } from 'lucide-react';
 import { fixCzechTypography, fixDashes } from '../utils/czechTypography';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -167,6 +168,19 @@ export const ProjectPage = () => {
   const nextTr = t.projects[nextProject.slug as keyof typeof t.projects];
   const nextDisplayTitle = projectLocaleField(lang, nextTr, 'title', nextProject);
 
+  // Pohyb na detailu (paralax jen na počítači s myší, vše vypnuté při „omezit pohyb“)
+  const desktop = useDesktopMotion();
+  const reduce = useReducedMotion();
+  const { scrollYProgress: pageProgress } = useScroll();
+  const progress = useSpring(pageProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ['start end', 'end start'] });
+  const heroY = useTransform(heroProgress, [0, 1], desktop ? ['-6%', '6%'] : ['0%', '0%']);
+  const nextRef = useRef<HTMLAnchorElement>(null);
+  const { scrollYProgress: nextProgress } = useScroll({ target: nextRef, offset: ['start end', 'end start'] });
+  const nextY = useTransform(nextProgress, [0, 1], desktop ? ['-12%', '12%'] : ['0%', '0%']);
+  const zoomLabel = lang === 'cs' ? 'Zvětšit' : 'Zoom';
+
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 
   useEffect(() => {
@@ -242,6 +256,13 @@ export const ProjectPage = () => {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }} className="min-h-screen bg-paper text-ink">
+      {!reduce && (
+        <motion.div
+          aria-hidden
+          className="fixed left-0 right-0 top-0 z-[60] h-[3px] origin-left bg-[var(--color-vibe-orange)]"
+          style={{ scaleX: progress }}
+        />
+      )}
       <div className="pt-nav-safe pb-0">
         <section className="px-4 sm:px-6 md:px-8 lg:px-12 mb-20 sm:mb-24 md:mb-32">
           <div className="max-w-7xl mx-auto">
@@ -250,9 +271,21 @@ export const ProjectPage = () => {
                 {lang === 'cs' ? fixCzechTypography(tr?.category ?? project.category) : fixDashes(tr?.category ?? project.category ?? '')} / {project.year}
               </motion.span>
             </div>
-            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }} className="font-display text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.08] mb-4 sm:mb-6">
-              {lang === 'cs' ? fixCzechTypography(displayTitle) : fixDashes(displayTitle)}
-            </motion.h1>
+            <h1 className="font-display text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.08] mb-4 sm:mb-6">
+              {(lang === 'cs' ? fixCzechTypography(displayTitle) : fixDashes(displayTitle)).split(' ').map((w, i, arr) => (
+                <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+                  <motion.span
+                    className="inline-block"
+                    initial={reduce ? false : { y: '105%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 + i * 0.07 }}
+                  >
+                    {w}
+                  </motion.span>
+                  {i < arr.length - 1 ? '\u00a0' : ''}
+                </span>
+              ))}
+            </h1>
             {tr && 'subtitle' in tr && tr.subtitle ? (
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-base sm:text-lg text-ink/70 font-light max-w-2xl mb-12 sm:mb-20">
                 {lang === 'cs' ? fixCzechTypography(tr.subtitle as string) : fixDashes(tr.subtitle as string)}
@@ -306,6 +339,8 @@ export const ProjectPage = () => {
                   ? `w-full rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-ink/5 shadow-2xl flex justify-center items-start ${hasGallery ? 'cursor-zoom-in' : ''}`
                   : `aspect-[16/9] w-full rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-ink/5 shadow-2xl ${hasGallery ? 'cursor-zoom-in' : ''}`
               }
+              ref={heroRef}
+              data-cursor={hasGallery ? zoomLabel : undefined}
               onClick={hasGallery ? () => setLightboxIndex(0) : undefined}
               role={hasGallery ? 'button' : undefined}
               tabIndex={hasGallery ? 0 : undefined}
@@ -321,7 +356,8 @@ export const ProjectPage = () => {
               }
               aria-label={hasGallery ? (lang === 'cs' ? 'Otevřít galerii obrázků' : 'Open image gallery') : undefined}
             >
-              <img
+              <motion.img
+                style={!compactDetailPreview && !project.detailImage ? { y: heroY, scale: desktop ? 1.12 : 1 } : undefined}
                 src={project.detailImage ?? project.image}
                 srcSet={getProjectImageSrcSet(
                   project,
@@ -399,7 +435,7 @@ export const ProjectPage = () => {
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }} className="mt-12 sm:mt-16 md:mt-20">
                 <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-8">
                   {project.galleryImages.map((img, idx) => (
-                    <motion.button key={`${img.src}-${idx}`} type="button" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }} onClick={() => setLightboxIndex(idx)} className="overflow-hidden rounded-xl sm:rounded-2xl text-left w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-vibe-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-vibe-black)]" aria-label={lang === 'cs' ? `Zvětšit obrázek ${idx + 1}` : `Enlarge image ${idx + 1}`}>
+                    <motion.button key={`${img.src}-${idx}`} type="button" data-cursor={zoomLabel} initial={reduce ? false : { opacity: 0, y: 40, clipPath: 'inset(10% 6% 10% 6% round 16px)' }} whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 16px)' }} viewport={{ once: true, margin: '0px 0px -10% 0px' }} transition={{ duration: 1, delay: (idx % 2) * 0.12, ease: [0.16, 1, 0.3, 1] }} onClick={() => setLightboxIndex(idx)} className="overflow-hidden rounded-xl sm:rounded-2xl text-left w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-vibe-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-vibe-black)]" aria-label={lang === 'cs' ? `Zvětšit obrázek ${idx + 1}` : `Enlarge image ${idx + 1}`}>
                       <img src={img.src} srcSet={getImageSrcSet(img.src)} sizes={idx === 0 ? '(max-width: 768px) 100vw, 1200px' : '(max-width: 768px) 50vw, 600px'} alt={img.alt} width={1200} height={800} loading="lazy" decoding="async" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
                     </motion.button>
                   ))}
@@ -531,8 +567,8 @@ export const ProjectPage = () => {
           </div>
         </section>
 
-        <Link to={`/project/${nextProject.slug}`} className="group block relative py-24 sm:py-32 md:py-40 px-4 sm:px-6 md:px-8 lg:px-12 bg-ink text-paper overflow-hidden">
-          <div className="absolute inset-0 z-0">
+        <Link ref={nextRef} data-cursor={lang === 'cs' ? 'Další' : 'Next'} to={`/project/${nextProject.slug}`} className="group block relative py-24 sm:py-32 md:py-40 px-4 sm:px-6 md:px-8 lg:px-12 bg-ink text-paper overflow-hidden">
+          <motion.div className="absolute -inset-y-[14%] inset-x-0 z-0" style={{ y: nextY }}>
             <img
               src={nextProject.thumbImage ?? nextProject.image}
               srcSet={getProjectImageSrcSet(
@@ -557,16 +593,18 @@ export const ProjectPage = () => {
               }`}
               aria-hidden
             />
-          </div>
+          </motion.div>
           <div className="absolute inset-0 z-[1] bg-[var(--color-vibe-orange)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[0.16, 1, 0.3, 1]" />
           <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
             <span className="text-[10px] font-bold uppercase tracking-[0.35em] mb-6 text-paper/60 group-hover:text-paper/70 transition-all">{lang === 'cs' ? fixCzechTypography(t.project.nextProject) : fixDashes(t.project.nextProject)}</span>
             <h2 className="font-display text-[clamp(1.75rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] mb-10 sm:mb-14 group-hover:text-paper transition-colors">
               {lang === 'cs' ? fixCzechTypography(nextDisplayTitle) : fixDashes(nextDisplayTitle)}
             </h2>
+            <Magnetic strength={0.4}>
             <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full border border-black/10 flex items-center justify-center group-hover:border-black/20 group-hover:scale-110 transition-all duration-500">
               <ArrowRight className="w-8 h-8 sm:w-10 sm:h-10 text-paper group-hover:text-paper transition-colors" />
             </div>
+            </Magnetic>
           </div>
         </Link>
       </div>

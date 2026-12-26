@@ -11,6 +11,7 @@ const LazyProjectPage = lazy(() => import('./components/ProjectPage').then((m) =
 const PrivacyPage = lazy(() => import('./components/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 const WorkPage = lazy(() => import('./redesign/WorkPage'));
 const AboutPage = lazy(() => import('./redesign/AboutPage'));
+const PlaygroundPage = lazy(() => import('./redesign/PlaygroundPage'));
 const NotesPage = lazy(() => import('./redesign/NotesPage').then((m) => ({ default: m.NotesPage })));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
@@ -72,12 +73,13 @@ export default function App() {
             {match.name === 'privacy' && <PrivacyPage />}
             {match.name === 'work' && <WorkPage />}
               {match.name === 'about' && <AboutPage />}
+            {match.name === 'playground' && <PlaygroundPage />}
             {(match.name === 'notes' || match.name === 'note') && <NotesPage />}
             {match.name === 'notfound' && <NotFoundPage />}
           </Suspense>
         </main>
       </div>
-      <SiteFooter />
+      {match.name !== 'playground' && <SiteFooter />}
       <CookieConsentBanner />
       <Cursor />
     </div>
