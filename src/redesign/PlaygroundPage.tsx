@@ -189,8 +189,8 @@ export default function PlaygroundPage() {
     if (dragged.current) return;
     if ('to' in it && it.to) navigate(it.to);
     // odkaz ven (Behance) se neotevře hned: nejdřív náhled na webu, odkaz je v něm
-    else if ('href' in it && it.href && it.type === 'image')
-      setPeek({ title: it.title, image: it.src, meta: it.note, url: it.href });
+    else if (it.type === 'image' && (it.href || it.story))
+      setPeek({ title: it.title, image: it.src, meta: it.note, url: it.href, story: it.story?.[lang], gallery: it.gallery });
   };
   const [peek, setPeek] = useState<PeekItem | null>(null);
   const closePeek = useCallback(() => setPeek(null), []);
@@ -291,7 +291,7 @@ function Item({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  const clickable = ('to' in item && !!item.to) || ('href' in item && !!item.href);
+  const clickable = ('to' in item && !!item.to) || ('href' in item && !!item.href) || ('story' in item && !!item.story);
   const rot = item.rotate ?? 0;
 
   const wrap = {
@@ -337,14 +337,28 @@ function Item({
           clickable ? 'cursor-pointer' : ''
         }`}
         style={{ rotate: `${rot}deg` }}
-        data-cursor={clickable ? openLabel : undefined}
+        // u karty s hover obrázkem (mrknutí) velký kurzor nepoužít, zakryl by ho
+        data-cursor={clickable && !('hoverSrc' in item && item.hoverSrc) ? openLabel : undefined}
         onClick={clickable ? onOpen : item.type === 'video' ? () => !wasDrag() && toggleVideo(!playing) : undefined}
         onPointerEnter={item.type === 'video' ? (e) => e.pointerType === 'mouse' && toggleVideo(true) : undefined}
         onPointerLeave={item.type === 'video' ? (e) => e.pointerType === 'mouse' && toggleVideo(false) : undefined}
       >
         <div className="relative overflow-hidden bg-paper-deep" style={{ aspectRatio: `${item.w} / ${item.h}` }}>
           {item.type === 'image' ? (
-            <img src={item.src} alt={item.title} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />
+            <>
+              <img src={item.src} alt={item.title} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />
+              {item.hoverSrc && (
+                <img
+                  src={item.hoverSrc}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-75 group-hover:opacity-100"
+                />
+              )}
+            </>
           ) : (
             <>
               <video

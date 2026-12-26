@@ -13,6 +13,10 @@ export type PeekItem = {
   year?: string;
   /** Volitelný odkaz na celý projekt (např. Behance). Otevře se jen na výslovné kliknutí. */
   url?: string;
+  /** Odstavce krátkého case study nad obrázky */
+  story?: string[];
+  /** Vlastní obrázky (jinak z BEHANCE_GALLERY podle názvu) */
+  gallery?: { src: string; w: number; h: number }[];
 };
 
 /**
@@ -25,7 +29,7 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
   const cs = lang === 'cs';
   const reduce = useReducedMotion();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const gallery = item ? BEHANCE_GALLERY[item.title] : undefined;
+  const gallery = item ? item.gallery ?? BEHANCE_GALLERY[item.title] : undefined;
 
   useEffect(() => {
     if (!item) return;
@@ -97,6 +101,13 @@ export function ProjectPeek({ item, onClose }: { item: PeekItem | null; onClose:
               </span>
             </header>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-paper-deep" data-lenis-prevent>
+              {item.story && (
+                <div className="mx-auto max-w-2xl space-y-4 px-5 py-8 sm:px-8 sm:py-10 text-ink/80 leading-relaxed">
+                  {item.story.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              )}
               {images.map((im, i) => (
                 <img
                   key={im.src}

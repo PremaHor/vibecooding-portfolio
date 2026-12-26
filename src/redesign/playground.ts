@@ -28,6 +28,11 @@ export type PlayItem =
       note?: string;
       to?: string;
       href?: string;
+      /** obrázek, který se ukáže po najetí myší (např. mrknutí) */
+      hoverSrc?: string;
+      /** krátké case study: po kliknutí se otevře v náhledu s obrázky z gallery */
+      story?: { cs: string[]; en: string[] };
+      gallery?: { src: string; w: number; h: number }[];
     }
   | {
       id: string;
@@ -108,6 +113,34 @@ export const PLAY_ITEMS: PlayItem[] = [
   { id: 'akinu', type: 'image', x: -1300, y: 598, w: 240, h: 398, rotate: -3, src: '/images/dtp/akinu-700.webp', title: 'Akinu', note: 'Obaly pamlsků' },
   { id: 'chotebor', type: 'image', x: 1872, y: 221, w: 360, h: 198, rotate: -4, src: '/images/dtp/chotebor-700.webp', title: 'Pivovar Chotěboř', note: 'Etiketa na plechovku' },
   { id: 'strata', type: 'image', x: 420, y: 980, w: 520, h: 234, rotate: -1.5, src: '/images/behance/strata/01.webp', title: 'Strata Pharmaceuticals', note: 'Moodboard veletržních materiálů', href: 'https://www.behance.net/gallery/224265307/Strata-Pharmaceuticals' },
+  {
+    id: 'wink',
+    type: 'image',
+    x: 170,
+    y: -380,
+    w: 300,
+    h: 257,
+    rotate: -2,
+    src: '/images/playground/wink-open.webp',
+    hoverSrc: '/images/playground/wink-closed.webp',
+    title: 'Mrknutí',
+    note: 'AI úprava portrétu · case study',
+    story: {
+      cs: [
+        'Portrét na úvodu webu byl statický a chtěl jsem, aby web na návštěvníka trochu mrkl. Doslova.',
+        'Mrkající verzi jsem nechal vygenerovat v DaVinci AI z původní fotky. Celý AI obrázek ale nešel použít: pozadí bylo jiné a obličej se v detailech lišil od originálu.',
+        'Z AI výstupu jsem proto vzal jen oblast kolem levého oka a vložil ji do původní fotky přes měkkou eliptickou masku. Zbytek obličeje zůstal beze změny, takže přechod mezi snímky není poznat.',
+        'Na webu se druhý snímek (asi 30 kB) stáhne až po načtení stránky. Portrét poprvé mrkne po úvodní animaci a pak zhruba každých 7–11 sekund, jen když je záložka vidět. Kdo má v systému zapnuté omezení pohybu, mrknutí neuvidí.',
+      ],
+      en: [
+        'The portrait on the home page was static and I wanted the site to give visitors a little wink. Literally.',
+        'I generated a winking version from the original photo in DaVinci AI. The full AI image was not usable: the background changed and the face differed from the original in details.',
+        'So I took only the area around the left eye from the AI output and blended it into the original photo with a soft elliptical mask. The rest of the face stayed untouched, so the switch between frames is invisible.',
+        'On the site the second frame (about 30 kB) downloads only after the page has loaded. The portrait winks first after the intro animation and then roughly every 7–11 seconds, only while the tab is visible. Visitors with reduced motion turned on do not see it.',
+      ],
+    },
+    gallery: [{ src: '/images/playground/wink-srovnani.webp', w: 1416, h: 600 }],
+  },
   { id: 'logofolio', type: 'image', x: 1196, y: -806, w: 320, h: 250, rotate: 3, src: '/images/graphics/logofolio.webp', title: 'Logofolio', note: 'Loga a značky' },
   {
     id: 'doodles',
