@@ -114,7 +114,7 @@ export function ImagePlaceholder({
   const { lang } = useLanguage();
   return (
     <div
-      className={`${dark ? 'ph-image--dark text-paper/60' : 'ph-image text-ink/50'} relative flex items-end p-4 ${className}`}
+      className={`${dark ? 'ph-image--dark text-paper/60' : 'ph-image text-ink/70'} relative flex items-end p-4 ${className}`}
       role="img"
       aria-label={label}
     >

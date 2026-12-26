@@ -36,7 +36,7 @@ export function PrivacyPage() {
           <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-ink mb-2">
             {lang === 'cs' ? fixCzechTypography(tr.title) : fixDashes(tr.title)}
           </h1>
-          <p className="text-ink/50 text-xs sm:text-sm mb-10">
+          <p className="text-ink/70 text-xs sm:text-sm mb-10">
             {lang === 'cs' ? fixCzechTypography(tr.lastUpdated) : fixDashes(tr.lastUpdated)}
           </p>
 
@@ -121,7 +121,7 @@ export function PrivacyPage() {
           </section>
         </motion.article>
 
-        <footer className="mt-20 pt-10 border-t border-ink/10 text-center text-ink/50 text-xs">
+        <footer className="mt-20 pt-10 border-t border-ink/10 text-center text-ink/70 text-xs">
           <Link to="/" className="hover:text-ink/70 transition-colors">
             {lang === 'cs' ? fixCzechTypography('← Zpět na portfolio') : fixDashes('← Back to portfolio')}
           </Link>

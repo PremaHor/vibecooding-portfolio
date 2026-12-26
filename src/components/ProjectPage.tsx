@@ -48,7 +48,7 @@ interface StructuredExtended extends StructuredBase {
 }
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-ink/50 mb-3 sm:mb-4">{children}</h3>
+  <h3 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-ink/70 mb-3 sm:mb-4">{children}</h3>
 );
 
 const SectionParagraph = ({ text, lang }: { key?: React.Key; text: string; lang: 'cs' | 'en' }) => (
@@ -133,7 +133,7 @@ const ProjectStructuredContent = ({ tr, lang }: { tr: StructuredBase; lang: 'cs'
                 return (
                   <div key={i} className="text-center p-4 sm:p-6 rounded-xl bg-ink/[0.03] border border-ink/5">
                     <p className="text-lg sm:text-2xl md:text-3xl font-bold text-ink/95 mb-1">{t_(value, lang)}</p>
-                    {label && <p className="text-xs sm:text-sm text-ink/50 font-light">{t_(label, lang)}</p>}
+                    {label && <p className="text-xs sm:text-sm text-ink/70 font-light">{t_(label, lang)}</p>}
                   </div>
                 );
               })}
@@ -254,7 +254,7 @@ export const ProjectPage = () => {
               {lang === 'cs' ? fixCzechTypography(displayTitle) : fixDashes(displayTitle)}
             </motion.h1>
             {tr && 'subtitle' in tr && tr.subtitle ? (
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-base sm:text-lg text-ink/50 font-light max-w-2xl mb-12 sm:mb-20">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-base sm:text-lg text-ink/70 font-light max-w-2xl mb-12 sm:mb-20">
                 {lang === 'cs' ? fixCzechTypography(tr.subtitle as string) : fixDashes(tr.subtitle as string)}
                 {'subtitleLine2' in tr && tr.subtitleLine2 && (<><br className="hidden md:block" /><span className="md:hidden"> </span>{lang === 'cs' ? fixCzechTypography(tr.subtitleLine2 as string) : fixDashes(tr.subtitleLine2 as string)}</> )}
               </motion.p>
@@ -355,7 +355,7 @@ export const ProjectPage = () => {
 
             {project.youtubeVideoId && (
               <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }} className="mt-12 sm:mt-16 md:mt-20">
-                <h2 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-ink/50 mb-4 sm:mb-5">
+                <h2 className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] font-bold text-ink/70 mb-4 sm:mb-5">
                   {lang === 'cs' ? fixCzechTypography(t.project.videoUserFlow) : fixDashes(t.project.videoUserFlow)}
                 </h2>
                 <div className="aspect-video w-full rounded-2xl sm:rounded-[2rem] overflow-hidden bg-paper border border-ink/10 shadow-2xl">
@@ -461,18 +461,18 @@ export const ProjectPage = () => {
               )}
               <div className="grid grid-cols-2 gap-10 sm:gap-14 md:gap-20 border-t border-ink/5 pt-14 sm:pt-20">
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.client) : fixDashes(t.project.client)}</h4>
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/70 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.client) : fixDashes(t.project.client)}</h4>
                   <p className="text-lg sm:text-xl md:text-2xl font-display">{lang === 'cs' ? fixCzechTypography(displayClient) : fixDashes(displayClient)}</p>
                 </div>
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.role) : fixDashes(t.project.role)}</h4>
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/70 mb-3 sm:mb-4">{lang === 'cs' ? fixCzechTypography(t.project.role) : fixDashes(t.project.role)}</h4>
                   <p className="text-lg sm:text-xl md:text-2xl font-display">{lang === 'cs' ? fixCzechTypography(displayRole) : fixDashes(displayRole)}</p>
                 </div>
               </div>
             </div>
             <div className="space-y-8 sm:space-y-12">
               <div>
-                <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.tech) : fixDashes(t.project.tech)}</h4>
+                <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/70 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.tech) : fixDashes(t.project.tech)}</h4>
                 {tr && 'techNote' in tr && tr.techNote && (
                   <p className="text-xs sm:text-sm text-ink/70 leading-relaxed mb-4 font-light">
                     {lang === 'cs' ? fixCzechTypography(tr.techNote as string) : fixDashes(tr.techNote as string)}
@@ -487,7 +487,7 @@ export const ProjectPage = () => {
               {((project.websiteUrls && project.websiteUrls.length > 0) ||
                 (project.notionCaseStudyUrl && tr && 'notionCaseStudyLabel' in tr && tr.notionCaseStudyLabel)) && (
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.relatedLinks) : fixDashes(t.project.relatedLinks)}</h4>
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/70 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.relatedLinks) : fixDashes(t.project.relatedLinks)}</h4>
                   <div className="flex flex-wrap gap-3">
                     {project.websiteUrls?.map((link) => {
                       const label = t.project.websiteLinkLabels[link.labelKey];
@@ -516,7 +516,7 @@ export const ProjectPage = () => {
               )}
               {tr && 'prototypeOnRequest' in tr && tr.prototypeOnRequest && (
                 <div>
-                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/50 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.prototype) : fixDashes(t.project.prototype)}</h4>
+                  <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.5em] font-bold text-ink/70 mb-4 sm:mb-6">{lang === 'cs' ? fixCzechTypography(t.project.prototype) : fixDashes(t.project.prototype)}</h4>
                   <p className="text-sm text-ink/75 leading-relaxed font-light">
                     {lang === 'cs' ? fixCzechTypography(tr.prototypeOnRequest as string) : fixDashes(tr.prototypeOnRequest as string)}
                   </p>
