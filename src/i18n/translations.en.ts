@@ -290,7 +290,7 @@ const en = {
         },
       },
       adcalc: {
-        category: 'Internal tool',
+        category: 'Custom CRM, sold to a client',
         client: 'REKLY',
         role: 'Product logic, UI/UX, frontend, Firebase, PDF',
         videoEmbedTitle: 'AdCalc: app walkthrough (YouTube)',
@@ -298,7 +298,7 @@ const en = {
           'Estimating, a shared price list, and a client directory in one place, including who should be contacted again.',
         subtitleLine2: '',
         description:
-          'An internal tool for **REKLY**: fast line item quoting from a shared catalogue, **jobs across their full lifecycle**, from a nonbinding estimate to approved production, plus a finished job archive and **PDFs ready for customers**. The **client directory** links contacts to saved work and surfaces **priorities** so the team sees who to contact again, without living in scattered spreadsheets.',
+          'A custom CRM and quoting tool that the ad production company **REKLY** bought: fast line item quoting from a shared catalogue, **jobs across their full lifecycle**, from a nonbinding estimate to approved production, plus a finished job archive and **PDFs ready for customers**. The **client directory** links contacts to saved work and surfaces **priorities** so the team sees who to contact again, without living in scattered spreadsheets.',
         fullDescription:
           'AdCalc brings ad production pricing, **one source of truth for jobs**, a **directory that highlights priorities**, and on brand customer PDFs together, in a UI that still works on a phone in the field.',
         quote:
