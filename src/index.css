@@ -181,13 +181,39 @@
   top: 1rem;
 }
 
+/* Zvýraznění klíčové věty v úvodu: tah barvy clay se dokreslí zleva doprava */
+.hl-draw {
+  background-image: linear-gradient(color-mix(in srgb, var(--color-clay) 28%, transparent), color-mix(in srgb, var(--color-clay) 28%, transparent));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0% 0.55em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: hl-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes hl-draw {
+  to {
+    background-size: 100% 0.55em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
+  }
+  .hl-draw {
+    animation: none;
+    background-size: 100% 0.55em;
   }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Vlastní kurzor (Cursor.tsx): nad kartami prací se nativní kurzor schová */
+.has-cursor [data-cursor],
+.has-cursor [data-cursor] * {
+  cursor: none;
 }

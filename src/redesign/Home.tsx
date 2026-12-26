@@ -15,7 +15,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { PROJECTS, getProjectImageSrcSet, type Project } from '../shared/data';
 import { NOTES, NOTES_COPY, formatNoteDate } from './notes';
 import { SITE_CONTENT, PHOTO_SERIES, stripPlaceholder, type CategoryId } from './content';
-import { EASE, FadeUp, ImagePlaceholder, Label, MaskLines, Txt } from './ui';
+import { EASE, FadeUp, HighlightTxt, ImagePlaceholder, Label, Magnetic, MaskLines, Txt, useDesktopMotion } from './ui';
 import { ContactSection } from './Contact';
 import { WorkCard } from './WorkCard';
 
@@ -50,6 +50,37 @@ function Hero() {
   const nameY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-12%']);
   const d = introDelay();
 
+  // Jemná reakce na myš (jen počítač): jméno a portrét se posunou proti sobě o pár px.
+  const desktop = useDesktopMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 20, mass: 0.6 });
+  const sy = useSpring(my, { stiffness: 60, damping: 20, mass: 0.6 });
+  const nameX = useTransform(sx, (v) => v * -14);
+  const portraitX = useTransform(sx, (v) => v * 22);
+  const portraitShiftY = useTransform(sy, (v) => v * 14);
+  useEffect(() => {
+    if (!desktop) {
+      mx.set(0);
+      my.set(0);
+      return;
+    }
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        mx.set(e.clientX / window.innerWidth - 0.5);
+        my.set(e.clientY / window.innerHeight - 0.5);
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [desktop, mx, my]);
+
   return (
     <section ref={ref} id="top" className={`relative min-h-[100svh] flex flex-col ${PAD} pt-24 sm:pt-28 pb-6 sm:pb-8 overflow-hidden`}>
       <motion.div
@@ -67,7 +98,7 @@ function Hero() {
       </motion.div>
 
       <div className="relative flex-1 flex flex-col justify-center py-10 sm:py-6">
-        <motion.h1 style={{ y: nameY }} className="relative z-10 font-display leading-[0.86] text-[clamp(4.2rem,19vw,19rem)]">
+        <motion.h1 style={{ y: nameY, x: nameX }} className="relative z-10 font-display leading-[0.86] text-[clamp(4.2rem,19vw,19rem)]">
           <MaskLines
             immediate
             delay={d}
@@ -87,6 +118,7 @@ function Hero() {
           initial={reduce ? false : { clipPath: 'inset(100% 0 0 0)' }}
           animate={{ clipPath: 'inset(0% 0 0 0)' }}
           transition={{ duration: 1.4, ease: EASE, delay: d + 0.25 }}
+          style={{ x: portraitX, y: portraitShiftY }}
         >
           <motion.img
             style={{ y: portraitY }}
@@ -109,7 +141,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE, delay: d + 0.7 }}
         >
-          <Txt>{c.lead}</Txt>
+          <HighlightTxt delay={d + 1.5}>{c.lead}</HighlightTxt>
         </motion.p>
         <motion.ul
           className="sm:col-span-4 sm:col-start-9 font-mono text-[11px] uppercase tracking-[0.18em] space-y-1.5"
@@ -132,6 +164,7 @@ function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: d + 1.1 }}
       >
+        <Magnetic>
         <Link
           to="/prace"
           className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-paper font-mono text-[11px] uppercase tracking-[0.18em] hover:bg-clay transition-colors duration-300"
@@ -139,6 +172,8 @@ function Hero() {
           {home.ctaWork}
           <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
         </Link>
+        </Magnetic>
+        <Magnetic>
         <a
           href="#contact"
           onClick={(e) => {
@@ -149,6 +184,7 @@ function Hero() {
         >
           {home.ctaContact}
         </a>
+        </Magnetic>
       </motion.div>
     </section>
   );
@@ -201,6 +237,7 @@ function WorkTeaser() {
       </div>
 
       <div className="mt-16 sm:mt-20 flex justify-center">
+        <Magnetic strength={0.25}>
         <Link
           to="/prace"
           className="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-paper font-mono text-[12px] uppercase tracking-[0.18em] hover:bg-clay transition-colors duration-300"
@@ -209,6 +246,7 @@ function WorkTeaser() {
           <span className="opacity-60">{total}</span>
           <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
         </Link>
+        </Magnetic>
       </div>
     </section>
   );
